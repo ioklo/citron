@@ -21,9 +21,9 @@ void SmTranslateEnum(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter ou
 {
     RName enumName{RName::Normal(sEnum->name)};
 
-    auto* rEnum = rFactory->MakeDecl<REnumDecl>(RDeclKey::Normal(enumName), outer, move(enumName), rFactory);
-    auto typeParams = MakeTypeParams(outer.GetDecl()->GetAllTypeParamCount(), rEnum, sEnum->typeParams, rFactory);
-    rEnum->InitTypeParams(move(typeParams));
+    auto* rEnum = MakeRDeclWithTypeParams<REnumDecl>(
+        outer.GetDecl()->GetAllTypeParamCount(), sEnum->typeParams, rFactory, 
+        RDeclKey::Normal(enumName), outer, move(enumName), rFactory);
     outer.AddType(rEnum);
 
     SmDeclContextPtr enumDeclContext = MakePtr<SmDeclContext_Decl<REnumDecl>>(outerDeclContext, rEnum, rEnum->MakeOpenTypeArgs(*rFactory));

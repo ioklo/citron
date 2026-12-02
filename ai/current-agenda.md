@@ -1,9 +1,10 @@
 # Current Agenda
 
 ## Topic
-SmTranslator Ref 정리 및 함수 인자 view/helper 규칙 기록 (2026-11-25)
+SmTranslator Phase1 선언 쉘 수집과 ImplTrait 번역 순서 (2026-12-01)
 
 ## Current Discussion
+- 2026-12-01 설계 논의: Phase1에서 선언 syntax를 방문해 task를 등록하고 선참조할 이름을 lookup에 올린다. 소스 선언의 쉘은 Phase1에서 만드는 것을 기본으로 검토한다. ImplTrait와 자식 함수는 Phase4에서 초기화·등록하고 Phase5에서 conformance를 검사하는 방향이다. struct Phase4 의존성은 없다. 전체 쉘 생성 강제 여부와 `EnsurePhaseNComplete`의 세부 구현은 미확정이다. 커밋 기준 분석과 설계 정리 완료. 상세: `ai/notes/2026-12-01-phase1-declaration-shells-and-impl-trait.md`.
 - 2026-11-25 확정: vector/string의 읽기 인자는 span/string_view를 우선하고 나머지는 InRef로 대체한다. shared_ptr에는 InRefPtr/TakeRefPtr를 사용한다. 사용자 보고로 SmTranslator 정리와 검토 후속 3건 반영 완료. 지침·노트 기록 완료, 후속 수정본 빌드/실행 검증은 미실행. 상세: ai/notes/2026-11-25-ref-parameter-and-view-policy.md.
 - 2026-11-24: Boolean.BinOp의 phase7Tasks.push_back 접근 위반은 SmTranslator 프로젝트만 Rebuild한 뒤 해소됐다. 오래된 obj/레이아웃 불일치가 의심되지만 일반 Build에서 갱신되지 않은 원인은 미확정이다. Ctrl+F7 후에도 정상 Build는 의존 cpp를 갱신해야 하며, 사용자 재현 시험에서는 문제가 재현되지 않았다. 다음 발생 시 Clean/Rebuild 전에 obj·tlog·빌드 로그를 보존한다. 상세: ai/notes/2026-11-24-msbuild-layout-mismatch-investigation.md.
 - 2026-11-24: phase는 번호로 식별하고 역할을 주석으로 설명한다. d2d4df79는 SmPhase2~7 정수 번호를 사용하며, 논의 예시 Phase0_1 등 소수점 표기로 재변경하기로 확정한 것은 아니다.

@@ -7,6 +7,7 @@
 #include <memory>
 #include "Infra/RefPtr.h"
 #include "Syntax/Syntax.h"
+#include "RSymbol/RFactory.h"
 
 namespace Citron {
 
@@ -35,5 +36,20 @@ std::vector<RTypeParam*> MakeTypeParams(size_t baseIndex, RDecl* rDecl, std::spa
 std::expected<RFuncReturn, DiagPtr> MakeFuncReturn(SFuncReturn& funcRet, RDecl* decl, std::span<RTypeParam*> typeParams, SmTypeTranslationContexts& contexts);
 
 std::expected<std::tuple<std::vector<RFuncParameter>, bool>, DiagPtr> MakeFuncParameters(std::span<SFuncParam> sParams, SmTypeTranslationContexts& contexts);
+
+template<typename TRDecl>
+concept InitializeWithTypeParams = requires(TRDecl* rDecl, std::vector<RTypeParam*>&& typeParams) {
+    rDecl->InitTypeParams(std::move(typeParams));
+};
+
+template<typename TRDecl, typename... TArgs> requires InitializeWithTypeParams<TRDecl>
+TRDecl* MakeRDeclWithTypeParams(size_t outerTypeParamCount, std::span<STypeParam> sTypeParams, InRefPtr<RFactory> rFactory, TArgs&&... args)
+{
+    auto* rDecl = rFactory->MakeDecl<TRDecl>(std::forward<TArgs>(args)...);
+    auto typeParams = MakeTypeParams(outerTypeParamCount, rDecl, sTypeParams, rFactory);
+    rDecl->InitTypeParams(std::move(typeParams));
+    return rDecl;
+}
+
 
 } // namespace Citron
