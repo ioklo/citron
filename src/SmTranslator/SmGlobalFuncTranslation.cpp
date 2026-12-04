@@ -33,13 +33,12 @@ class SmGlobalFuncTask
     SmDeclContextPtr outerDeclContext;
     SGlobalFuncDecl* syntax;
     RNamespace* rOuter;
+    RGlobalFuncDecl* rFuncDecl;
     RFactoryPtr rFactory;
 
-    RGlobalFuncDecl* rFuncDecl;
-
 public:
-    SmGlobalFuncTask(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* syntax, RNamespace* rOuter, InRefPtr<RFactory> rFactory)
-        : outerDeclContext{outerDeclContext.Share()}, syntax{syntax}, rOuter{rOuter}, rFactory{rFactory.Share()}, rFuncDecl{nullptr}
+    SmGlobalFuncTask(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* syntax, RNamespace* rOuter, RGlobalFuncDecl* rFuncDecl, InRefPtr<RFactory> rFactory)
+        : outerDeclContext{outerDeclContext.Share()}, syntax{syntax}, rOuter{rOuter}, rFuncDecl{rFuncDecl}, rFactory{rFactory.Share()}
     {
     }
 
@@ -52,21 +51,22 @@ public:
 
 namespace Citron {
 
-void SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* syntax, RNamespace* outer, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+void SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* sGlobalFuncDecl, RNamespace* rOuter, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<SmGlobalFuncTask>(outerDeclContext, syntax, outer, rFactory);
+    auto accessor = MakeNamespaceMemberAccessor(sGlobalFuncDecl->accessModifier);
+
+    bool bSeqFunc = false; // TODO:
+    auto* rFuncDecl = MakeRDeclWithTypeParams<RGlobalFuncDecl>(rOuter->GetAllTypeParamCount(), sGlobalFuncDecl->typeParams, rFactory,
+        rOuter, accessor, RName::Normal(sGlobalFuncDecl->name), bSeqFunc);
+
+    phaseManager.AddTask<SmGlobalFuncTask>(outerDeclContext, sGlobalFuncDecl, rOuter, rFuncDecl, rFactory);
 }
 
 namespace {
 
 expected<void, DiagPtr> SmGlobalFuncTask::RunPhase4(SmPhase4Context& context)
-{
-    auto accessor = MakeNamespaceMemberAccessor(syntax->accessModifier);
-    bool bSeqFunc = false; // TODO:
-    rFuncDecl = rFactory->MakeDecl<RGlobalFuncDecl>(
-        rOuter, accessor, RName::Normal(syntax->name), bSeqFunc);
-
-    auto typeParams = MakeTypeParams(rOuter->GetAllTypeParamCount(), rFuncDecl, syntax->typeParams, rFactory);
+{   
+    auto typeParams = rFuncDecl->GetTypeParams();
 
     SmTypeResolveScope_DeclHeader scope{outerDeclContext.get(), typeParams};
     auto e_funcRet = context.MakeFuncReturn(syntax->funcRet, rFuncDecl, typeParams, scope);
@@ -75,7 +75,7 @@ expected<void, DiagPtr> SmGlobalFuncTask::RunPhase4(SmPhase4Context& context)
     auto e_parametersInfo = context.MakeFuncParameters(syntax->parameters, scope);
     RETURN_ON_ERROR_REFDECL(e_parametersInfo, [rParameters, bLastParamVariadic]);
 
-    rFuncDecl->Init(RDeclKey::Func(RName::Normal(syntax->name), rParameters), move(typeParams), move(*e_funcRet), move(rParameters), bLastParamVariadic);
+    rFuncDecl->Init(RDeclKey::Func(RName::Normal(syntax->name), rParameters), move(*e_funcRet), move(rParameters), bLastParamVariadic);
     rOuter->AddGlobalFuncDecl(rFuncDecl);
 
     return {};

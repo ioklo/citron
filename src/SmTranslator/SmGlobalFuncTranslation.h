@@ -11,7 +11,7 @@ class RFactory;
 class SmDeclContext;
 class SmPhaseManager;
 
-void SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* sGFuncDecl, RNamespace* outer, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
+void SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* sGlobalFuncDecl, RNamespace* rOuter, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
 
 
 } // namespace Citron

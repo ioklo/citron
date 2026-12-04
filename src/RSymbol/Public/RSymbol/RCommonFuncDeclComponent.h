@@ -22,7 +22,7 @@ class RLambdaDecl;
 class RCommonFuncDeclComponent
 {
     // lambda의 경우, funcReturn이 NeedInduction으로 주어진다.
-    struct FuncReturnAndParams
+    struct LazyInit
     {
         RFuncReturn funcReturn; // ctor는 RReturn_ForCtor를 씁니다
         RThisKind thisKind;
@@ -34,7 +34,7 @@ private:
     bool bSeqFunc;    
 
     // need initializations
-    std::optional<FuncReturnAndParams> funcReturnAndParams;
+    std::optional<LazyInit> o_lazyInit;
     std::vector<RLambdaDecl*> lambdaDecls;
 
 public:
