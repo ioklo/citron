@@ -1,21 +1,10 @@
 #include "SmPhase4Context.h"
-#include <variant>
-
 #include "Syntax/Syntax.h"
-#include "Logging/Diag.h"
-
-#include "Infra/Ptr.h"
-#include "Infra/Expected.h"
-#include "Infra/Exceptions.h"
 #include "RSymbol/RTypes.h"
 #include "RSymbol/RFactory.h"
 #include "RSymbol/RDecl.h"
 #include "RSymbol/RTypeParam.h"
 #include "CommonTranslation.h"
-#include "SmDeclContext.h"
-#include "SmTypeRes.h"
-#include "Misc.h"
-#include "SmTypeTranslation.h"
 #include "SmTypeResolveScope.h"
 #include "SmTypeTranslationContexts.h"
 

@@ -58,10 +58,9 @@ namespace Citron {
 void SmTranslateClass(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter outer, SClassDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     RName name{RName::Normal(syntax->name)};
-    auto* rClassDecl = rFactory->MakeDecl<RClassDecl>(RDeclKey::Normal(name), outer, move(name), rFactory);
-
-    auto typeParams = MakeTypeParams(outer.GetDecl()->GetAllTypeParamCount(), rClassDecl, syntax->typeParams, rFactory);
-    rClassDecl->InitTypeParams(move(typeParams));
+    auto* rClassDecl = MakeRDeclWithTypeParams<RClassDecl>(
+        outer.GetDecl()->GetAllTypeParamCount(), syntax->typeParams, rFactory, 
+        RDeclKey::Normal(name), outer, move(name), rFactory);
     outer.AddType(rClassDecl);
 
     assert(false);
