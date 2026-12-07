@@ -17,10 +17,14 @@ RGlobalFuncDecl::RGlobalFuncDecl(RNamespace* outer, RNamespaceMemberAccessor acc
 {   
 }
 
-void RGlobalFuncDecl::Init(RDeclKey&& key, std::vector<RTypeParam*>&& typeParams, RFuncReturn&& funcRet, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic)
+void RGlobalFuncDecl::InitTypeParams(std::vector<RTypeParam*>&& typeParams)
+{
+    genericsComp.InitTypeParams(move(typeParams));
+}
+
+void RGlobalFuncDecl::Init(RDeclKey&& key, RFuncReturn&& funcRet, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic)
 {
     o_key.emplace(std::move(key));
-    genericsComp.InitTypeParams(move(typeParams));
     commonFuncDeclComp.InitFuncSignature(move(funcRet), RThisKind_Static{}, move(funcParameters), bLastParameterVariadic);
 }
 

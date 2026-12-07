@@ -6,9 +6,10 @@
 #include "RSymbol/RFactory.h"
 #include "RSymbol/RTraitTypeDecl.h"
 #include "SmPhaseManager.h"
-#include "SmPhase3Contexts.h"
+#include "SmPhase2Context.h"
 #include "ISmPhaseTask.h"
-#include "ISmPhase3Task.h"
+#include "ISmPhase2Task.h"
+#include "SmTypeResolveScope.h"
 
 using namespace std;
 
@@ -18,19 +19,19 @@ using SmDeclContextPtr = shared_ptr<class SmDeclContext>;
 
 namespace {
 
-class SmTraitTask 
+class SmTraitTypeTask 
     : public ISmPhaseTask
-    , public ISmPhase3Task
+    , public ISmPhase2Task
 {
     SmDeclContextPtr traitDeclContext;
     STraitTypeDecl* sTraitTypeDecl;
     RTraitTypeDecl* rTraitTypeDecl;
 
 public:
-    SmTraitTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl);
+    SmTraitTypeTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl);
 
-public: // from ISmPhase3Task
-    std::expected<void, DiagPtr> RunPhase3(SmPhase3Contexts& contexts) override;
+public: // from ISmPhase2Task
+    std::expected<void, DiagPtr> RunPhase2(SmPhase2Context& context) override;
 };
 
 
@@ -44,22 +45,24 @@ void SmTranslateTraitType(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDe
     RName name = RName::Normal(sTraitTypeDecl->name);
     auto* rTraitTypeDecl = rFactory->MakeDecl<RTraitTypeDecl>(rTraitDecl, RDeclKey::Normal(name), move(name));
 
-    phaseManager.AddTask<SmTraitTask>(traitDeclContext, sTraitTypeDecl, rTraitTypeDecl);
+    phaseManager.AddTask<SmTraitTypeTask>(traitDeclContext, sTraitTypeDecl, rTraitTypeDecl);
 }
 
-SmTraitTask::SmTraitTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl)
+SmTraitTypeTask::SmTraitTypeTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl)
     : traitDeclContext{traitDeclContext.Share()}, sTraitTypeDecl{sTraitTypeDecl}, rTraitTypeDecl{rTraitTypeDecl}
 {
 }
 
-expected<void, DiagPtr> SmTraitTask::RunPhase3(SmPhase3Contexts& contexts)
+expected<void, DiagPtr> SmTraitTypeTask::RunPhase2(SmPhase2Context& context)
 {
+    // TODO: [78] 2026-08-29, trait type requirements에 type parameter가 들어올 수 있게
+    SmTypeResolveScope_DeclHeader scope{traitDeclContext.get(), /*typeParams*/{}};
+
     // traits를 채워 넣어야 한다
     vector<RAppliedDecl<RTraitDecl>> rTraits;
     for (auto* sTrait : sTraitTypeDecl->traits)
     {
-        // TODO: [78] 2026-08-29, trait type requirements에 type parameter가 들어올 수 있게
-        auto e_trait = contexts.MakeTrait(sTrait, traitDeclContext.get(), /*typeParams*/{});
+        auto e_trait = context.MakeTrait(sTrait, scope);
         RETURN_ON_ERROR(e_trait);
 
         rTraits.push_back(*e_trait);

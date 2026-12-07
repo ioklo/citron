@@ -33,8 +33,10 @@ class RGlobalFuncDecl final : public RDecl, public ImplRFuncDeclUsingCommonCompo
 
 public:
     RSYMBOL_API RGlobalFuncDecl(RNamespace* outer, RNamespaceMemberAccessor accessor, RName&& name, bool bSeqFunc);
-    RSYMBOL_API void Init(RDeclKey&& key, std::vector<RTypeParam*>&& typeParams, RFuncReturn&& funcRet, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic);
+    RSYMBOL_API void InitTypeParams(std::vector<RTypeParam*>&& typeParams);
+    RSYMBOL_API void Init(RDeclKey&& key, RFuncReturn&& funcRet, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic);
     bool IsSeqFunc() { return commonFuncDeclComp.IsSeqFunc(); }
+    std::span<RTypeParam*> GetTypeParams() { return genericsComp.GetTypeParams(); }
 
 public: // from RDecl
     RSYMBOL_API RDeclKey& GetDeclKey() final;
