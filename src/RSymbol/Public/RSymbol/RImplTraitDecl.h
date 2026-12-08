@@ -38,6 +38,7 @@ public:
     RAppliedDecl<RStructDecl>& GetTarget() { return o_lazyInit->target; }
     RAppliedDecl<RTraitDecl>& GetTrait() { return o_lazyInit->appliedTraitDecl; } 
     RSYMBOL_API std::span<RImplTraitMemberDecl> GetMembers();
+    std::span<RTypeParam*> GetTypeParams() { return genericsComp.GetTypeParams(); }
 
 public: // from RDecl
     RSYMBOL_API RDeclKey& GetDeclKey() final;
