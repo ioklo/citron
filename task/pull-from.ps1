@@ -13,7 +13,11 @@ Then run:
   ./task/pull-from.ps1 OLIVER
 Both devices need pwsh and git on the SSH/session PATH, a configured Git remote,
 and these task scripts installed. SSH authentication uses the normal SSH config.
-The receiver must be clean and both devices must have the same HEAD.
+Upgrade both devices' scripts together before using the new transfer format.
+The receiver must be clean. Linear HEAD differences are accepted: a receiver
+behind the source fast-forwards its current branch; an ahead receiver keeps HEAD.
+Divergent histories are rejected after fetching, with source stash retained.
+Committed work can be transferred without a stash when HEAD differs.
 The sender is cleaned by stash; its stash backup is retained. Ignored files and
 submodule changes are not transferred. Do not edit either worktree during use.
 If receiving fails after sending, retry handoff.ps1 pull with the printed Ref.

@@ -135,12 +135,67 @@ exit $LASTEXITCODE
     Invoke-FixtureGit $a config handoff.remote github
 
     Run-Handoff $b push
+    # Receiver ahead: preserve local commits while applying older-source work.
     Set-Content (Join-Path $a 'different.txt') 'different base'
     Invoke-FixtureGit $a add different.txt
     Invoke-FixtureGit $a commit -m different | Out-Null
+    $ahead = Invoke-FixtureGit $a rev-parse HEAD
+    Run-Handoff $a pull
+    Assert ((Invoke-FixtureGit $a rev-parse HEAD) -eq $ahead) 'Ahead receiver lost commits'
+    Assert ((Get-Content (Join-Path $a 'file.txt') -Raw) -ceq $contentBefore) 'Ahead receiver lost work'
+    Assert ((Invoke-FixtureGit $a show :file.txt) -eq 'staged') 'Ahead receiver lost staging'
+    # Source ahead: transfer unpublished commits and staged/unstaged work together.
+    Run-PullFrom $b $a
+    Assert ((Invoke-FixtureGit $b rev-parse HEAD) -eq $ahead) 'Receiver did not fast-forward'
+    Assert ((Invoke-FixtureGit $b show :file.txt) -eq 'staged') 'Fast-forward lost staging'
+    Assert ((Get-Content (Join-Path $b 'file.txt') -Raw) -ceq $contentBefore) 'Fast-forward lost work'
+    Assert ((Invoke-FixtureGit $b symbolic-ref HEAD) -eq (Invoke-FixtureGit $a symbolic-ref HEAD)) 'Receiver branch changed'
+    # Return work to the source, commit it, then transfer commits without a stash.
+    Run-Handoff $b push
+    Run-Handoff $a pull
+    Invoke-FixtureGit $a add .
+    Invoke-FixtureGit $a commit -m 'commit only' | Out-Null
+    $committed = Invoke-FixtureGit $a rev-parse HEAD
+    $stashBefore = Invoke-FixtureGit $a rev-parse refs/stash
+    Run-PullFrom $b $a
+    Assert ((Invoke-FixtureGit $b rev-parse HEAD) -eq $committed) 'Commit-only transfer failed'
+    Assert ((Invoke-FixtureGit $a rev-parse refs/stash) -eq $stashBefore) 'Commit-only transfer created a stash'
+    Assert (@(Invoke-FixtureGit $b status --porcelain).Count -eq 0) 'Commit-only receiver is dirty'
     Run-PullFrom $b $a 1
-    Run-Handoff $a pull 1
-    Assert (@(Invoke-FixtureGit $a status --porcelain).Count -eq 0) 'Base mismatch modified worktree'
+    # Legacy stash snapshots remain readable.
+    Set-Content (Join-Path $a 'legacy.txt') 'legacy'
+    Invoke-FixtureGit $a stash push -u | Out-Null
+    $legacy = Invoke-FixtureGit $a rev-parse refs/stash
+    Invoke-FixtureGit $a push github "${legacy}:refs/wip/citron" --force | Out-Null
+    Run-Handoff $b pull
+    Assert ((Get-Content (Join-Path $b 'legacy.txt')) -eq 'legacy') 'Legacy stash was not restored'
+    Remove-Item -LiteralPath (Join-Path $b 'legacy.txt')
+    # Both sides committing independently must not move receiver HEAD or worktree.
+    Set-Content (Join-Path $a 'source-only.txt') 'source'
+    Invoke-FixtureGit $a add source-only.txt
+    Invoke-FixtureGit $a commit -m source | Out-Null
+    Set-Content (Join-Path $b 'receiver-only.txt') 'receiver'
+    Invoke-FixtureGit $b add receiver-only.txt
+    Invoke-FixtureGit $b commit -m receiver | Out-Null
+    $receiverHead = Invoke-FixtureGit $b rev-parse HEAD
+    Set-Content (Join-Path $a 'diverged-work.txt') 'backup me'
+    Run-PullFrom $b $a 1
+    Assert ((Invoke-FixtureGit $b rev-parse HEAD) -eq $receiverHead) 'Divergence moved receiver HEAD'
+    Assert (@(Invoke-FixtureGit $b status --porcelain).Count -eq 0) 'Divergence modified receiver worktree'
+    Assert ((Invoke-FixtureGit $a show 'stash@{0}^3:diverged-work.txt') -eq 'backup me') 'Divergence lost source backup'
+    # Ahead receiver conflicts must retain HEAD and both incoming/source backups.
+    Invoke-FixtureGit $a reset --hard $committed | Out-Null
+    Invoke-FixtureGit $b reset --hard $committed | Out-Null
+    Set-Content (Join-Path $a 'file.txt') 'source edit'
+    Set-Content (Join-Path $b 'file.txt') 'receiver edit'
+    Invoke-FixtureGit $b add file.txt
+    Invoke-FixtureGit $b commit -m conflict | Out-Null
+    $receiverHead = Invoke-FixtureGit $b rev-parse HEAD
+    $incomingBefore = @(Invoke-FixtureGit $b for-each-ref '--format=%(refname)' refs/handoff/incoming).Count
+    Run-PullFrom $b $a 1
+    Assert ((Invoke-FixtureGit $b rev-parse HEAD) -eq $receiverHead) 'Conflict moved ahead HEAD'
+    Assert ((Invoke-FixtureGit $a show 'stash@{0}:file.txt') -eq 'source edit') 'Conflict lost source backup'
+    Assert (@(Invoke-FixtureGit $b for-each-ref '--format=%(refname)' refs/handoff/incoming).Count -gt $incomingBefore) 'Conflict lost incoming backup'
 
     # Rejecting a push after stash creation must retain a recoverable local backup.
     Set-Content (Join-Path $remote 'hooks/pre-receive') "#!/bin/sh`nexit 1`n" -NoNewline
@@ -188,7 +243,7 @@ exit 1
             [Environment]::SetEnvironmentVariable($stateName, $oldState)
         }
     }
-    Write-Host 'PASS: round trip, staging, untracked/ignored files, dirty receiver, SSH payload, missing local/source config, per-device remotes, explicit remote override, empty source, base mismatch, failed push backup, Windows SSH descriptor-state workaround and SSH command precedence.'
+    Write-Host 'PASS: round trip, staging, untracked/ignored files, dirty receiver, SSH payload, remote configuration, empty source, ahead/behind receiver, commit-only transfer, legacy stash, divergence, apply conflict backups, failed push backup and Windows SSH workaround.'
 }
 finally {
     $env:PATH = $oldPath

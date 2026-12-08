@@ -18,6 +18,7 @@ SmTranslator Ref 정리 및 함수 인자 view/helper 규칙 기록 (2026-11-25)
 - 확정: class에는 자동 memberwise constructor를 두지 않고, 명시적 생성자의 필드 직접 초기화 인자를 init x로 표기한다. direct 후보를 대체한다. ai/wiki/language/class-constructors.md에 기록했다. 구현 검증은 미실행이다.
 
 ## Active Work
+- 2026-12-09: 기기 간 인계의 일직선 HEAD 차이 지원 완료. 로컬 통합 테스트 통과, 실제 SSH/macOS는 미검증. 수신 측이 앞서면 HEAD 유지 후 stash 적용, 뒤처지면 현재 브랜치 fast-forward 후 적용한다. 커밋만 있는 인계도 지원하며 갈라진 이력은 거부한다. stash/ref 자동 정리는 하지 않는다. 상세: `ai/notes/2026-12-09-handoff-linear-history.md`.
 - 2026-11-27: 기기 간 작업 인계 스크립트 `task/pull-from.ps1` 및 `task/handoff.ps1` 추가. SSH 호스트 지정으로 원격 stash 전송 후 복원하며 dirty 수신과 HEAD 불일치는 거부한다. Windows 중첩 SSH 정지 우회 반영 및 EDWARD의 GitHub 조회 검증 완료. 기록: `ai/notes/2026-11-27-work-handoff-script.md`.
 - trait/impl parsing 완료.
 - trait/impl syntax의 RSymbol 변환 완료.
