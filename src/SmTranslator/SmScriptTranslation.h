@@ -1,6 +1,6 @@
 #pragma once
-#include <memory>
 #include "Infra/RefPtr.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -9,6 +9,6 @@ class RModule;
 class RFactory;
 class SmPhaseManager;
 
-void SmTranslateScript(SScript* sScript, RModule* rModule, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
+SmExpected<void> SmTranslateScript(SScript* sScript, RModule* rModule, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
 
 } // namespace Citron

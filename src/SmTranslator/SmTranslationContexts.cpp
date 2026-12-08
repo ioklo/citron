@@ -4,6 +4,7 @@
 #include "Infra/Ptr.h"
 #include "Infra/Ref.h"
 #include "Infra/Exceptions.h"
+#include "Logging/Diag.h"
 #include "RSymbol/RTypeArguments.h"
 #include "RSymbol/RFactory.h"
 #include "MIR/MExp.h"
@@ -23,7 +24,7 @@ using namespace std;
 
 namespace Citron {
 
-expected<RTypeArguments*, DiagPtr> SmTranslationContexts::MakeRTypeArgs(std::span<STypeExp*> sTypeArgs)
+SmExpected<RTypeArguments*> SmTranslationContexts::MakeRTypeArgs(std::span<STypeExp*> sTypeArgs)
 {
     SmTypeTranslationContexts contexts{SmTypeResolveScope_FuncContext{funcContext.get()}, rFactory.get()};
     return Citron::MakeRTypeArguments(sTypeArgs, contexts);
@@ -76,7 +77,7 @@ SmTranslationContexts MakeTranslationContexts_LoopScope(size_t labelId, SmTransl
     return {contexts.globalContext, contexts.funcContext, newScopeContext, contexts.logger, contexts.mFactory, contexts.rFactory, contexts.smFactory, contexts.binOpQueryService};
 }
 
-SmTranslationContexts MakeTranslationContexts_SwitchScope(optional<string>& o_label, SmTranslationContexts& contexts)
+SmTranslationContexts MakeTranslationContexts_SwitchScope(InRef<optional<string>> o_label, SmTranslationContexts& contexts)
 {
     size_t labelId = contexts.funcContext->AddNewLabelId(o_label);
     // switch는 break만 갱신한다
@@ -84,7 +85,7 @@ SmTranslationContexts MakeTranslationContexts_SwitchScope(optional<string>& o_la
     return {contexts.globalContext, contexts.funcContext, newScopeContext, contexts.logger, contexts.mFactory, contexts.rFactory, contexts.smFactory, contexts.binOpQueryService};
 }
 
-tuple<size_t, SmTranslationContexts> MakeTranslationContexts_InlineScope(std::optional<std::string> o_label, RType* hintType, SmTranslationContexts& contexts)
+tuple<size_t, SmTranslationContexts> MakeTranslationContexts_InlineScope(InRef<std::optional<std::string>> o_label, RType* hintType, SmTranslationContexts& contexts)
 {
     size_t labelId = contexts.funcContext->AddNewLabelId(o_label);
 
@@ -109,7 +110,7 @@ SmTranslationContexts MakeTranslationContexts_Lambda(RFuncReturn&& funcRet, vect
 }
 
 
-expected<MInitExp_As*, DiagPtr> MakeMInitExp_As(MRead&& target, RType* testType, SmTranslationContexts& contexts)
+SmExpected<MInitExp_As*> MakeMInitExp_As(MRead&& target, RType* testType, SmTranslationContexts& contexts)
 {
     auto* targetType = GetType(target, &*contexts.rFactory);
     auto o_kind = [targetType, testType]() -> optional<MInitExp_AsKind> {
@@ -134,7 +135,7 @@ expected<MInitExp_As*, DiagPtr> MakeMInitExp_As(MRead&& target, RType* testType,
     return contexts.mFactory->MakeMInitExp<MInitExp_As>(MInitExp_AsKind::Class_Class, std::move(target), testType);
 }
 
-expected<SmBodyRes, DiagPtr> ResolveIdentifier(InRef<RName> name, SmTranslationContexts& contexts)
+SmExpected<SmBodyRes> ResolveIdentifier(InRef<RName> name, SmTranslationContexts& contexts)
 {
     // struct S<T>
     // {

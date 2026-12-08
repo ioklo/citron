@@ -1,17 +1,15 @@
 #pragma once
-#include <expected>
-#include <memory>
+#include "SmExpected.h"
 
 namespace Citron {
 
-using DiagPtr = std::shared_ptr<struct Diag>;
 struct SmPhase3Contexts;
 
 class ISmPhase3Task
 {
 public:
     virtual ~ISmPhase3Task() = default;
-    virtual std::expected<void, DiagPtr> RunPhase3(SmPhase3Contexts& contexts) = 0;
+    virtual SmExpected<void> RunPhase3(SmPhase3Contexts& contexts) = 0;
 };
 
 } // namespace Citron

@@ -15,11 +15,11 @@ using namespace std;
 
 namespace Citron {
 
-expected<ImTypeExp, DiagPtr> TranslateRTypeDeclAndSTypeArgsToImTypeExp(RTypeDecl* typeDecl, RTypeArguments* outerTypeArgs, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateRTypeDeclAndSTypeArgsToImTypeExp(RTypeDecl* typeDecl, RTypeArguments* outerTypeArgs, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
     struct Translator
     {
-        using ResultType = expected<ImTypeExp, DiagPtr>;
+        using ResultType = SmExpected<ImTypeExp>;
         RTypeArguments* outerTypeArgs;
         span<STypeExp*> sMemberTypeArgs;
         SmTypeTranslationContexts& contexts;
@@ -89,11 +89,11 @@ expected<ImTypeExp, DiagPtr> TranslateRTypeDeclAndSTypeArgsToImTypeExp(RTypeDecl
     return Accept(Translator{outerTypeArgs, sMemberTypeArgs, contexts}, typeDecl);
 }
 
-expected<ImTypeExp, DiagPtr> TranslateRTypeAndMemberToImTypeExp(RType* type, string_view name, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateRTypeAndMemberToImTypeExp(RType* type, string_view name, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
     struct Translator
     {
-        using ResultType = expected<ImTypeExp, DiagPtr>;
+        using ResultType = SmExpected<ImTypeExp>;
         string_view name;
         span<STypeExp*> sMemberTypeArgs;
         SmTypeTranslationContexts& contexts;
@@ -135,9 +135,9 @@ expected<ImTypeExp, DiagPtr> TranslateRTypeAndMemberToImTypeExp(RType* type, str
     return Accept(Translator{name, sMemberTypeArgs, contexts}, type);
 }
 
-expected<ImTypeExp, DiagPtr> TranslateImTypExpAndMemberToImTypeExp(ImTypeExp&& imTypeExp, string_view name, span<STypeExp*> sTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateImTypExpAndMemberToImTypeExp(ImTypeExp&& imTypeExp, string_view name, span<STypeExp*> sTypeArgs, SmTypeTranslationContexts& contexts)
 {
-    return move(imTypeExp).Visit([name, sTypeArgs, &contexts](auto&& imTypeExp) -> expected<ImTypeExp, DiagPtr> {
+    return move(imTypeExp).Visit([name, sTypeArgs, &contexts](auto&& imTypeExp) -> SmExpected<ImTypeExp> {
         using T = remove_cvref_t<decltype(imTypeExp)>;
 
         if constexpr (same_as<T, ImTypeExp_Namespaces>)
@@ -159,7 +159,7 @@ expected<ImTypeExp, DiagPtr> TranslateImTypExpAndMemberToImTypeExp(ImTypeExp&& i
     });
 }
 
-expected<ImTypeExp, DiagPtr> TranslateSTypeExp_MemberToImTypeExp(STypeExp_Member* sTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateSTypeExp_MemberToImTypeExp(STypeExp_Member* sTypeExp, SmTypeTranslationContexts& contexts)
 {
     auto e_baseImTypeExp = TranslateSTypeExpToImTypeExp(sTypeExp->parentType, contexts);
     RETURN_ON_ERROR(e_baseImTypeExp);

@@ -1,7 +1,5 @@
 #include "SExp_IdentifierToIrExp.h"
 
-#include <expected>
-
 #include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
@@ -29,7 +27,7 @@ namespace {
 
 struct DeclResTranslator
 {
-    using ResultType = expected<IrExp*, DiagPtr>;
+    using ResultType = SmExpected<IrExp*>;
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
 
@@ -123,7 +121,7 @@ struct DeclResTranslator
 
 struct BodyResTranslator
 {
-    using ResultType = expected<IrExp*, DiagPtr>;
+    using ResultType = SmExpected<IrExp*>;
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
     
@@ -168,7 +166,7 @@ public:
 
 } // namespace 
 
-expected<IrExp*, DiagPtr> TranslateSExp_IdentifierToIrExp(SExp_Identifier* sExp, SmTranslationContexts& contexts)
+SmExpected<IrExp*> TranslateSExp_IdentifierToIrExp(SExp_Identifier* sExp, SmTranslationContexts& contexts)
 {
     // identifier는 name<typeArgs>로 이뤄져 있다
     auto e_memberTypeArgs = contexts.MakeRTypeArgs(sExp->typeArgs);

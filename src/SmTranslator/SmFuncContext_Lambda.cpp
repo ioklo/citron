@@ -41,7 +41,7 @@ optional<SmTypeRes> SmFuncContext_Lambda::ResolveTypeIdentifier(InRef<RName> nam
 //         }
 //     }
 // } }
-expected<optional<SmBodyRes>, DiagPtr> SmFuncContext_Lambda::ResolveIdentifier(InRef<RName> name)
+SmExpected<optional<SmBodyRes>> SmFuncContext_Lambda::ResolveIdentifier(InRef<RName> name)
 {
     // 1. lambdaVar 검색
     throw NotImplementedException{};

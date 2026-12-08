@@ -163,13 +163,13 @@ std::optional<MScopeKind> SmScopeContext::GetReachableScopeKind(size_t labelId)
     }, scopeKind);
 }
 
-expected<RType*, DiagPtr> SmScopeContext::TranslateSTypeExpToRType(STypeExp* sTypeExp)
+SmExpected<RType*> SmScopeContext::TranslateSTypeExpToRType(STypeExp* sTypeExp)
 {
     SmTypeTranslationContexts contexts{SmTypeResolveScope_FuncContext{funcContext.get()}, rFactory.get()};
     return Citron::TranslateSTypeExpToRType(sTypeExp, contexts);
 }
 
-expected<optional<SmBodyRes>, DiagPtr> SmScopeContext::ResolveIdentifier(InRef<RName> name)
+SmExpected<optional<SmBodyRes>> SmScopeContext::ResolveIdentifier(InRef<RName> name)
 {
     // 로컬을 검색한다
     if (!transactionInfos.empty())

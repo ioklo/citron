@@ -19,7 +19,7 @@ namespace Citron {
 
 struct SExpToImExpTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
     RType* hintType;
     SmTranslationContexts& contexts;
 
@@ -171,7 +171,7 @@ struct SExpToImExpTranslator
     }
 };
 
-expected<ImExp*, DiagPtr> TranslateSExpToImExp(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<ImExp*> TranslateSExpToImExp(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     return Accept(SExpToImExpTranslator{hintType, contexts}, sExp);
 }

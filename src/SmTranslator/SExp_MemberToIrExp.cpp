@@ -1,12 +1,11 @@
 #include "SExp_MemberToIrExp.h"
 
 #include <cassert>
-#include <expected>
 
 #include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
-#include "Logging/Logger.h"
+#include "Logging/Diag.h"
 #include "RSymbol/RClassDecl.h"
 #include "RSymbol/RClassVarDecl.h"
 #include "RSymbol/RStructDecl.h"
@@ -39,7 +38,7 @@ namespace Citron {
 
 namespace {
 
-expected<RAppliedDecl<RClassVarDecl>, DiagPtr> GetClassVar(RType_Class* classType, InRef<RName> name, RTypeArguments* memberTypeArgs, bool bExpectedStatic)
+SmExpected<RAppliedDecl<RClassVarDecl>> GetClassVar(RType_Class* classType, InRef<RName> name, RTypeArguments* memberTypeArgs, bool bExpectedStatic)
 {
     // GetVar로 바로 얻으면, name conflict 처리를 하지 못하기 때문에 GetMember로 얻은 후 캐스팅을 한다
     size_t memberTypeArgsCount = memberTypeArgs->GetCount();
@@ -57,7 +56,7 @@ expected<RAppliedDecl<RClassVarDecl>, DiagPtr> GetClassVar(RType_Class* classTyp
     return classVarMember->appliedDecl;
 }
 
-expected<RAppliedDecl<RStructVarDecl>, DiagPtr> GetStructVar(RType_Struct* structType, InRef<RName> name, RTypeArguments* memberTypeArgs, bool bExpectedStatic)
+SmExpected<RAppliedDecl<RStructVarDecl>> GetStructVar(RType_Struct* structType, InRef<RName> name, RTypeArguments* memberTypeArgs, bool bExpectedStatic)
 {
     // GetVar로 바로 얻으면, name conflict 처리를 하지 못하기 때문에 GetMember로 얻은 후 캐스팅을 한다
     size_t memberTypeArgsCount = memberTypeArgs->GetCount();
@@ -86,22 +85,22 @@ public:
     {
     }
 
-    expected<IrExp*, DiagPtr> operator()(auto&& member) { return Visit(std::forward<decltype(member)>(member)); }
+    SmExpected<IrExp*> operator()(auto&& member) { return Visit(std::forward<decltype(member)>(member)); }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Namespaces&& member) 
+    SmExpected<IrExp*> Visit(SmDeclRes_Namespaces&& member) 
     {
         return contexts.smFactory->MakeIrExp<IrExp_Namespaces>(move(member.namespaces));
     }
 
     // S.F
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_GlobalFuncs&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_GlobalFuncs&& member)
     {   
         // ImExp와 다르게 IrExp는 Callable 자리에 들어가지 않기 때문에, 바로 에러
         return Error<Error_SharedTranslation_CantTranslate>();
     }
 
     // T.C
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Class&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Class&& member)
     {
         // TODO: [43] Access Check
         auto* typeArgs = contexts.rFactory->MergeTypeArguments(member.outerAppliedDecl.outerTypeArgs, memberTypeArgs);
@@ -109,13 +108,13 @@ public:
     }
 
     // IrExp는 Callable자리에 오지 않기때문에 지원하지 않는다
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_ClassFuncs&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_ClassFuncs&& member)
     {
         return Error<Error_SharedTranslation_CantTranslate>();
     }
 
     // C.x, IrExp_Static으로 만듦
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_ClassVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_ClassVar&& member)
     {
         // C.x 형식인데, x가 static 변수가 아니라면 에러
         if (!member.appliedDecl.decl->IsStatic())
@@ -130,19 +129,19 @@ public:
         return contexts.smFactory->MakeIrExp<IrExp_Static>(loc);
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Struct&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Struct&& member)
     {
         // TODO: [43] Access Check
         auto typeArgs = contexts.rFactory->MergeTypeArguments(member.outerAppliedDecl.outerTypeArgs, memberTypeArgs);
         return contexts.smFactory->MakeIrExp<IrExp_Struct>(RAppliedDecl<RStructDecl>{member.outerAppliedDecl.decl, typeArgs});
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_StructFuncs&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_StructFuncs&& member)
     {        
         return Error<Error_SharedTranslation_CantTranslate>();
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_StructVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_StructVar&& member)
     {
         if (!member.appliedDecl.decl->IsStatic())
             return Error<Error_ResolveIdentifier_CantGetInstanceMemberThroughType>();
@@ -157,7 +156,7 @@ public:
     }
 
     // T.E
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Enum&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Enum&& member)
     {
         // IrExp는 StaticBase와 MLoc/MSharedExp를 만드는데 관심이 있는데, 
         // Enum은 StaticBase가 될수 없고, (nested type을 가질수 없고, static var를 가질 수도 없다)
@@ -166,56 +165,56 @@ public:
     }
 
     // T.E.First
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_EnumElem&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_EnumElem&& member)
     {   
         return Error<Error_SharedTranslation_CantTranslate>();
     }
 
     // E.x
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_EnumElemVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_EnumElemVar&& member)
     {
         // StaticBase로부터 EnumElemVar가 나올수 있는가, StaticBase에 EnumElem이 나올수 없으므로 불가능
         throw RuntimeFatalException{};
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Lambda&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Lambda&& member)
     {
         // TODO: [65] 2026-07-06, RLambdaDecl제거, RStructDecl을 쓰도록 변경
         throw NotImplementedException{};
     }
 
     // NS.x
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_LambdaVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_LambdaVar&& member)
     {
         // 람다 var를 StaticBase로 참조할 방법은 없는거 같다
         throw RuntimeFatalException{};
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Interface&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Interface&& member)
     {
         // TODO: [71] 2026-07-18, interface 구현
         throw NotImplementedException{};
     }
 
     // NS.t
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_TupleVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_TupleVar&& member)
     {
         throw RuntimeFatalException{};
     }
 
     // NS.T
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_TypeVar&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_TypeVar&& member)
     {
         // TODO: [52] TypeVar정리
         throw NotImplementedException{};
     }
     
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_Trait&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_Trait&& member)
     {
         return Error<Error_SharedTranslation_CantUseTraitAsExpression>();
     }
 
-    expected<IrExp*, DiagPtr> Visit(SmDeclRes_TraitFuncs&& member)
+    SmExpected<IrExp*> Visit(SmDeclRes_TraitFuncs&& member)
     {
         return Error<Error_SharedTranslation_CantUseTraitFuncAsExpression>();
     }
@@ -223,7 +222,7 @@ public:
 
 struct Binder
 {
-    using ResultType = expected<IrExp*, DiagPtr>;
+    using ResultType = SmExpected<IrExp*>;
 
     RName memberName;
     RTypeArguments* memberTypeArgs;
@@ -417,7 +416,7 @@ struct Binder
 
 } // namespace 
 
-expected<IrExp*, DiagPtr> TranslateSExp_MemberToIrExp(SExp_Member* sExp, SmTranslationContexts& contexts)
+SmExpected<IrExp*> TranslateSExp_MemberToIrExp(SExp_Member* sExp, SmTranslationContexts& contexts)
 {
     auto e_base = TranslateSExpToIrExp(sExp->base, contexts);
     RETURN_ON_ERROR(e_base);

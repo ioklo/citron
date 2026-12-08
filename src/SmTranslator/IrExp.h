@@ -1,7 +1,6 @@
 #pragma once
 
 #include <optional>
-#include <memory>
 #include "RSymbol/RNamespaceGroup.h"
 #include "RSymbol/RAppliedDecl.h"
 #include "MIR/MRead.h"

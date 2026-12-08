@@ -16,6 +16,7 @@
 #include "ISmPhaseTask.h"
 #include "ISmPhase4Task.h"
 #include "ISmPhase7Task.h"
+#include "SmExpected.h"
 
 using namespace std;
 
@@ -36,8 +37,8 @@ class StructDtorTask
 
 public:
     StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory);
-    std::expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) override;
-    std::expected<MFuncBody, DiagPtr> RunPhase7(SmPhase7Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
 };
 
 } // namespace
@@ -45,9 +46,10 @@ public:
 
 namespace Citron {
 
-void SmTranslateStructDtor(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStructDtor(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     phaseManager.AddTask<StructDtorTask>(structDeclContext, rStruct, sStructDtor, rFactory);
+    return {};
 }
 
 namespace {
@@ -57,14 +59,14 @@ StructDtorTask::StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStruc
 {
 }
 
-expected<void, DiagPtr> StructDtorTask::RunPhase4(SmPhase4Context& context)
+SmExpected<void> StructDtorTask::RunPhase4(SmPhase4Context& context)
 {
     auto accessor = MakeStructMemberAccessor(sStructDtor->accessModifier);
     rStructDtor = rFactory->MakeDecl<RStructDtorDecl>(RDeclKey::Dtor(), rStruct, accessor);
     return {};
 }
 
-std::expected<MFuncBody, DiagPtr> StructDtorTask::RunPhase7(SmPhase7Context& context)
+SmExpected<MFuncBody> StructDtorTask::RunPhase7(SmPhase7Context& context)
 {
     SmDeclContextPtr declContext = MakePtr<SmDeclContext_Decl<RStructDtorDecl>>(structDeclContext, rStructDtor, rStructDtor->MakeOpenTypeArgs(*rFactory));
     return context.Translate(declContext, rStructDtor, /*bSeqFunc*/false, sStructDtor->body);

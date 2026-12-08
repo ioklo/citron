@@ -4,7 +4,6 @@
 #include <vector>
 #include <optional>
 #include <unordered_map>
-#include <expected>
 
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
@@ -12,10 +11,10 @@
 #include "RSymbol/RNames.h"
 #include "MIR/MScopeKind.h"
 #include "SmBodyRes.h"
+#include "SmExpected.h"
 
 namespace Citron { 
 
-using DiagPtr = std::shared_ptr<struct Diag>;
 struct RFuncParameter;
 class RType;
 class RFactory;
@@ -106,8 +105,8 @@ public:
     std::optional<size_t> GetCurLeaveLabelId() { return inlineScopeContext ? std::optional<size_t>{inlineScopeContext->labelId} : std::nullopt; }
     std::optional<MScopeKind> GetReachableScopeKind(size_t labelId);
 
-    std::expected<RType*, DiagPtr> TranslateSTypeExpToRType(STypeExp* sTypeExp);
-    std::expected<std::optional<SmBodyRes>, DiagPtr> ResolveIdentifier(InRef<RName> name);
+    SmExpected<RType*> TranslateSTypeExpToRType(STypeExp* sTypeExp);
+    SmExpected<std::optional<SmBodyRes>> ResolveIdentifier(InRef<RName> name);
 
     std::shared_ptr<InlineScopeContext> GetInlineScopeContext() { return inlineScopeContext; }
     RType* GetInlineScopeType() { return inlineScopeContext->o_inlineScopeType; }

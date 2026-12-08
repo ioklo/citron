@@ -1,6 +1,7 @@
 #include "IrExpToMSharedExp.h"
 
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 #include "MIR/MSharedExp.h"
 #include "MIR/MFactory.h"
 
@@ -12,14 +13,14 @@ using namespace std;
 
 namespace Citron {
 
-expected<MSharedExp*, DiagPtr> TranslateIrExp_StructVarToMSharedExp(IrExp_StructVar* irExp, SmTranslationContexts& contexts)
+SmExpected<MSharedExp*> TranslateIrExp_StructVarToMSharedExp(IrExp_StructVar* irExp, SmTranslationContexts& contexts)
 {
     auto e_baseSharedExp = TranslateIrExpToMSharedExp(irExp->base, contexts);
     RETURN_ON_ERROR(e_baseSharedExp);
 
     struct Visitor
     {
-        using ResultType = expected<MSharedExp*, DiagPtr>;
+        using ResultType = SmExpected<MSharedExp*>;
         IrExp_StructVar* irExp;
 
         ResultType Visit(MSharedExp_Static* sharedExp)
@@ -46,7 +47,7 @@ expected<MSharedExp*, DiagPtr> TranslateIrExp_StructVarToMSharedExp(IrExp_Struct
 
 struct IrExpToMSharedExpTranslator
 {
-    using ResultType = expected<MSharedExp*, DiagPtr>;
+    using ResultType = SmExpected<MSharedExp*>;
     SmTranslationContexts& contexts;
 
     ResultType Visit(IrExp* irExp)
@@ -81,7 +82,7 @@ struct IrExpToMSharedExpTranslator
     // ResultType Visit(IrExp_Loc* irExp);
 };
 
-expected<MSharedExp*, DiagPtr> TranslateIrExpToMSharedExp(IrExp* irExp, SmTranslationContexts& contexts)
+SmExpected<MSharedExp*> TranslateIrExpToMSharedExp(IrExp* irExp, SmTranslationContexts& contexts)
 {   
     return Accept(IrExpToMSharedExpTranslator{contexts}, irExp);
 }

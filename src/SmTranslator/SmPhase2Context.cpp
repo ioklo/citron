@@ -9,10 +9,4 @@ using namespace std;
 
 namespace Citron {
 
-expected<RAppliedDecl<RTraitDecl>, DiagPtr> SmPhase2Context::MakeTrait(STypeExp* sType, SmTypeResolveScope scope)
-{
-    SmTypeTranslationContexts contexts{scope, rFactory};
-    return TranslateSTypeExpToRTrait(sType, contexts);
-}
-
 } // namespace Citron

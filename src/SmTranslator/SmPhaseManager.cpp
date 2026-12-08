@@ -24,7 +24,7 @@
 //class TranslatingBodyPhaseContext;
 
 //// 2. 함수, 커스텀 타입의 변수들을 트리에 추가한다 (함수들은 인자/리턴 타입을 알아야 만들수 있고, 변수도 타입을 알아야 한다)
-//virtual expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) {}
+//virtual SmExpected<void> RunPhase4(SmPhase4Context& context) {}
 //
 //// 3. struct와 class에 trivial constructor를 추가한다.constructor의 body도 TranslatingBodyPhase에서 만들도록 한다
 //virtual void SynthesizeImplicit(SynthesizeImplicitContext& context) {}
@@ -47,8 +47,10 @@ SmPhaseManager::SmPhaseManager(
 
 SmPhaseManager::~SmPhaseManager() = default;
 
-expected<vector<MFuncBody>, DiagPtr> SmPhaseManager::Run()
+SmExpected<vector<MFuncBody>> SmPhaseManager::Run()
 {
+    running = true;
+
     // 1. Run
     SmPhase2Context phase2Context{rFactory.get()};
     for (auto* task : phase2Tasks)

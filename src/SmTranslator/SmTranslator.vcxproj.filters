@@ -195,6 +195,9 @@
     <ClCompile Include="SmPhase7Context.cpp">
       <Filter>TranslationPhase\Phase7</Filter>
     </ClCompile>
+    <ClCompile Include="SmEnumElemTranslation.cpp">
+      <Filter>DeclTranslation\EnumTranslation</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SmFuncContext.h">
@@ -422,6 +425,12 @@
     </ClInclude>
     <ClInclude Include="ISmPhaseTask.h">
       <Filter>TranslationPhase</Filter>
+    </ClInclude>
+    <ClInclude Include="SmEnumElemTranslation.h">
+      <Filter>DeclTranslation\EnumTranslation</Filter>
+    </ClInclude>
+    <ClInclude Include="SmExpected.h">
+      <Filter>00_Structure</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -1,44 +1,24 @@
 #include "SmTranslator.h"
 
-#include <stdexcept>
-#include <memory>
-#include <cassert>
-#include <variant>
-#include <ranges>
-
-#include "Infra/Unreachable.h"
 #include "Infra/Ptr.h"
-#include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
 
-#include "RSymbol/RNamespace.h"
-#include "RSymbol/RStructDecl.h"
-#include "RSymbol/REnumDecl.h"
-#include "RSymbol/REnumElemDecl.h"
-#include "RSymbol/REnumElemVarDecl.h"
 #include "RSymbol/RModule.h"
-#include "RSymbol/RClassDecl.h"
 #include "RSymbol/RFactory.h"
-#include "RSymbol/RTraitDecl.h"
-#include "RSymbol/RTypeArguments.h"
-#include "MIR/MFuncBody.h"
 #include "MIR/MFactory.h"
+#include "MIR/MFuncBody.h"
 
-#include "SmPhase4Context.h"
 #include "SmFactory.h"
 #include "SmScriptTranslation.h"
 #include "SmPhaseManager.h"
-#include "CommonTranslation.h"
 #include "BinOpQueryService.h"
-#include "SmDeclContext_Decl.h"
-#include "SmDeclContext_ClassDecl.h"
 
 using namespace std;
 using namespace Citron;
 
 namespace Citron {
 
-expected<SmTranslationResult, DiagPtr> TranslateSyntax(
+SmExpected<SmTranslationResult> TranslateSyntax(
     string moduleName,
     span<SScript*> scripts, // translation units
     span<EModule*> referenceModules,
@@ -60,7 +40,10 @@ expected<SmTranslationResult, DiagPtr> TranslateSyntax(
 
     // translation units
     for (auto* script : scripts)
-        SmTranslateScript(script, rModule, rFactory, phaseManager);
+    {
+        auto e_result = SmTranslateScript(script, rModule, rFactory, phaseManager);
+        RETURN_ON_ERROR(e_result);
+    }
 
     auto e_funcBodies = phaseManager.Run();
     RETURN_ON_ERROR(e_funcBodies);

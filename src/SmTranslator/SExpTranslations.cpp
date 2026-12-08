@@ -1,6 +1,8 @@
 #include "SExpTranslations.h"
+
 #include "Infra/Expected.h"
 #include "Syntax/Syntax.h"
+#include "Logging/Diag.h"
 #include "RSymbol/RFactory.h"
 #include "MIR/MInitExp.h"
 #include "MIR/MCreate.h"
@@ -25,7 +27,7 @@ using namespace std;
 
 namespace Citron {
 
-expected<MInitExp_StringElem, DiagPtr> TranslateSStringExpElementToMInitExp_StringElem(SStringExpElement* elem, SmTranslationContexts& contexts)
+SmExpected<MInitExp_StringElem> TranslateSStringExpElementToMInitExp_StringElem(SStringExpElement* elem, SmTranslationContexts& contexts)
 {
     if (auto* expElem = dynamic_cast<SStringExpElement_Exp*>(elem))
     {
@@ -68,7 +70,7 @@ expected<MInitExp_StringElem, DiagPtr> TranslateSStringExpElementToMInitExp_Stri
         }
         else if (reExpType == contexts.rFactory->MakeStringType())
         {   
-            return visit([](auto& reExp) -> expected<MInitExp_StringElem, DiagPtr> {
+            return visit([](auto& reExp) -> SmExpected<MInitExp_StringElem> {
                 using T = remove_cvref_t<decltype(reExp)>;
 
                 if constexpr (same_as<T, ReExp_Loc>) return MInitExp_StringElem_Loc{reExp.mLoc};
@@ -94,7 +96,7 @@ expected<MInitExp_StringElem, DiagPtr> TranslateSStringExpElementToMInitExp_Stri
     unreachable();
 }
 
-expected<MInitExp_String*, DiagPtr> TranslateSExp_StringToMInitExp_String(SExp_String* sExp, SmTranslationContexts& contexts)
+SmExpected<MInitExp_String*> TranslateSExp_StringToMInitExp_String(SExp_String* sExp, SmTranslationContexts& contexts)
 {
     vector<DiagPtr> diags;
     vector<MInitExp_StringElem> mElems;
@@ -117,17 +119,17 @@ expected<MInitExp_String*, DiagPtr> TranslateSExp_StringToMInitExp_String(SExp_S
     return contexts.mFactory->MakeMInitExp<MInitExp_String>(move(mElems));
 }
 
-expected<MExp_IntLiteral*, DiagPtr> TranslateSExp_IntLiteralToMExp_IntLiteral(SExp_IntLiteral* sExp, SmTranslationContexts& contexts)
+SmExpected<MExp_IntLiteral*> TranslateSExp_IntLiteralToMExp_IntLiteral(SExp_IntLiteral* sExp, SmTranslationContexts& contexts)
 {
     return contexts.mFactory->MakeMExp<MExp_IntLiteral>(sExp->value);
 }
 
-expected<MExp_BoolLiteral*, DiagPtr> TranslateSExp_BoolLiteralToMExp_BoolLiteral(SExp_BoolLiteral* sExp, SmTranslationContexts& contexts)
+SmExpected<MExp_BoolLiteral*> TranslateSExp_BoolLiteralToMExp_BoolLiteral(SExp_BoolLiteral* sExp, SmTranslationContexts& contexts)
 {
     return contexts.mFactory->MakeMExp<MExp_BoolLiteral>(sExp->value);
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_NullLiteralToReExp(SExp_NullLiteral* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_NullLiteralToReExp(SExp_NullLiteral* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     // hintType이 없으면 null을 만들수가 없다
     // var a = null; (x)
@@ -165,7 +167,7 @@ expected<ReExp, DiagPtr> TranslateSExp_NullLiteralToReExp(SExp_NullLiteral* sExp
     unreachable();
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_BinaryOp_AssignToReExp(SExp_BinaryOp* sExp, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_BinaryOp_AssignToReExp(SExp_BinaryOp* sExp, SmTranslationContexts& contexts)
 {
     // syntax 에서는 exp로 보이지만, R로 변환할 경우 Location 명령이어야 한다
     DesignatedDiagnostic<Error_BinaryOp_LeftOperandIsNotAssignable> designatedDiag;
@@ -194,7 +196,7 @@ expected<ReExp, DiagPtr> TranslateSExp_BinaryOp_AssignToReExp(SExp_BinaryOp* sEx
     auto e_mSrc = TranslateSExpToMRead(sExp->operand1, /*hintType*/mDestLocType, contexts);
     RETURN_ON_ERROR(e_mSrc);
 
-    return visit([&contexts, mDestLoc, mDestLocType](auto& mSrc) -> expected<ReExp, DiagPtr> {
+    return visit([&contexts, mDestLoc, mDestLocType](auto& mSrc) -> SmExpected<ReExp> {
         using T = remove_cvref_t<decltype(mSrc)>;
 
         if constexpr (same_as<T, MRead_Exp>)
@@ -316,7 +318,7 @@ optional<ReExp> TryMatchBinOp(ReExp& operand0, ReExp& operand1, RType* operandTy
     }, info->_operator);
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_BinaryOpToReExp(SExp_BinaryOp* sExp, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_BinaryOpToReExp(SExp_BinaryOp* sExp, SmTranslationContexts& contexts)
 {
     // 1. Assign 먼저 처리
     if (sExp->kind == SBinaryOpKind::Assign)
@@ -370,7 +372,7 @@ expected<ReExp, DiagPtr> TranslateSExp_BinaryOpToReExp(SExp_BinaryOp* sExp, SmTr
 
 
 // int만 지원한다
-expected<ReExp, DiagPtr> TranslateSExp_UnaryOp_AssignToReExp(ReExp& reOperand, MExp_CallIntrinsicKind op, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_UnaryOp_AssignToReExp(ReExp& reOperand, MExp_CallIntrinsicKind op, SmTranslationContexts& contexts)
 {
     // exp를 loc으로 변환하는 일을 하면 안되지만, ref는 풀어야 한다
     // F()++; (x)
@@ -395,7 +397,7 @@ expected<ReExp, DiagPtr> TranslateSExp_UnaryOp_AssignToReExp(ReExp& reOperand, M
     return ReExp_Exp{mExp};
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_UnaryOpToReExp(SExp_UnaryOp* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_UnaryOpToReExp(SExp_UnaryOp* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     // *x
     if (sExp->kind == SUnaryOpKind::Deref)
@@ -510,7 +512,7 @@ expected<ReExp, DiagPtr> TranslateSExp_UnaryOpToReExp(SExp_UnaryOp* sExp, RType*
     unreachable();
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_LambdaToReExp(SExp_Lambda* sExp, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_LambdaToReExp(SExp_Lambda* sExp, SmTranslationContexts& contexts)
 {
     // TODO: 리턴 타입과 인자타입은 타입 힌트를 반영해야 한다
     //RType* retType = nullptr;
@@ -524,7 +526,7 @@ expected<ReExp, DiagPtr> TranslateSExp_LambdaToReExp(SExp_Lambda* sExp, SmTransl
     throw NotImplementedException{};
 }
 
-expected<MLoc_ListIndexer*, DiagPtr> TranslateSExp_IndexerToMLoc_ListIndexer(SExp_Indexer* sExp, SmTranslationContexts& contexts)
+SmExpected<MLoc_ListIndexer*> TranslateSExp_IndexerToMLoc_ListIndexer(SExp_Indexer* sExp, SmTranslationContexts& contexts)
 {
     auto e_mObj = TranslateSExpToMRead(sExp->obj, /*hintType*/nullptr, contexts);
     RETURN_ON_ERROR(e_mObj);
@@ -553,7 +555,7 @@ expected<MLoc_ListIndexer*, DiagPtr> TranslateSExp_IndexerToMLoc_ListIndexer(SEx
     return contexts.mFactory->MakeMLoc<MLoc_ListIndexer>(move(mObjLoc), move(*e_mIndex), itemType);
 }
 
-expected<MInitExp*, DiagPtr> TranslateSExp_ListToMInitExp(SExp_List* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<MInitExp*> TranslateSExp_ListToMInitExp(SExp_List* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     vector<MCreate> elems;
     elems.reserve(sExp->elements.size());
@@ -585,7 +587,7 @@ expected<MInitExp*, DiagPtr> TranslateSExp_ListToMInitExp(SExp_List* sExp, RType
 }
 
 // 클래스 만들기
-expected<MInitExp_NewClass*, DiagPtr> TranslateSExp_NewToMInitExp_NewClass(SExp_New* sExp, SmTranslationContexts& contexts)
+SmExpected<MInitExp_NewClass*> TranslateSExp_NewToMInitExp_NewClass(SExp_New* sExp, SmTranslationContexts& contexts)
 {
     auto e_rType = contexts.scopeContext->TranslateSTypeExpToRType(sExp->type);
     RETURN_ON_ERROR(e_rType);
@@ -607,7 +609,7 @@ expected<MInitExp_NewClass*, DiagPtr> TranslateSExp_NewToMInitExp_NewClass(SExp_
     //return Valid(new IR0ExpResult(new R.NewClassExp(constructor, args), new ClassType(classSymbol)));
 }
 
-expected<MInitExp_Shared*, DiagPtr> TranslateSExp_SharedToMInitExp_Shared(SExp_Shared* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<MInitExp_Shared*> TranslateSExp_SharedToMInitExp_Shared(SExp_Shared* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     auto* hintSharedType = dynamic_cast<RType_Shared*>(hintType);
     auto* innerHintType = hintSharedType ? hintSharedType->innerType : nullptr;
@@ -620,7 +622,7 @@ expected<MInitExp_Shared*, DiagPtr> TranslateSExp_SharedToMInitExp_Shared(SExp_S
 }
 
 // a is B
-expected<MExp_Is*, DiagPtr> TranslateSExp_IsToMExp_Is(SExp_Is* sExp, SmTranslationContexts& contexts)
+SmExpected<MExp_Is*> TranslateSExp_IsToMExp_Is(SExp_Is* sExp, SmTranslationContexts& contexts)
 {
     // TODO: [50] is에 pattern, alias binding추가
     throw NotImplementedException{};
@@ -666,7 +668,7 @@ expected<MExp_Is*, DiagPtr> TranslateSExp_IsToMExp_Is(SExp_Is* sExp, SmTranslati
     //    throw NotImplementedException{}; // 에러 처리
 }
 
-expected<MInitExp_As*, DiagPtr> TranslateSExp_AsToMInitExp_As(SExp_As* sExp, SmTranslationContexts& contexts)
+SmExpected<MInitExp_As*> TranslateSExp_AsToMInitExp_As(SExp_As* sExp, SmTranslationContexts& contexts)
 {
     // MInitExp_AsKind::
     auto e_mTarget = TranslateSExpToMRead(sExp->exp, /* hintType */ nullptr, contexts);
@@ -678,9 +680,9 @@ expected<MInitExp_As*, DiagPtr> TranslateSExp_AsToMInitExp_As(SExp_As* sExp, SmT
     return MakeMInitExp_As(move(*e_mTarget), *e_rTestType, contexts);
 }
 
-expected<ReExp, DiagPtr> TranslateSExp_InlineToReExp(SExp_Inline* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateSExp_InlineToReExp(SExp_Inline* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
-    return UsingTranslationContexts_InlineScope(nullopt, hintType, contexts, [sExp, hintType](MScopeKind_Inline scopeKind, SmTranslationContexts& contexts) -> expected<ReExp, DiagPtr> {
+    return UsingTranslationContexts_InlineScope(nullopt, hintType, contexts, [sExp, hintType](MScopeKind_Inline scopeKind, SmTranslationContexts& contexts) -> SmExpected<ReExp> {
 
         // leave return type
         vector<MStmt*> mStmts;
@@ -736,7 +738,7 @@ expected<ReExp, DiagPtr> TranslateSExp_InlineToReExp(SExp_Inline* sExp, RType* h
     });
 }
 
-expected<MCreate, DiagPtr> TranslateSExpToMCreate(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<MCreate> TranslateSExpToMCreate(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     auto e_reExp = TranslateSExpToReExp(sExp, hintType, contexts);
     RETURN_ON_ERROR(e_reExp);
@@ -744,7 +746,7 @@ expected<MCreate, DiagPtr> TranslateSExpToMCreate(SExp* sExp, RType* hintType, S
     return TranslateReExpToMCreate(*e_reExp, contexts);
 }
 
-expected<MRead, DiagPtr> TranslateSExpToMRead(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
+SmExpected<MRead> TranslateSExpToMRead(SExp* sExp, RType* hintType, SmTranslationContexts& contexts)
 {
     auto e_reExp = TranslateSExpToReExp(sExp, hintType, contexts);
     RETURN_ON_ERROR(e_reExp);
@@ -752,7 +754,7 @@ expected<MRead, DiagPtr> TranslateSExpToMRead(SExp* sExp, RType* hintType, SmTra
     return TranslateReExpToMRead(*e_reExp, contexts);
 }
 
-expected<MLoc*, DiagPtr> TranslateSExpToMLoc(SExp* sExp, RType* hintType, bool bMaterializeExp, IDesignatedDiagnostic* notLocationDiag, SmTranslationContexts& contexts)
+SmExpected<MLoc*> TranslateSExpToMLoc(SExp* sExp, RType* hintType, bool bMaterializeExp, IDesignatedDiagnostic* notLocationDiag, SmTranslationContexts& contexts)
 {
     auto e_reExp = TranslateSExpToReExp(sExp, hintType, contexts);
     RETURN_ON_ERROR(e_reExp);
@@ -760,7 +762,7 @@ expected<MLoc*, DiagPtr> TranslateSExpToMLoc(SExp* sExp, RType* hintType, bool b
     return TranslateReExpToMLoc(*e_reExp, bMaterializeExp, notLocationDiag, contexts);
 }
 
-expected<MSharedExp*, DiagPtr> TranslateSExpToMSharedExp(SExp* sExp, SmTranslationContexts& contexts)
+SmExpected<MSharedExp*> TranslateSExpToMSharedExp(SExp* sExp, SmTranslationContexts& contexts)
 {
     auto e_irExp = TranslateSExpToIrExp(sExp, contexts);
     RETURN_ON_ERROR(e_irExp);

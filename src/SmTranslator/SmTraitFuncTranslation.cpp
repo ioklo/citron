@@ -35,7 +35,7 @@ public:
     SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory);
 
 public: // from ISmPhase4Task
-    std::expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
 };
 
 } // namespace
@@ -43,9 +43,10 @@ public: // from ISmPhase4Task
 
 namespace Citron {
 
-void SmTranslateTraitFunc(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateTraitFunc(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     phaseManager.AddTask<SmTraitFuncTask>(traitDeclContext, rTraitDecl, sTraitFuncDecl, rFactory);
+    return {};
 }
 
 namespace {
@@ -55,7 +56,7 @@ SmTraitFuncTask::SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTrai
 {
 }
 
-expected<void, DiagPtr> SmTraitFuncTask::RunPhase4(SmPhase4Context& context)
+SmExpected<void> SmTraitFuncTask::RunPhase4(SmPhase4Context& context)
 {
     auto* rTraitFuncDecl = context.MakeRDecl<RTraitFuncDecl>(rTraitDecl, sTraitFuncDecl->bStatic, RName::Normal(sTraitFuncDecl->name));
     auto typeParams = MakeTypeParams(rTraitDecl->GetAllTypeParamCount(), rTraitFuncDecl, sTraitFuncDecl->typeParams, rFactory);

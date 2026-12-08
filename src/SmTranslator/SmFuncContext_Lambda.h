@@ -1,6 +1,8 @@
 #pragma once
+#include <memory>
 #include "SmFuncContext.h"
 #include "Infra/RefPtr.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -31,7 +33,7 @@ public: // from SmFuncContext
 
     bool CanAccess(RDecl* target) override;
     std::optional<SmTypeRes> ResolveTypeIdentifier(InRef<RName> name) override;
-    std::expected<std::optional<SmBodyRes>, DiagPtr> ResolveIdentifier(InRef<RName> name) override;
+    SmExpected<std::optional<SmBodyRes>> ResolveIdentifier(InRef<RName> name) override;
 
     RFuncReturn GetUnboundFuncReturn() override;
     void SetOpenFuncReturn(RType* retType) override;

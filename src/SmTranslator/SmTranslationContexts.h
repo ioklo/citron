@@ -1,12 +1,12 @@
 #pragma once
 
 #include <memory>
-#include <expected>
 #include <vector>
 #include <optional>
 #include <string>
 #include <tuple>
 
+#include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
 #include "RSymbol/RNames.h"
 #include "RSymbol/RFuncReturn.h"
@@ -15,6 +15,7 @@
 #include "MIR/MScopeKind.h"
 #include "SmBodyRes.h"
 #include "SmFuncContext.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -39,8 +40,6 @@ using LoggerPtr = std::shared_ptr<class Logger>;
 using SmFactoryPtr = std::shared_ptr<class SmFactory>;
 class SmDeclContext;
 
-using DiagPtr = std::shared_ptr<struct Diag>;
-
 struct SmTranslationContexts
 {
     SmGlobalContextPtr globalContext;
@@ -53,15 +52,15 @@ struct SmTranslationContexts
     BinOpQueryServicePtr binOpQueryService;
 
 public:
-    std::expected<RTypeArguments*, DiagPtr> MakeRTypeArgs(std::span<STypeExp*> sTypeArgs);
+    SmExpected<RTypeArguments*> MakeRTypeArgs(std::span<STypeExp*> sTypeArgs);
 };
 
 SmTranslationContexts MakeTranslationContexts(InRefPtr<SmDeclContext> declContext, RFuncDecl* rFuncDecl, bool bSeqFunc, InRefPtr<Logger> logger, InRefPtr<RFactory> rFactory, InRefPtr<MFactory> mFactory, InRefPtr<SmFactory> smFactory, InRefPtr<BinOpQueryService> binOpQueryService);
 
 SmTranslationContexts MakeTranslationContexts_DefaultScope(SmTranslationContexts& contexts);
 SmTranslationContexts MakeTranslationContexts_LoopScope(size_t o_labelId, SmTranslationContexts& contexts);
-SmTranslationContexts MakeTranslationContexts_SwitchScope(std::optional<std::string>& o_label, SmTranslationContexts& contexts);
-std::tuple<size_t, SmTranslationContexts> MakeTranslationContexts_InlineScope(std::optional<std::string> o_label, RType* hintType, SmTranslationContexts& contexts);
+SmTranslationContexts MakeTranslationContexts_SwitchScope(InRef<std::optional<std::string>> o_label, SmTranslationContexts& contexts);
+std::tuple<size_t, SmTranslationContexts> MakeTranslationContexts_InlineScope(InRef<std::optional<std::string>> o_label, RType* hintType, SmTranslationContexts& contexts);
 
 template<typename TFunc>
 concept UsingTranslationContexts_InlineScopeFunc = requires(TFunc&& func, MScopeKind_Inline scopeKind, SmTranslationContexts& contexts)
@@ -80,9 +79,9 @@ SmTranslationContexts MakeTranslationContexts_Lambda(RFuncReturn&& funcRet, std:
 
 std::vector<ITransactionable*> BeginTransaction(SmTranslationContexts& contexts);
 
-std::expected<MInitExp_As*, DiagPtr> MakeMInitExp_As(MRead&& target, RType* testType, SmTranslationContexts& contexts);
+SmExpected<MInitExp_As*> MakeMInitExp_As(MRead&& target, RType* testType, SmTranslationContexts& contexts);
 
-std::expected<SmBodyRes, DiagPtr> ResolveIdentifier(InRef<RName> name, SmTranslationContexts& contexts);
+SmExpected<SmBodyRes> ResolveIdentifier(InRef<RName> name, SmTranslationContexts& contexts);
 
 
 } // namespace Citron

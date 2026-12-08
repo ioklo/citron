@@ -112,7 +112,7 @@ CheckEndReturnResult CheckEndReturn(RFuncDecl* rFuncDecl, vector<MStmt*>& mStmts
 
 }
 
-expected<MFuncBody, DiagPtr> SmPhase7Context::Translate(InRefPtr<SmDeclContext> declContext, RFuncDecl* rFuncDecl, bool bSeqFunc, std::span<SStmt*> sStmts)
+SmExpected<MFuncBody> SmPhase7Context::Translate(InRefPtr<SmDeclContext> declContext, RFuncDecl* rFuncDecl, bool bSeqFunc, std::span<SStmt*> sStmts)
 {   
     auto tContext = MakeTranslationContexts(declContext, rFuncDecl, bSeqFunc, logger, rFactory, mFactory, smFactory, binOpQueryService);
     auto e_scope = TranslateScopedSStmtsToMStmt_Scope(sStmts, tContext);

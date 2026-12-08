@@ -1,5 +1,6 @@
 #include "SmClassTranslation.h"
 #include "Infra/RefPtr.h"
+#include "Infra/Expected.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RTypeDeclOuter.h"
 #include "RSymbol/RNames.h"
@@ -35,17 +36,17 @@ public:
     {
     }
 
-    void operator()(auto* decl) { Visit(decl); }
+    SmExpected<void> operator()(auto* decl) { return Visit(decl); }
 
-    void Visit(SClassDecl* decl);
-    void Visit(SStructDecl* decl);
-    void Visit(SEnumDecl* decl);
-    void Visit(STraitDecl* decl);
-    void Visit(SImplTraitDecl* decl);
-    void Visit(STypeAliasDecl* elem);
-    void Visit(SClassFuncDecl* decl);
-    void Visit(SClassCtorDecl* decl);
-    void Visit(SClassVarDecl* decl);
+    SmExpected<void> Visit(SClassDecl* decl);
+    SmExpected<void> Visit(SStructDecl* decl);
+    SmExpected<void> Visit(SEnumDecl* decl);
+    SmExpected<void> Visit(STraitDecl* decl);
+    SmExpected<void> Visit(SImplTraitDecl* decl);
+    SmExpected<void> Visit(STypeAliasDecl* elem);
+    SmExpected<void> Visit(SClassFuncDecl* decl);
+    SmExpected<void> Visit(SClassCtorDecl* decl);
+    SmExpected<void> Visit(SClassVarDecl* decl);
 };
 
 } // namespace
@@ -55,16 +56,16 @@ public:
 
 namespace Citron {
 
-void SmTranslateClass(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter outer, SClassDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateClass(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter outer, SClassDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     RName name{RName::Normal(syntax->name)};
-    auto* rClassDecl = rFactory->MakeDecl<RClassDecl>(RDeclKey::Normal(name), outer, move(name), rFactory);
-
-    auto typeParams = MakeTypeParams(outer.GetDecl()->GetAllTypeParamCount(), rClassDecl, syntax->typeParams, rFactory);
-    rClassDecl->InitTypeParams(move(typeParams));
+    auto* rClassDecl = MakeRDeclWithTypeParams<RClassDecl>(
+        outer.GetDecl()->GetAllTypeParamCount(), syntax->typeParams, rFactory, 
+        RDeclKey::Normal(name), outer, move(name), rFactory);
     outer.AddType(rClassDecl);
 
     assert(false);
+    return {};
 
     // TODO: RDecl::MakeOpenTypeArgs는 전체적으로 typeArgs를 다시만드는데, 이 rDecl만큼만 만들게 할 수 있을 것이다
     // auto* openTypeArgs = rClassDecl->MakeOpenTypeArgs(*rFactory);
@@ -80,53 +81,60 @@ void SmTranslateClass(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter o
 
 namespace {
 
-void SmClassElemTranslator::Visit(SClassDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SClassDecl* decl)
 {
     throw NotImplementedException{};
 }
 
-void SmClassElemTranslator::Visit(SStructDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SStructDecl* decl)
 {
     auto accessor = MakeClassMemberAccessor(decl->accessModifier);
     RTypeDeclOuter_Class outer{rClass, accessor};
     SmTranslateStruct(classDeclContext, outer, decl, rFactory, phaseManager);
 }
 
-void SmClassElemTranslator::Visit(SEnumDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SEnumDecl* decl)
 {
     auto accessor = MakeClassMemberAccessor(decl->accessModifier);
     RTypeDeclOuter_Class outer{rClass, accessor};
-    SmTranslateEnum(classDeclContext, outer, decl, rFactory, phaseManager);
+    auto e_result = SmTranslateEnum(classDeclContext, outer, decl, rFactory, phaseManager);
+    RETURN_ON_ERROR(e_result);
+
+    return {};
 }
 
-void SmClassElemTranslator::Visit(STraitDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(STraitDecl* decl)
 {
     RTypeDeclOuter_Class outer{rClass, MakeClassMemberAccessor(decl->accessModifier)};
-    SmTranslateTrait(classDeclContext, outer, decl, rFactory, phaseManager);
+    auto e_result = SmTranslateTrait(classDeclContext, outer, decl, rFactory, phaseManager);
+    RETURN_ON_ERROR(e_result);
+    return {};
 }
 
-void SmClassElemTranslator::Visit(SImplTraitDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SImplTraitDecl* decl)
 {
-    SmTranslateImplTrait(decl, classDeclContext, RImplTraitDeclOuter{rClass}, rFactory, phaseManager);
+    auto e_result = SmTranslateImplTrait(decl, classDeclContext, RImplTraitDeclOuter{rClass}, rFactory, phaseManager);
+    RETURN_ON_ERROR(e_result);
+    return {};
 }
 
-void SmClassElemTranslator::Visit(STypeAliasDecl* elem)
+SmExpected<void> SmClassElemTranslator::Visit(STypeAliasDecl* elem)
 {
     // TODO: [79] type alias 구현
     throw NotImplementedException{};
 }
 
-void SmClassElemTranslator::Visit(SClassFuncDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SClassFuncDecl* decl)
 {
     throw NotImplementedException{};
 }
 
-void SmClassElemTranslator::Visit(SClassCtorDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SClassCtorDecl* decl)
 {
     throw NotImplementedException{};
 }
 
-void SmClassElemTranslator::Visit(SClassVarDecl* decl)
+SmExpected<void> SmClassElemTranslator::Visit(SClassVarDecl* decl)
 {
     throw NotImplementedException{};
 }

@@ -1,6 +1,7 @@
 #include "SExpToIrExp.h"
 
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RTypes.h"
 #include "RSymbol/RTypeArguments.h"
@@ -24,7 +25,7 @@ namespace {
 // SExp_Member의 base부분에 대한 translator
 struct SExpToIrExpTranslator
 {
-    using ResultType = expected<IrExp*, DiagPtr>;
+    using ResultType = SmExpected<IrExp*>;
     SmTranslationContexts& contexts;
 
     ResultType HandleDefault(SExp* exp)
@@ -101,7 +102,7 @@ struct SExpToIrExpTranslator
 
 } // namespace 
 
-expected<IrExp*, DiagPtr> TranslateSExpToIrExp(SExp* sExp, SmTranslationContexts& contexts)
+SmExpected<IrExp*> TranslateSExpToIrExp(SExp* sExp, SmTranslationContexts& contexts)
 {   
     return Accept(SExpToIrExpTranslator{contexts}, sExp);
 }

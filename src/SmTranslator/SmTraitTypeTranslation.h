@@ -1,5 +1,6 @@
 #pragma once
 #include "Infra/RefPtr.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -9,6 +10,6 @@ class RFactory;
 class SmDeclContext;
 class SmPhaseManager;
 
-void SmTranslateTraitType(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitDecl* rTraitDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
+SmExpected<void> SmTranslateTraitType(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitDecl* rTraitDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
 
 } // namespace Citron

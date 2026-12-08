@@ -36,7 +36,7 @@ public:
     {
     }
 
-    std::expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
 };
 
 } // namespace
@@ -44,17 +44,18 @@ public:
 
 namespace Citron {
 
-void SmTranslateEnumElemVar(InRefPtr<SmDeclContext> enumElemDeclContext, SEnumElemVarDecl* sEnumElemVar, REnumElemDecl* rEnumElem, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateEnumElemVar(InRefPtr<SmDeclContext> enumElemDeclContext, SEnumElemVarDecl* sEnumElemVar, REnumElemDecl* rEnumElem, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     RName elemVarName{RName::Normal(sEnumElemVar->name)};
     auto* rEnumElemVar = rFactory->MakeDecl<REnumElemVarDecl>(RDeclKey::Normal(elemVarName), rEnumElem, move(elemVarName));
 
     phaseManager.AddTask<SmEnumElemVarTranslator>(enumElemDeclContext, rEnumElemVar, sEnumElemVar, rFactory);
+    return {};
 }
 
 namespace {
 
-expected<void, DiagPtr> SmEnumElemVarTranslator::RunPhase4(SmPhase4Context& context)
+SmExpected<void> SmEnumElemVarTranslator::RunPhase4(SmPhase4Context& context)
 {
     SmTypeTranslationContexts typeTranslationContexts{SmTypeResolveScope_DeclContext{enumElemDeclContext.get()}, rFactory.get()};
 

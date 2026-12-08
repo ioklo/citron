@@ -39,7 +39,7 @@ namespace {
 
 struct CallableTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
     SArguments* sArgs;
     SmTranslationContexts& contexts;
 
@@ -373,7 +373,7 @@ struct CallableTranslator
 
 } // namespace
 
-expected<ImExp*, DiagPtr> TranslateSExp_CallToImExp(SExp_Call* sExp, SmTranslationContexts& contexts)
+SmExpected<ImExp*> TranslateSExp_CallToImExp(SExp_Call* sExp, SmTranslationContexts& contexts)
 {
     auto e_imCallable = TranslateSExpToImExp(sExp->callable, /*hintType*/nullptr, contexts);
     RETURN_ON_ERROR(e_imCallable);

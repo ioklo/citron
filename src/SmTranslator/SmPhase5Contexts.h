@@ -1,21 +1,22 @@
 #pragma once
-#include <memory>
-#include <expected>
 #include <span>
-#include "Infra/Ref.h"
-#include "RSymbol/RNames.h"
+#include "Syntax/Syntax.h"
 #include "RSymbol/RAppliedDecl.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
-using DiagPtr = std::shared_ptr<struct Diag>;
 class STypeExp;
+class RDecl;
 class RTraitDecl;
 class RTypeParam;
 class RFactory;
+class RFuncReturn;
+struct RFuncParameter;
 class SmDeclContext;
 class SmPhaseManager;
 class SmFactory;
+class SmTypeResolveScope;
 
 struct SmPhase5Contexts
 {
@@ -24,7 +25,9 @@ struct SmPhase5Contexts
     SmFactory* smFactory;
     
 public:
-    std::expected<RAppliedDecl<RTraitDecl>, DiagPtr> MakeTrait(STypeExp* sTypeExp, SmDeclContext* declContext, std::span<RTypeParam*> typeParams);
+    SmExpected<RFuncReturn> MakeFuncReturn(SFuncReturn& funcRet, RDecl* funcDecl, std::span<RTypeParam*> typeParams, SmTypeResolveScope scope);
+    SmExpected<std::tuple<std::vector<RFuncParameter>, bool>> MakeFuncParameters(std::span<SFuncParam> sParams, SmTypeResolveScope scope);
+    SmExpected<RAppliedDecl<RTraitDecl>> MakeTrait(STypeExp* sTypeExp, SmDeclContext* declContext, std::span<RTypeParam*> typeParams);
 };
 
 } // namespace Citron

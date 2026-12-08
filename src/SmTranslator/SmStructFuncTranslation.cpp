@@ -42,8 +42,8 @@ public:
     {
     }
 
-    std::expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) override;
-    std::expected<MFuncBody, DiagPtr> RunPhase7(SmPhase7Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
 };
 
 } // namespace
@@ -51,14 +51,15 @@ public:
 
 namespace Citron {
 
-void SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     phaseManager.AddTask<StructFuncTask>(structDeclContext, rStructDecl, syntax, rFactory);
+    return {};
 }
 
 namespace {
 
-expected<void, DiagPtr> StructFuncTask::RunPhase4(SmPhase4Context& context)
+SmExpected<void> StructFuncTask::RunPhase4(SmPhase4Context& context)
 {
     auto accessor = MakeStructMemberAccessor(sStructFunc->accessModifier);
 
@@ -90,7 +91,7 @@ expected<void, DiagPtr> StructFuncTask::RunPhase4(SmPhase4Context& context)
     return {};
 }
 
-expected<MFuncBody, DiagPtr> StructFuncTask::RunPhase7(SmPhase7Context& context)
+SmExpected<MFuncBody> StructFuncTask::RunPhase7(SmPhase7Context& context)
 {
     SmDeclContextPtr structFuncDeclContext = MakePtr<SmDeclContext_Decl<RStructFuncDecl>>(structDeclContext, rStructFunc, rStructFunc->MakeOpenTypeArgs(*rFactory));
     return context.Translate(structFuncDeclContext, rStructFunc, sStructFunc->bSequence, sStructFunc->body);

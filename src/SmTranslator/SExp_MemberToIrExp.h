@@ -1,16 +1,12 @@
 #pragma once
-
-#include <memory>
-#include <expected>
+#include "SmExpected.h"
 
 namespace Citron {
-
-using DiagPtr = std::shared_ptr<struct Diag>;
 
 struct IrExp;
 struct SmTranslationContexts;
 class SExp_Member;
 
-std::expected<IrExp*, DiagPtr> TranslateSExp_MemberToIrExp(SExp_Member* sExp, SmTranslationContexts& contexts);
+SmExpected<IrExp*> TranslateSExp_MemberToIrExp(SExp_Member* sExp, SmTranslationContexts& contexts);
 
 } // namespace Citron

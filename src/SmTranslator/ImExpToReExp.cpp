@@ -21,10 +21,10 @@ namespace Citron {
 
 namespace {
 
-// expected<ReExp, DiagPtr>을 돌려준다
+// SmExpected<ReExp>을 돌려준다
 struct ImExpToReExpTranslator
 {   
-    using ResultType = expected<ReExp, DiagPtr>;
+    using ResultType = SmExpected<ReExp>;
     SmTranslationContexts& contexts;
 
     ImExpToReExpTranslator(SmTranslationContexts& contexts)
@@ -140,7 +140,7 @@ public:
 }
 
 // outermost로 변경
-expected<ReExp, DiagPtr> TranslateImExpToReExp(ImExp* imExp, SmTranslationContexts& contexts)
+SmExpected<ReExp> TranslateImExpToReExp(ImExp* imExp, SmTranslationContexts& contexts)
 {
     ImExpToReExpTranslator translator{contexts};
     return Accept(translator, imExp);

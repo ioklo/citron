@@ -28,7 +28,7 @@ std::optional<SmTypeRes> SmFuncContext_FuncDecl::ResolveTypeIdentifier(InRef<RNa
     return funcDeclContext->ResolveTypeIdentifier(name); // declContext에서 type identifier를 검색한다
 }
 
-expected<optional<SmBodyRes>, DiagPtr> SmFuncContext_FuncDecl::ResolveIdentifier(InRef<RName> name)
+SmExpected<optional<SmBodyRes>> SmFuncContext_FuncDecl::ResolveIdentifier(InRef<RName> name)
 {
     // 함수 인자는 최상위 ScopeContext에서 관리한다
     auto o_declRes = funcDeclContext->ResolveIdentifier(name);

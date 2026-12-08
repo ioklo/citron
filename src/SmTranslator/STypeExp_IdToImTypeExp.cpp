@@ -16,7 +16,7 @@ namespace Citron {
 
 namespace {
 
-expected<optional<ImTypeExp>, DiagPtr> HandleReservedType(std::string_view name, span<STypeExp*> typeArgs, RFactory* rFactory)
+SmExpected<optional<ImTypeExp>> HandleReservedType(std::string_view name, span<STypeExp*> typeArgs, RFactory* rFactory)
 {
     if (name == "void")
     {
@@ -45,7 +45,7 @@ expected<optional<ImTypeExp>, DiagPtr> HandleReservedType(std::string_view name,
 
 }
 
-expected<RTypeArguments*, DiagPtr> MakeTypeArguments(RTypeArguments* outerTypeArgs, std::span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<RTypeArguments*> MakeTypeArguments(RTypeArguments* outerTypeArgs, std::span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
     auto e_memberTypeArgs = MakeRTypeArguments(sMemberTypeArgs, contexts);
     RETURN_ON_ERROR(e_memberTypeArgs);
@@ -54,9 +54,9 @@ expected<RTypeArguments*, DiagPtr> MakeTypeArguments(RTypeArguments* outerTypeAr
 }
 
 // SmTypeRes <TypeArgs> => ImTypeExp
-expected<ImTypeExp, DiagPtr> TranslateSmTypeResAndSTypeArgsToImTypeExp(SmTypeRes&& typeRes, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateSmTypeResAndSTypeArgsToImTypeExp(SmTypeRes&& typeRes, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
-    return move(typeRes).Visit([sMemberTypeArgs, &contexts](auto&& typeRes) -> expected<ImTypeExp, DiagPtr> {
+    return move(typeRes).Visit([sMemberTypeArgs, &contexts](auto&& typeRes) -> SmExpected<ImTypeExp> {
 
         using T = remove_cvref_t<decltype(typeRes)>;
 
@@ -120,7 +120,7 @@ expected<ImTypeExp, DiagPtr> TranslateSmTypeResAndSTypeArgsToImTypeExp(SmTypeRes
     });
 }
 
-expected<ImTypeExp, DiagPtr> TranslateSTypeExp_IdToImTypeExp(STypeExp_Id* sTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateSTypeExp_IdToImTypeExp(STypeExp_Id* sTypeExp, SmTypeTranslationContexts& contexts)
 {
     auto e_o_typeRes = HandleReservedType(sTypeExp->name, sTypeExp->typeArgs, contexts.rFactory);
     RETURN_ON_ERROR(e_o_typeRes);

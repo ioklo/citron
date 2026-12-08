@@ -13,9 +13,9 @@ using namespace std;
 
 namespace Citron {
 
-expected<MCreate, DiagPtr> TranslateReExpToMCreate(ReExp& reExp, SmTranslationContexts& contexts)
+SmExpected<MCreate> TranslateReExpToMCreate(ReExp& reExp, SmTranslationContexts& contexts)
 {
-    return visit([&contexts](auto& reExp) -> expected<MCreate, DiagPtr> {
+    return visit([&contexts](auto& reExp) -> SmExpected<MCreate> {
 
         using T = remove_cvref_t<decltype(reExp)>;
 
@@ -69,9 +69,9 @@ expected<MCreate, DiagPtr> TranslateReExpToMCreate(ReExp& reExp, SmTranslationCo
     }, reExp);
 }
 
-expected<MRead, DiagPtr> TranslateReExpToMRead(ReExp& reExp, SmTranslationContexts& contexts)
+SmExpected<MRead> TranslateReExpToMRead(ReExp& reExp, SmTranslationContexts& contexts)
 {
-    return visit([&contexts](auto& reExp) -> expected<MRead, DiagPtr> {
+    return visit([&contexts](auto& reExp) -> SmExpected<MRead> {
 
         using T = remove_cvref_t<decltype(reExp)>;
         if constexpr (same_as<T, ReExp_Loc>) 
@@ -106,9 +106,9 @@ expected<MRead, DiagPtr> TranslateReExpToMRead(ReExp& reExp, SmTranslationContex
     }, reExp);
 }
 
-expected<MLoc*, DiagPtr> TranslateReExpToMLoc(ReExp& reExp, bool bMaterializeExp, IDesignatedDiagnostic* notLocationDiag, SmTranslationContexts& contexts)
+SmExpected<MLoc*> TranslateReExpToMLoc(ReExp& reExp, bool bMaterializeExp, IDesignatedDiagnostic* notLocationDiag, SmTranslationContexts& contexts)
 {
-    return visit([bMaterializeExp, notLocationDiag, &contexts](auto& reExp) -> expected<MLoc*, DiagPtr> {
+    return visit([bMaterializeExp, notLocationDiag, &contexts](auto& reExp) -> SmExpected<MLoc*> {
 
         using T = remove_cvref_t<decltype(reExp)>;
         if constexpr (same_as<T, ReExp_Loc>) { return reExp.mLoc; }

@@ -33,13 +33,13 @@ namespace {
 
 struct VarDeclElemTranslator
 {
-    using ResultType = expected<void, DiagPtr>;
+    using ResultType = SmExpected<void>;
 
     vector<MStmt*>& outStmts;
     span<SVarDeclElement> elems;
     SmTranslationContexts& contexts;
 
-    expected<void, DiagPtr> CheckVarConsistencyPlainVar(RType* initExpType)
+    SmExpected<void> CheckVarConsistencyPlainVar(RType* initExpType)
     {
         // 1단계 까지만 체크하고 나머지는 넘어간다
         if (auto* interfaceType = dynamic_cast<RType_Interface*>(initExpType))
@@ -68,7 +68,7 @@ struct VarDeclElemTranslator
         return {};
     }
 
-    expected<void, DiagPtr> CheckVarConsistency(SVarDeclType_VarKind kind, RType* initExpType)
+    SmExpected<void> CheckVarConsistency(SVarDeclType_VarKind kind, RType* initExpType)
     {
         // var 꼴별로 에러 체크
         switch (kind)
@@ -317,7 +317,7 @@ struct VarDeclElemTranslator
 
 } // namespace
 
-expected<void, DiagPtr> TranslateSVarDeclToMStmts(std::vector<MStmt*>& outStmts, SVarDecl* varDecl, SmTranslationContexts& contexts)
+SmExpected<void> TranslateSVarDeclToMStmts(std::vector<MStmt*>& outStmts, SVarDecl* varDecl, SmTranslationContexts& contexts)
 {
     VarDeclElemTranslator translator{outStmts, varDecl->elements, contexts};
     return Accept(translator, varDecl->type);

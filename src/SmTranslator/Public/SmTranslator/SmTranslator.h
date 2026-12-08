@@ -1,10 +1,9 @@
 #pragma once
 #include "SmTranslatorConfig.h"
 
-#include <memory>
-#include <expected>
 #include <span>
-
+#include <expected>
+#include <memory>
 #include "Infra/RefPtr.h"
 #include "Syntax/Syntax.h"
 

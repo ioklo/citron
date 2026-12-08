@@ -1,7 +1,4 @@
 #pragma once
-
-#include <memory>
-#include <vector>
 #include "RSymbol/ROuterAppliedDecl.h"
 #include "RSymbol/RFuncDecl.h"
 

@@ -1,5 +1,6 @@
 #include "SmStructTranslation.h"
 
+#include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
 
@@ -9,11 +10,12 @@
 #include "RSymbol/RStructVarDecl.h"
 #include "RSymbol/RStructCtorDecl.h"
 #include "RSymbol/RImplTraitDeclOuter.h"
+#include "RSymbol/RFactory.h"
 
 #include "CommonTranslation.h"
 #include "SmPhaseManager.h"
-#include "SmPhase2Context.h"
-#include "SmPhase6Context.h"
+#include "SmPhase4Context.h"
+#include "SmPhase5Contexts.h"
 #include "Misc.h"
 #include "SmTypeTranslation.h"
 #include "SmTypeResolveScope.h"
@@ -27,8 +29,8 @@
 #include "SmEnumTranslation.h"
 
 #include "ISmPhaseTask.h"
-#include "ISmPhase2Task.h"
-#include "ISmPhase6Task.h"
+#include "ISmPhase4Task.h"
+#include "ISmPhase5Task.h"
 
 using namespace std;
 
@@ -49,24 +51,24 @@ public:
     {
     }
 
-    void operator()(auto* decl) { Visit(decl); }
+    SmExpected<void> operator()(auto* decl) { return Visit(decl); }
 
-    void Visit(SClassDecl* decl);
-    void Visit(SStructDecl* decl);
-    void Visit(SEnumDecl* decl);
-    void Visit(STraitDecl* decl);
-    void Visit(SImplTraitDecl* decl);
-    void Visit(STypeAliasDecl* decl);
-    void Visit(SStructFuncDecl* decl);
-    void Visit(SStructCtorDecl* decl);
-    void Visit(SStructDtorDecl* decl);
-    void Visit(SStructVarDecl* decl);
+    SmExpected<void> Visit(SClassDecl* decl);
+    SmExpected<void> Visit(SStructDecl* decl);
+    SmExpected<void> Visit(SEnumDecl* decl);
+    SmExpected<void> Visit(STraitDecl* decl);
+    SmExpected<void> Visit(SImplTraitDecl* decl);
+    SmExpected<void> Visit(STypeAliasDecl* decl);
+    SmExpected<void> Visit(SStructFuncDecl* decl);
+    SmExpected<void> Visit(SStructCtorDecl* decl);
+    SmExpected<void> Visit(SStructDtorDecl* decl);
+    SmExpected<void> Visit(SStructVarDecl* decl);
 };
 
 class SmStructTask
     : public ISmPhaseTask
-    , public ISmPhase2Task
-    , public ISmPhase6Task
+    , public ISmPhase4Task
+    , public ISmPhase5Task
 {
     SmDeclContextPtr structDeclContext;
     RStructDecl* rStructDecl;
@@ -74,12 +76,12 @@ class SmStructTask
 
 public:
     SmStructTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructDecl* syntax);
-    std::expected<void, DiagPtr> RunPhase2(SmPhase2Context& context) override;
-    void RunPhase6(SmPhase6Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<void> RunPhase5(SmPhase5Contexts& context) override;
 
 
 private:
-    void SynthesizeMemberwiseCtor(SmPhase6Context& context);
+    SmExpected<void> SynthesizeMemberwiseCtor(SmPhase5Contexts& context);
 };
 
 } // namespace
@@ -88,7 +90,7 @@ private:
 namespace Citron {
 
 // prepare task
-void SmTranslateStruct(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter outer, SStructDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStruct(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter outer, SStructDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     RName name{RName::Normal(syntax->name)};
     auto* rStructDecl = rFactory->MakeDecl<RStructDecl>(RDeclKey::Normal(name), outer, move(name), rFactory);
@@ -106,66 +108,69 @@ void SmTranslateStruct(InRefPtr<SmDeclContext> outerDeclContext, RTypeDeclOuter 
     // child     
     for (auto& memberDecl : syntax->memberDecls)
     {
-        visit(SmStructElemTranslator{structDeclContext, rStructDecl, rFactory, phaseManager}, memberDecl);
+        auto e_result = visit(SmStructElemTranslator{structDeclContext, rStructDecl, rFactory, phaseManager}, memberDecl);
+        RETURN_ON_ERROR(e_result);
     }
+
+    return {};
 }
 
 namespace {
 
-void SmStructElemTranslator::Visit(SClassDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SClassDecl* decl)
 {
     throw NotImplementedException{};
 }
 
-void SmStructElemTranslator::Visit(SStructDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SStructDecl* decl)
 {
     auto accessor = MakeStructMemberAccessor(decl->accessModifier);
     RTypeDeclOuter_Struct outer{rStruct, accessor};
-    SmTranslateStruct(structDeclContext, outer, decl, rFactory, phaseManager);
+    return SmTranslateStruct(structDeclContext, outer, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(SEnumDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SEnumDecl* decl)
 {
     auto accessor = MakeStructMemberAccessor(decl->accessModifier);
     RTypeDeclOuter_Struct outer{rStruct, accessor};
-    SmTranslateEnum(structDeclContext, outer, decl, rFactory, phaseManager);
+    return SmTranslateEnum(structDeclContext, outer, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(STraitDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(STraitDecl* decl)
 {
     RTypeDeclOuter_Struct outer{rStruct, MakeStructMemberAccessor(decl->accessModifier)};
-    SmTranslateTrait(structDeclContext, outer, decl, rFactory, phaseManager);
+    return SmTranslateTrait(structDeclContext, outer, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(SImplTraitDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SImplTraitDecl* decl)
 {
-    SmTranslateImplTrait(decl, structDeclContext, RImplTraitDeclOuter{rStruct}, rFactory, phaseManager);
+    return SmTranslateImplTrait(decl, structDeclContext, RImplTraitDeclOuter{rStruct}, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(STypeAliasDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(STypeAliasDecl* decl)
 {
     // TODO: [79] type alias 구현
     throw NotImplementedException{};
 }
 
-void SmStructElemTranslator::Visit(SStructFuncDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SStructFuncDecl* decl)
 {
-    SmTranslateStructFunc(structDeclContext, rStruct, decl, rFactory, phaseManager);
+    return SmTranslateStructFunc(structDeclContext, rStruct, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(SStructCtorDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SStructCtorDecl* decl)
 {
-    SmTranslateStructCtor(structDeclContext, rStruct, decl, rFactory, phaseManager);
+    return SmTranslateStructCtor(structDeclContext, rStruct, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(SStructDtorDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SStructDtorDecl* decl)
 {
-    SmTranslateStructDtor(structDeclContext, rStruct, decl, rFactory, phaseManager);
+    return SmTranslateStructDtor(structDeclContext, rStruct, decl, rFactory, phaseManager);
 }
 
-void SmStructElemTranslator::Visit(SStructVarDecl* decl)
+SmExpected<void> SmStructElemTranslator::Visit(SStructVarDecl* decl)
 {
-    SmTranslateStructVar(structDeclContext, rStruct, decl, rFactory, phaseManager);
+    return SmTranslateStructVar(structDeclContext, rStruct, decl, rFactory, phaseManager);
 }
 
 SmStructTask::SmStructTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructDecl* syntax)
@@ -173,7 +178,7 @@ SmStructTask::SmStructTask(InRefPtr<SmDeclContext> structDeclContext, RStructDec
 {
 }
 
-expected<void, DiagPtr> SmStructTask::RunPhase2(SmPhase2Context& context)
+SmExpected<void> SmStructTask::RunPhase4(SmPhase4Context& context)
 {
     // NOTICE: struct, class의 base부분을 볼때는 base 전용 type lookup을 해야한다 
     // (type parameter는 검색이 되지만, {멤버 타입/base타입의 멤버타입}은 검색이 안되게) => SmTypeResolveScope_DeclHeader를 만들었다
@@ -192,13 +197,13 @@ expected<void, DiagPtr> SmStructTask::RunPhase2(SmPhase2Context& context)
     return {};
 }
 
-void SmStructTask::RunPhase6(SmPhase6Context& context)
+SmExpected<void> SmStructTask::RunPhase5(SmPhase5Contexts& context)
 {
-    SynthesizeMemberwiseCtor(context);
+    return SynthesizeMemberwiseCtor(context);
 }
 
 
-void SmStructTask::SynthesizeMemberwiseCtor(SmPhase6Context& context)
+SmExpected<void> SmStructTask::SynthesizeMemberwiseCtor(SmPhase5Contexts& context)
 {
     // memberwise constructor, 시그니처만 만든다 (resolve identifier용)
     vector<RFuncParameter> rParameters;
@@ -206,10 +211,11 @@ void SmStructTask::SynthesizeMemberwiseCtor(SmPhase6Context& context)
     for (auto* rVarDecl : rStructDecl->GetUnboundVars())
         rParameters.emplace_back(RFuncParameterKind::Init, rVarDecl->GetUnboundDeclType(), rVarDecl->GetName());
 
-    auto* rCtor = context.MakeRDecl<RStructCtorDecl>(rStructDecl, RStructMemberAccessor::Public, RStructCtorKind::Memberwise);
+    auto* rCtor = context.rFactory->MakeDecl<RStructCtorDecl>(rStructDecl, RStructMemberAccessor::Public, RStructCtorKind::Memberwise);
     rCtor->Init(RDeclKey::Ctor(rParameters), vector<RTypeParam*>{}, move(rParameters), /*bLastParameterVariadic*/false);
 
     rStructDecl->AddCtor(rCtor);
+    return {};
 }
 
 } // namespace

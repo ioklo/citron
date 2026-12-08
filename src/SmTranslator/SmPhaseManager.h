@@ -3,16 +3,15 @@
 #include <memory>
 #include <concepts>
 #include <utility>
-#include <expected>
 #include "Infra/RefPtr.h"
 #include "ISmPhaseTask.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
 struct MFuncBody;
 
 using LoggerPtr = std::shared_ptr<class Logger>;
-using DiagPtr = std::shared_ptr<struct Diag>;
 using MFactoryPtr = std::shared_ptr<class MFactory>;
 using RFactoryPtr = std::shared_ptr<class RFactory>;
 
@@ -21,7 +20,7 @@ using BinOpQueryServicePtr = std::shared_ptr<class BinOpQueryService>;
 
 // Phase1 : BuildTypeSymbolPhase (body-space에서 만들어지는 lambda 제외)
 // Phase2 : BuildTypeHierarchyPhase (상속 구조 확정과, type alias resolve를 같이 진행합니다)
-// Phase3 : PostBuildTypeHierarchyPhase, (BuildTrait)
+// Phase3 : PostBuildTypeHierarchyPhase, (TraitType)
 // Phase4 : BuildNonTypeSymbolPhase (func, var)
 // Phase5 : PostBuildNonTypeSymbolPhase (impl ...)
 // Phase6 : SynthesizeImplicitPhase (memberwise-ctor)
@@ -52,6 +51,8 @@ class SmPhaseManager
     std::vector<ISmPhase6Task*> phase6Tasks;
     std::vector<ISmPhase7Task*> phase7Tasks;
 
+    bool running{false};
+
 public:
     SmPhaseManager(
         InRefPtr<Logger> logger, 
@@ -61,7 +62,7 @@ public:
 
     template<typename TSmPhaseTask, typename... TArgs>
     void AddTask(TArgs&&... args);
-    std::expected<std::vector<MFuncBody>, DiagPtr> Run();
+    SmExpected<std::vector<MFuncBody>> Run();
 };
 
 } // namespace Citron
@@ -77,6 +78,8 @@ void SmPhaseManager::AddTask(TArgs&&... args)
     auto* pTask = task.get();
 
     phaseTasks.push_back(move(task));
+
+    assert(!running);
 
     if constexpr (std::derived_from<TSmPhaseTask, ISmPhase2Task>) phase2Tasks.push_back(pTask);
     if constexpr (std::derived_from<TSmPhaseTask, ISmPhase3Task>) phase3Tasks.push_back(pTask);

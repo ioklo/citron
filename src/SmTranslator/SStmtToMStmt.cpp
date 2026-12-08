@@ -3,8 +3,8 @@
 #include <optional>
 #include <variant>
 #include <cassert>
-#include <expected>
 
+#include "Infra/Ref.h"
 #include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
@@ -12,7 +12,6 @@
 #include "Logging/Diag.h"
 
 #include "Syntax/Syntax.h"
-#include "Logging/Logger.h"
 #include "RSymbol/RFuncReturn.h"
 #include "RSymbol/RTypes.h"
 #include "RSymbol/RFuncDecl.h"
@@ -49,13 +48,13 @@ struct RLambdaDeclAndArgs
     std::vector<MArgument> args;   // ctor args
 };
 
-expected<void, DiagPtr> TranslateSStmtToMStmts(std::vector<MStmt*>& outStmts, SStmt* sStmt, SmTranslationContexts& contexts);
-expected<MStmt_Scope*, DiagPtr> TranslateScopedSEmbeddableStmtToMStmt_Scope(SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts);
-expected<MStmt_Scope*, DiagPtr> TranslateLoopSEmbeddableStmtToMStmt_Scope(std::optional<std::string>& o_label, SEmbeddableStmt* sEmbedStmt, SmTranslationContexts& contexts);
-expected<void, DiagPtr> TranslateSEmbeddableStmtToMStmts(std::vector<MStmt*>& outStmts, SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts);
-expected<void, DiagPtr> TranslateSForStmtInitializerToMStmts(SForStmtInitializer* forInit, vector<MStmt*>& outStmts, SmTranslationContexts& contexts);
-expected<MStmt*, DiagPtr> TranslateSExpToMStmt(SExp* sExp, RType* hintType, IDesignatedDiagnostic* designatedDiag, SmTranslationContexts& contexts);
-expected<RLambdaDeclAndArgs, DiagPtr> TranslateSLambdaBodyToRLambdaAndArgs(RType* retType, vector<SLambdaExpParam>& sParams, vector<SStmt*>& sBody, SmTranslationContexts& contexts);
+SmExpected<void> TranslateSStmtToMStmts(std::vector<MStmt*>& outStmts, SStmt* sStmt, SmTranslationContexts& contexts);
+SmExpected<MStmt_Scope*> TranslateScopedSEmbeddableStmtToMStmt_Scope(SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts);
+SmExpected<MStmt_Scope*> TranslateLoopSEmbeddableStmtToMStmt_Scope(InRef<std::optional<std::string>> o_label, SEmbeddableStmt* sEmbedStmt, SmTranslationContexts& contexts);
+SmExpected<void> TranslateSEmbeddableStmtToMStmts(std::vector<MStmt*>& outStmts, SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts);
+SmExpected<void> TranslateSForStmtInitializerToMStmts(SForStmtInitializer* forInit, vector<MStmt*>& outStmts, SmTranslationContexts& contexts);
+SmExpected<MStmt*> TranslateSExpToMStmt(SExp* sExp, RType* hintType, IDesignatedDiagnostic* designatedDiag, SmTranslationContexts& contexts);
+SmExpected<RLambdaDeclAndArgs> TranslateSLambdaBodyToRLambdaAndArgs(RType* retType, vector<SLambdaExpParam>& sParams, vector<SStmt*>& sBody, SmTranslationContexts& contexts);
 
 bool IsTopLevelExp(MExp* exp)
 {
@@ -84,7 +83,7 @@ bool IsTopLevelInitExp(MInitExp* initExp)
 
 struct SStmtToMStmtsTranslator
 {
-    using ResultType = expected<void, DiagPtr>;
+    using ResultType = SmExpected<void>;
 
     vector<MStmt*>& outStmts;
     SmTranslationContexts& contexts;
@@ -165,7 +164,7 @@ struct SStmtToMStmtsTranslator
         }
     }
     
-    expected<MStmt_For*, DiagPtr> MakeInnerFor(SStmt_For* stmt, SmTranslationContexts& forOuterContexts)
+    SmExpected<MStmt_For*> MakeInnerFor(SStmt_For* stmt, SmTranslationContexts& forOuterContexts)
     {
         optional<MTopLevel_Read> mCond;
         if (stmt->cond)
@@ -538,7 +537,7 @@ struct SStmtToMStmtsTranslator
         //    }
 
         //    // syntax의 enumerableExp를 사용해서 enumerator를 가져오는 Exp를 생성한다
-        //    expected<MExp*, DiagPtr> MakeEnumeratorExp()
+        //    SmExpected<MExp*> MakeEnumeratorExp()
         //    {
         //        // TranslationResult<(Exp, IType)> Error() => TranslationResult.Error<(Exp, IType)>();
         //        DesignatedDiagnostic<Error_ResolveIdentifier_ExpressionIsNotLocation> designatedDiag;
@@ -594,7 +593,7 @@ struct SStmtToMStmtsTranslator
         //        return TranslateRFuncAndNArgsToMStmt(result.decl, result.outerTypeArgs, *e_nEnumerable, {}, contexts);
         //    }
 
-        //    expected<MExp*, DiagPtr> MakeNextExpAndInferItemVarType(RType* enumeratorType)
+        //    SmExpected<MExp*> MakeNextExpAndInferItemVarType(RType* enumeratorType)
         //    {
         //        auto o_rMember = enumeratorType->GetMember(RNames::Next, /*explicitMemberTypeArgsCount*/0);
         //        if (!o_rMember) return unexpected{MakePtr<Error_NotImplemented>()};
@@ -664,7 +663,7 @@ struct SStmtToMStmtsTranslator
         //        optional<CastInfo> castInfo;
         //    };
 
-        //    expected<NextExpAndCastExp, DiagPtr> MakeNextExpAndCastExp(RType* enumeratorType, RType* itemTypeFromSyntax)
+        //    SmExpected<NextExpAndCastExp> MakeNextExpAndCastExp(RType* enumeratorType, RType* itemTypeFromSyntax)
         //    {
         //        auto rDeclRes = enumeratorType->GetMember(RNames::Next, /*explicitMemberTypeArgsCount*/0);
         //        if (!rDeclRes) return unexpected{MakePtr<Error_NotImplemented>()};
@@ -750,7 +749,7 @@ struct SStmtToMStmtsTranslator
         //        }
         //    }
 
-        //    expected<vector<MStmt*>, DiagPtr> MakeBody(RType* itemVarType)
+        //    SmExpected<vector<MStmt*>> MakeBody(RType* itemVarType)
         //    {
         //        // 루프 컨텍스트를 하나 열고
         //        auto bodyContext = UsingLoopScope(stmt->o_label, contexts);
@@ -763,7 +762,7 @@ struct SStmtToMStmtsTranslator
         //    }
 
         //public:
-        //    expected<void, DiagPtr> Translate()
+        //    SmExpected<void> Translate()
         //    {
         //        auto e_enumerator = MakeEnumeratorExp();
         //        RETURN_ON_ERROR(e_enumerator);
@@ -857,19 +856,19 @@ struct SStmtToMStmtsTranslator
     }
 };
 
-expected<void, DiagPtr> TranslateSStmtToMStmts(vector<MStmt*>& outStmts, SStmt* sStmt, SmTranslationContexts& contexts)
+SmExpected<void> TranslateSStmtToMStmts(vector<MStmt*>& outStmts, SStmt* sStmt, SmTranslationContexts& contexts)
 {
     SStmtToMStmtsTranslator translator{outStmts, contexts};
     return Accept(translator, sStmt);
 }
 
-expected<void, DiagPtr> TranslateSEmbeddableStmtToMStmts(vector<MStmt*>& outStmts, SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts)
+SmExpected<void> TranslateSEmbeddableStmtToMStmts(vector<MStmt*>& outStmts, SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts)
 {
     // if (...) 'stmt'
     // if (...) '{ stmt... }' 를 받는다
     struct EmbeddableStmtTranslator
     {
-        using ResultType = expected<void, DiagPtr>;
+        using ResultType = SmExpected<void>;
         vector<MStmt*>& outStmts;
         SmTranslationContexts& contexts;
     
@@ -891,7 +890,7 @@ expected<void, DiagPtr> TranslateSEmbeddableStmtToMStmts(vector<MStmt*>& outStmt
     return Accept(translator, embedStmt);
 }
 
-expected<MStmt_Scope*, DiagPtr> TranslateScopedSEmbeddableStmtToMStmt_Scope(SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts)
+SmExpected<MStmt_Scope*> TranslateScopedSEmbeddableStmtToMStmt_Scope(SEmbeddableStmt* embedStmt, SmTranslationContexts& contexts)
 {
     auto newContexts = MakeTranslationContexts_DefaultScope(contexts);
 
@@ -902,7 +901,7 @@ expected<MStmt_Scope*, DiagPtr> TranslateScopedSEmbeddableStmtToMStmt_Scope(SEmb
     return contexts.mFactory->MakeMStmt<MStmt_Scope>(MScopeKind_Default{}, move(stmts));
 }
 
-expected<MStmt_Scope*, DiagPtr> TranslateLoopSEmbeddableStmtToMStmt_Scope(std::optional<std::string>& o_label, SEmbeddableStmt* sEmbedStmt, SmTranslationContexts& contexts)
+SmExpected<MStmt_Scope*> TranslateLoopSEmbeddableStmtToMStmt_Scope(InRef<std::optional<std::string>> o_label, SEmbeddableStmt* sEmbedStmt, SmTranslationContexts& contexts)
 {
     size_t labelId = contexts.funcContext->AddNewLabelId(o_label);
 
@@ -917,11 +916,11 @@ expected<MStmt_Scope*, DiagPtr> TranslateLoopSEmbeddableStmtToMStmt_Scope(std::o
 }
 
 
-expected<void, DiagPtr> TranslateSForStmtInitializerToMStmts(SForStmtInitializer* forInit, vector<MStmt*>& outStmts, SmTranslationContexts& contexts)
+SmExpected<void> TranslateSForStmtInitializerToMStmts(SForStmtInitializer* forInit, vector<MStmt*>& outStmts, SmTranslationContexts& contexts)
 {
     struct ForInitTranslator
     {
-        using ResultType = expected<void, DiagPtr>;
+        using ResultType = SmExpected<void>;
 
         vector<MStmt*>& outStmts;
         SmTranslationContexts& contexts;
@@ -949,12 +948,12 @@ expected<void, DiagPtr> TranslateSForStmtInitializerToMStmts(SForStmtInitializer
     return Accept(translator, forInit);
 }
 
-expected<MStmt*, DiagPtr> TranslateSExpToMStmt(SExp* sExp, RType* hintType, IDesignatedDiagnostic* designatedDiag, SmTranslationContexts& contexts)
+SmExpected<MStmt*> TranslateSExpToMStmt(SExp* sExp, RType* hintType, IDesignatedDiagnostic* designatedDiag, SmTranslationContexts& contexts)
 {
     auto e_reExp = TranslateSExpToReExp(sExp, hintType, contexts);
     RETURN_ON_ERROR(e_reExp);
 
-    return visit([&contexts](auto& reExp) -> expected<MStmt*, DiagPtr> {
+    return visit([&contexts](auto& reExp) -> SmExpected<MStmt*> {
         using T = remove_cvref_t<decltype(reExp)>;
 
         if constexpr (same_as<T, ReExp_Loc>)
@@ -1033,7 +1032,7 @@ RLambdaDeclAndArgs MakeLambdaDeclAndArgs(std::vector<MStmt*>&& body, SmTranslati
     throw NotImplementedException{};
 }
 
-expected<RLambdaDeclAndArgs, DiagPtr> TranslateSLambdaBodyToRLambdaAndArgs(RType* retType, vector<SLambdaExpParam>& sParams, vector<SStmt*>& sBody, SmTranslationContexts& contexts)
+SmExpected<RLambdaDeclAndArgs> TranslateSLambdaBodyToRLambdaAndArgs(RType* retType, vector<SLambdaExpParam>& sParams, vector<SStmt*>& sBody, SmTranslationContexts& contexts)
 {
     // 람다를 분석합니다
     // [int x = x](int p) => { return 3; }
@@ -1076,7 +1075,7 @@ expected<RLambdaDeclAndArgs, DiagPtr> TranslateSLambdaBodyToRLambdaAndArgs(RType
 
 } // namespace 
 
-expected<void, DiagPtr> TranslateSStmtsToMStmts(vector<MStmt*>& outBody, span<SStmt*> sStmts, SmTranslationContexts& contexts)
+SmExpected<void> TranslateSStmtsToMStmts(vector<MStmt*>& outBody, span<SStmt*> sStmts, SmTranslationContexts& contexts)
 {
     for(auto* sStmt : sStmts)
     {
@@ -1087,7 +1086,7 @@ expected<void, DiagPtr> TranslateSStmtsToMStmts(vector<MStmt*>& outBody, span<SS
     return {};
 }
 
-expected<MStmt_Scope*, DiagPtr> TranslateScopedSStmtsToMStmt_Scope(span<SStmt*> sStmts, SmTranslationContexts& contexts)
+SmExpected<MStmt_Scope*> TranslateScopedSStmtsToMStmt_Scope(span<SStmt*> sStmts, SmTranslationContexts& contexts)
 {
     auto innerContexts = MakeTranslationContexts_DefaultScope(contexts);
     vector<MStmt*> mStmts;

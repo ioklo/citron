@@ -1,5 +1,6 @@
 #include "SExp_MemberToImExp.h"
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RNames.h"
 #include "RSymbol/RNamespace.h"
@@ -32,7 +33,7 @@ namespace {
 
 struct StaticBaseTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
 
     RTypeArguments* memberTypeArgs; // rClass 제외
     SmTranslationContexts& contexts;
@@ -177,7 +178,7 @@ struct InstanceParentTranslator
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
 
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
 
     template<typename TImExp, typename... TArgs> requires derived_from<TImExp, ImExp>
     TImExp* MakeImExp(TArgs&&... args)
@@ -299,7 +300,7 @@ struct InstanceParentTranslator
 
 struct MemberTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
     RName memberName;
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
@@ -320,7 +321,7 @@ struct MemberTranslator
     ResultType TranslateInstanceParent(ReExp& reExp)
     {
         // materialize
-        auto e_mLoc = visit([this](auto& reExp) -> expected<MLoc*, DiagPtr> {
+        auto e_mLoc = visit([this](auto& reExp) -> SmExpected<MLoc*> {
             using T = remove_cvref_t<decltype(reExp)>;
 
             if constexpr (same_as<T, ReExp_Loc>)
@@ -415,7 +416,7 @@ struct MemberTranslator
 
 } // 
 
-expected<ImExp*, DiagPtr> TranslateSExp_MemberToImExp(SExp_Member* sExp, SmTranslationContexts& contexts)
+SmExpected<ImExp*> TranslateSExp_MemberToImExp(SExp_Member* sExp, SmTranslationContexts& contexts)
 {
     auto e_imBase = TranslateSExpToImExp(sExp->base, /*hintType*/nullptr, contexts);
     RETURN_ON_ERROR(e_imBase);

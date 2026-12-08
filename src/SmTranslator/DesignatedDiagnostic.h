@@ -3,7 +3,6 @@
 #include <memory>
 #include <functional>
 
-#include "Logging/Logger.h"
 #include "Logging/Diag.h"
 
 namespace Citron {

@@ -1,6 +1,5 @@
 #pragma once
 
-#include <memory>
 #include <span>
 #include <optional>
 #include <vector>
@@ -8,6 +7,7 @@
 #include "Infra/Expected.h"
 #include "Infra/Transaction.h"
 #include "Infra/Ptr.h"
+#include "Logging/Diag.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RFuncDecl.h"
 #include "RSymbol/ROuterAppliedDecl.h"
@@ -18,12 +18,12 @@
 #include "SmScopeContext.h"
 #include "Misc.h"
 #include "SmPartiallyAppliedFuncDeclGroup.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
 class RTypeArguments;
 struct RFuncParameter;
-using DiagPtr = std::shared_ptr<struct Diag>;
 
 template<typename TFuncDecl>
 struct SmFuncMatch
@@ -63,7 +63,7 @@ public:
     virtual RFuncParameter GetFuncParam(RTypeArguments* typeArgs, size_t index) override;
 };
 
-std::expected<SmArgumentsMatch, DiagPtr> MatchArguments(
+SmExpected<SmArgumentsMatch> MatchArguments(
     IMatchArgumentsInput* input,
     RTypeArguments* outerTypeArgs, 
     RTypeArguments* partialMemberTypeArgs,
@@ -74,7 +74,7 @@ std::expected<SmArgumentsMatch, DiagPtr> MatchArguments(
 // 한개
 // struct S<T1> { struct U<T2> { void F<T3, T4>(); void F<T3, T4>(int); } } 환경에서 F<int>(...) 호출시
 template<typename TFuncDecl> requires std::derived_from<TFuncDecl, RFuncDecl>
-std::expected<SmFuncMatch<TFuncDecl>, DiagPtr> MatchFunc(
+SmExpected<SmFuncMatch<TFuncDecl>> MatchFunc(
     SmPartiallyAppliedFuncDeclGroup<TFuncDecl>& group, // { F<,> ... }, [T1, T2] // open type 과 [int], closed type, T4는 확정 해야 함
     SArguments* sArgs, 
     SmTranslationContexts& contexts)

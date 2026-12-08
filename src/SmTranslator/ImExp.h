@@ -1,7 +1,5 @@
 #pragma once
 
-#include <memory>
-#include <string>
 #include "RSymbol/RGlobalFuncDecl.h"
 #include "RSymbol/RClassFuncDecl.h"
 #include "RSymbol/RStructFuncDecl.h"

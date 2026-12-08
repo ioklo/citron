@@ -3,15 +3,14 @@
 #include <vector>
 #include <memory>
 #include <optional>
-#include <expected>
 
 #include "Infra/SmallMap.h"
-#include "Logging/Diag.h"
 
 #include "MIR/MArgument.h"
 #include "RSymbol/RNames.h"
 #include "RSymbol/RFuncReturn.h"
 #include "SmBodyRes.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -73,7 +72,7 @@ public:
     void CommitTransaction();
     void RollbackTransaction();
 
-    size_t AddNewLabelId(std::optional<std::string>& o_label);
+    size_t AddNewLabelId(InRef<std::optional<std::string>> o_label);
     std::optional<size_t> GetLabelId(std::string_view label);
 
     virtual void BeginTransaction_FuncContext() = 0;
@@ -82,7 +81,7 @@ public:
 
     virtual bool CanAccess(RDecl* target) = 0;
     virtual std::optional<SmTypeRes> ResolveTypeIdentifier(InRef<RName> name) = 0;
-    virtual std::expected<std::optional<SmBodyRes>, DiagPtr> ResolveIdentifier(InRef<RName> name) = 0;
+    virtual SmExpected<std::optional<SmBodyRes>> ResolveIdentifier(InRef<RName> name) = 0;
 
     // decl/body space의 return type을 리턴한다
     virtual RFuncReturn GetUnboundFuncReturn() = 0;

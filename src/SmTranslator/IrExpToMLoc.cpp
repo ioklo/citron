@@ -25,7 +25,7 @@ MLoc* TranslateIrExp_SharedStructVarToMLoc(IrExp_SharedStructVar* irExp, SmTrans
     return contexts.mFactory->MakeMLoc<MLoc_StructVar>(mDerefLoc, irExp->appliedDecl);
 }
 
-expected<MLoc*, DiagPtr> TranslateIrExp_StructVarToMLoc(IrExp_StructVar* irExp, SmTranslationContexts& contexts)
+SmExpected<MLoc*> TranslateIrExp_StructVarToMLoc(IrExp_StructVar* irExp, SmTranslationContexts& contexts)
 {
     auto e_baseLoc = TranslateIrExpToMLoc(irExp->base, contexts);
     RETURN_ON_ERROR(e_baseLoc);
@@ -35,7 +35,7 @@ expected<MLoc*, DiagPtr> TranslateIrExp_StructVarToMLoc(IrExp_StructVar* irExp, 
 
 struct IrExpToMLocTranslator
 {
-    using ResultType = expected<MLoc*, DiagPtr>;
+    using ResultType = SmExpected<MLoc*>;
     SmTranslationContexts& contexts;
 
     // 기본
@@ -79,7 +79,7 @@ struct IrExpToMLocTranslator
     }
 };
 
-expected<MLoc*, DiagPtr> TranslateIrExpToMLoc(IrExp* irExp, SmTranslationContexts& contexts)
+SmExpected<MLoc*> TranslateIrExpToMLoc(IrExp* irExp, SmTranslationContexts& contexts)
 {
     return Accept(IrExpToMLocTranslator{contexts}, irExp);
 }

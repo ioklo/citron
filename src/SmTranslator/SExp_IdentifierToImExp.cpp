@@ -1,6 +1,7 @@
 #include "SExp_IdentifierToImExp.h"
 #include <cassert>
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 #include "RSymbol/RFactory.h"
 #include "RSymbol/RTypeArguments.h"
 #include "MIR/MLoc.h"
@@ -18,7 +19,7 @@ namespace Citron {
 namespace {
 struct SmDeclResTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
 
@@ -155,7 +156,7 @@ struct SmDeclResTranslator
 
 struct BodyResTranslator
 {
-    using ResultType = expected<ImExp*, DiagPtr>;
+    using ResultType = SmExpected<ImExp*>;
     RTypeArguments* memberTypeArgs;
     SmTranslationContexts& contexts;
 
@@ -200,7 +201,7 @@ struct BodyResTranslator
 
 } // namespace 
 
-expected<ImExp*, DiagPtr> TranslateSExp_IdentifierToImExp(SExp_Identifier* sExp, SmTranslationContexts& contexts)
+SmExpected<ImExp*> TranslateSExp_IdentifierToImExp(SExp_Identifier* sExp, SmTranslationContexts& contexts)
 {
     auto e_rMemberTypeArgs = contexts.MakeRTypeArgs(sExp->typeArgs);
     RETURN_ON_ERROR(e_rMemberTypeArgs);

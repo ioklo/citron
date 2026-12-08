@@ -3,15 +3,14 @@
 #include <vector>
 #include <tuple>
 #include <functional>
-#include <expected>
 #include "Infra/RefPtr.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RFactory.h"
 #include "RSymbol/RFuncReturn.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
-using DiagPtr = std::shared_ptr<struct Diag>;
 struct RFuncParameter;
 class RType;
 class RDecl;
@@ -32,8 +31,10 @@ public:
         return rFactory->MakeDecl<TRDecl>(std::forward<TArgs>(args)...);
     }
     
-    std::expected<RFuncReturn, DiagPtr> MakeFuncReturn(SFuncReturn& funcRet, RDecl* funcDecl, std::span<RTypeParam*> typeParams, SmTypeResolveScope scope);
-    std::expected<std::tuple<std::vector<RFuncParameter>, bool>, DiagPtr> MakeFuncParameters(std::span<SFuncParam> sParams, SmTypeResolveScope scope);
+    SmExpected<RFuncReturn> MakeFuncReturn(SFuncReturn& funcRet, RDecl* funcDecl, std::span<RTypeParam*> typeParams, SmTypeResolveScope scope);
+    SmExpected<std::tuple<std::vector<RFuncParameter>, bool>> MakeFuncParameters(std::span<SFuncParam> sParams, SmTypeResolveScope scope);
+
+    SmExpected<RAppliedDecl<RTraitDecl>> MakeTrait(STypeExp* sType, SmTypeResolveScope scope);
 };
 
 } // namespace Citron

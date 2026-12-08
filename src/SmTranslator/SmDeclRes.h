@@ -3,7 +3,6 @@
 #include <vector>
 #include <variant>
 #include <string>
-#include <memory>
 #include "RSymbol/RNames.h"
 #include "RSymbol/ROuterAppliedDecl.h"
 #include "RSymbol/RAppliedDecl.h"

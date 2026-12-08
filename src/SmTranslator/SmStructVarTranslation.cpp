@@ -39,7 +39,7 @@ public:
     {
     }
 
-    std::expected<void, DiagPtr> RunPhase4(SmPhase4Context& context) override;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
 };
 
 } // namespace
@@ -47,14 +47,15 @@ public:
 
 namespace Citron {
 
-void SmTranslateStructVar(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rOuter, SStructVarDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStructVar(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rOuter, SStructVarDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     phaseManager.AddTask<StructVarTask>(structDeclContext, rOuter, syntax, rFactory);
+    return {};
 }
 
 namespace {
 
-expected<void, DiagPtr> StructVarTask::RunPhase4(SmPhase4Context& context)
+SmExpected<void> StructVarTask::RunPhase4(SmPhase4Context& context)
 {
     auto accessor = MakeStructMemberAccessor(sStructVar->accessModifier);
     bool bStatic = false; // TODO: bStatic 지원

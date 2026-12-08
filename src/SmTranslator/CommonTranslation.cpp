@@ -64,9 +64,9 @@ vector<RTypeParam*> MakeTypeParams(size_t baseIndex, RDecl* rDecl, span<STypePar
     return nTypeParams;
 }
 
-expected<RFuncReturn, DiagPtr> MakeFuncReturn(SFuncReturn& funcRet, RDecl* decl, std::span<RTypeParam*> typeParams, SmTypeTranslationContexts& contexts)
+SmExpected<RFuncReturn> MakeFuncReturn(SFuncReturn& funcRet, RDecl* decl, std::span<RTypeParam*> typeParams, SmTypeTranslationContexts& contexts)
 {
-    return visit([decl, typeParams, &contexts](auto& funcRet) -> expected<RFuncReturn, DiagPtr> {
+    return visit([decl, typeParams, &contexts](auto& funcRet) -> SmExpected<RFuncReturn> {
         using T = remove_cvref_t<decltype(funcRet)>;
 
         if constexpr (same_as<T, SFuncReturn_Normal>)
@@ -97,7 +97,7 @@ expected<RFuncReturn, DiagPtr> MakeFuncReturn(SFuncReturn& funcRet, RDecl* decl,
     }, funcRet);
 }
 
-expected<tuple<vector<RFuncParameter>, bool>, DiagPtr> MakeFuncParameters(span<SFuncParam> sParams, SmTypeTranslationContexts& contexts)
+SmExpected<tuple<vector<RFuncParameter>, bool>> MakeFuncParameters(span<SFuncParam> sParams, SmTypeTranslationContexts& contexts)
 {
     bool bLastParamVariadic = false;
 

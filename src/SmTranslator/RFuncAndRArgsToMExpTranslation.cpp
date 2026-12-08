@@ -1,12 +1,8 @@
 #include "RFuncAndRArgsToMExpTranslation.h"
 
 #include <vector>
-#include <cassert>
-#include <expected>
 
-#include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
-#include "Logging/Diag.h"
 #include "RSymbol/RFuncDecl.h"
 #include "RSymbol/RClassFuncDecl.h"
 #include "RSymbol/RStructFuncDecl.h"
@@ -27,7 +23,7 @@ namespace {
 class RFuncAndRArgsToMStmtTranslator
 {
 public:
-    using ResultType = expected<MStmt*, DiagPtr>;
+    using ResultType = SmExpected<MStmt*>;
     
     RTypeArguments* typeArgs;
     MLoc* instance;
@@ -105,7 +101,7 @@ public:
 
 } // namespace Citron
 
-expected<MStmt*, DiagPtr> TranslateRFuncAndNArgsToMStmt(RFuncDecl* decl, RTypeArguments* typeArgs, MLoc* instance, vector<MArgument>&& args, SmTranslationContexts& contexts)
+SmExpected<MStmt*> TranslateRFuncAndNArgsToMStmt(RFuncDecl* decl, RTypeArguments* typeArgs, MLoc* instance, vector<MArgument>&& args, SmTranslationContexts& contexts)
 {
     return Accept(RFuncAndRArgsToMStmtTranslator{typeArgs, instance, move(args), contexts}, decl);
 }

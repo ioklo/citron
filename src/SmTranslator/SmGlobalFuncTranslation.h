@@ -1,6 +1,6 @@
 #pragma once
-#include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
+#include "SmExpected.h"
 
 namespace Citron {
 
@@ -11,7 +11,7 @@ class RFactory;
 class SmDeclContext;
 class SmPhaseManager;
 
-void SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* sGFuncDecl, RNamespace* outer, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
+SmExpected<void> SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext, SGlobalFuncDecl* sGlobalFuncDecl, RNamespace* rOuter, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
 
 
 } // namespace Citron

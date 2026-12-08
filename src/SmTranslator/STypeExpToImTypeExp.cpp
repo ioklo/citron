@@ -12,11 +12,11 @@ using namespace std;
 
 namespace Citron {
 
-expected<ImTypeExp, DiagPtr> TranslateSTypeExpToImTypeExp(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<ImTypeExp> TranslateSTypeExpToImTypeExp(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
 {
     struct Translator
     {
-        using ResultType = expected<ImTypeExp, DiagPtr>;
+        using ResultType = SmExpected<ImTypeExp>;
 
         SmTypeTranslationContexts& contexts;
 

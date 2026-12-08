@@ -131,12 +131,12 @@ impl GenericBundle<U> for S<U> : Trait<U> { }
 - bundle의 target/trait 및 type arguments는 bundle의 외부 계약 접근성 검사를 받는다. bundle activation으로 private trait의 접근 제한을 우회하지 않는다.
 - 현재 trait 구현 전용 extension은 trait/header 접근성, trait 인자·associated type 노출, impl signature 일치 검사로 계약을 보장한다. trusted private 접근 권한이 임의의 public 반환 타입을 추가할 권한을 뜻하지 않는다.
 
-외부 conformance는 import만으로 자동 활성화되지 않는다. 소비 파일은 bundle을 명시적으로 활성화한다. bundle header가 target mapping을 이미 갖고 있으므로, 기본 activation은 bundle 이름만 쓴다.
+외부 conformance는 import만으로 자동 활성화되지 않는다. 소비 파일은 `extend`에 bundle 이름, `for` 대상 타입, 활성화할 trait 목록을 명시한다. 활성화문에 적힌 대상과 trait는 bundle header와 일치해야 한다. Bundle을 선언할 때와 마찬가지로, 활성화할 conformance도 사용 위치에서 확인할 수 있게 한다.
 
 ```citron
 import ExtModule;
 
-extend MyBundle;
+extend MyBundle for S : Trait3;
 ```
 
 generic bundle과 선택 activation은 다음처럼 쓴다.
@@ -144,19 +144,14 @@ generic bundle과 선택 activation은 다음처럼 쓴다.
 ```citron
 extension Bundle<T> for S<T> : Trait<T>, Trait2<T>;
 
-extend Bundle;                       // 모든 instantiation, 모든 trait entry
-extend Bundle<int>;                  // `int` instantiation의 모든 trait entry
-extend<U> Bundle<U> : Trait<U>;      // 모든 U에 대한 Trait<U> entry만 선택
+extend Bundle<int> for S<int> : Trait<int>, Trait2<int>;
+extend<U> Bundle<U> for S<U> : Trait<U>;
 ```
 
-- `extend Bundle;`는 bundle family 전체 activation이다.
-- `extend Bundle<int>;`의 `int`는 concrete type argument다.
-- generic activation pattern은 `extend<U>`에서 parameter를 명시적으로 도입한다. 뒤의 `Bundle<U>`와 trait selector는 그 parameter를 type argument로 적용한다.
-- nested declaration에서는 parameter clause 없이 lexical generic context의 parameter를 capture할 수 있다. 예: `class C<U> { extend Bundle<U>; }`의 `U`는 outer `C<U>`의 parameter다.
-- `for S<...>` target은 bundle header에서 결정되므로 activation에서 쓰지 않는다.
-- trait selector가 없으면 bundle의 모든 trait entry를 활성화한다.
-
-trait entry별 activation selection은 유지한다. 예를 들어 `extend<U> Bundle<U> : Trait<U>;`는 `Trait<U>` entry만 활성화한다.
+- `extend Bundle<int> for S<int> : Trait<int>, Trait2<int>;`는 `int` instantiation의 두 trait entry를 활성화한다.
+- generic activation pattern은 `extend<U>`에서 parameter를 명시적으로 도입한다. 뒤의 bundle type arguments, `for` 대상, trait 목록에서 그 parameter를 사용할 수 있다.
+- nested declaration에서는 parameter clause 없이 lexical generic context의 parameter를 capture할 수 있다. 예: `class C<U> { extend Bundle<U> for S<U> : Trait<U>; }`의 `U`는 outer `C<U>`의 parameter다.
+- `for` 대상은 bundle 인자를 적용한 header의 대상과 일치해야 한다. 활성화문에 나열한 trait entry만 활성화한다.
 
 `extend` directive는 file-local이며 bundle provider는 소비 module의 직접 dependency여야 한다. 활성화된 bundle entry들이 같은 concrete `(type, trait)`에 매칭될 수 있으면 동시 활성화를 금지한다. 이 overlap은 conformance 사용 지점까지 미루지 않고 activation 시점에 error로 진단한다. 사용 편의보다 explicit activation을 우선하므로, 필요한 trait entry만 selector로 명시해 활성화해야 한다. generic pattern의 `where` constraint를 포함한 정확한 overlap 판정은 후속 설계 항목이다.
 

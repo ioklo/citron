@@ -5,7 +5,7 @@
 #include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
-#include "Logging/Logger.h"
+#include "Logging/Diag.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RFactory.h"
 #include "MIR/MExp.h"
@@ -21,7 +21,7 @@ namespace Citron {
 
 class RTypeArguments;
 
-expected<RFuncParameterKind, DiagPtr> MakeParamKind(optional<SParamModifier> o_modifier, bool bRef)
+SmExpected<RFuncParameterKind> MakeParamKind(optional<SParamModifier> o_modifier, bool bRef)
 {   
     if (!o_modifier)
     {
@@ -118,7 +118,7 @@ expected<RFuncParameterKind, DiagPtr> MakeParamKind(optional<SParamModifier> o_m
 
 // 값의 겉보기 타입을 변경한다
 // TODO: [47] CastMExp의 리턴값 수정, NBC의 암시적 Cast구현하기
-//expected<MExp*, DiagPtr> CastMExp(MExp* exp, RType* expectedType, SmTranslationContexts& contexts)
+//SmExpected<MExp*> CastMExp(MExp* exp, RType* expectedType, SmTranslationContexts& contexts)
 //{
 //    auto* expType = exp->GetType();
 //

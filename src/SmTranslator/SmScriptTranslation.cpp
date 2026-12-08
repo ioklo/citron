@@ -3,6 +3,7 @@
 #include <cassert>
 #include "Infra/Ptr.h"
 #include "Infra/Ref.h"
+#include "Infra/Expected.h"
 #include "Syntax/Syntax.h"
 #include "RSymbol/RNamespace.h"
 #include "SmNamespaceTranslation.h"
@@ -50,16 +51,16 @@ public:
     {
     }
 
-    void operator()(auto* elem) { return Visit(elem); }
+    SmExpected<void> operator()(auto* elem) { return Visit(elem); }
 
-    void Visit(SNamespaceDecl* elem);
-    void Visit(SGlobalFuncDecl* elem);
-    void Visit(SClassDecl* elem);
-    void Visit(SStructDecl* elem);
-    void Visit(SEnumDecl* elem);
-    void Visit(STraitDecl* elem);
-    void Visit(SImplTraitDecl* elem);
-    void Visit(STypeAliasDecl* elem);
+    SmExpected<void> Visit(SNamespaceDecl* elem);
+    SmExpected<void> Visit(SGlobalFuncDecl* elem);
+    SmExpected<void> Visit(SClassDecl* elem);
+    SmExpected<void> Visit(SStructDecl* elem);
+    SmExpected<void> Visit(SEnumDecl* elem);
+    SmExpected<void> Visit(STraitDecl* elem);
+    SmExpected<void> Visit(SImplTraitDecl* elem);
+    SmExpected<void> Visit(STypeAliasDecl* elem);
 };
 
 } // namespace
@@ -69,7 +70,7 @@ public:
 namespace Citron {
 
 // TODO: 에러 처리
-void SmTranslateScript(SScript* sScript, RModule* rModule, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateScript(SScript* sScript, RModule* rModule, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
     auto* emptyTypeArgs = rFactory->MakeEmptyTypeArguments();
     auto* rootNamespace = rFactory->MakeRootNamespaceDecl(rModule, rFactory);
@@ -78,13 +79,16 @@ void SmTranslateScript(SScript* sScript, RModule* rModule, InRefPtr<RFactory> rF
     for (auto& elem : sScript->elements)
     {
         SmScriptElemTranslator translator{rootDeclContext, rootNamespace, rFactory, phaseManager};
-        visit(translator, elem);
+        auto e_result = visit(translator, elem);
+        RETURN_ON_ERROR(e_result);
     }
+
+    return {};
 }
 
 namespace {
 
-void SmScriptElemTranslator::Visit(SNamespaceDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(SNamespaceDecl* elem)
 {
     // A.B.C가 있을 경우, 하위 네임스페이스를 찾는다. 없으면 만들어 나간다
 
@@ -101,45 +105,45 @@ void SmScriptElemTranslator::Visit(SNamespaceDecl* elem)
     auto* emptyTypeArgs = rFactory->MakeEmptyTypeArguments();
     SmDeclContextPtr curDeclContext = MakePtr<SmDeclContext_Decl<RNamespace>>(SmDeclContextPtr{nullptr}, curNamespace, emptyTypeArgs);
 
-    SmTranslateNamespace(elem, curDeclContext, curNamespace, rFactory, phaseManager);
+    return SmTranslateNamespace(elem, curDeclContext, curNamespace, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(SGlobalFuncDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(SGlobalFuncDecl* elem)
 {
     return SmTranslateGlobalFunc(rootDeclContext, elem, rootNamespace, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(SClassDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(SClassDecl* elem)
 {
     throw NotImplementedException{};
 }
 
-void SmScriptElemTranslator::Visit(SStructDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(SStructDecl* elem)
 {
     auto accessor = MakeNamespaceMemberAccessor(elem->accessModifier);
     RTypeDeclOuter_Namespace outer{rootNamespace, accessor};
-    SmTranslateStruct(rootDeclContext, outer, elem, rFactory, phaseManager);
+    return SmTranslateStruct(rootDeclContext, outer, elem, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(SEnumDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(SEnumDecl* elem)
 {
     auto accessor = MakeNamespaceMemberAccessor(elem->accessModifier);
     RTypeDeclOuter_Namespace outer{rootNamespace, accessor};
-    SmTranslateEnum(rootDeclContext, outer, elem, rFactory, phaseManager);
+    return SmTranslateEnum(rootDeclContext, outer, elem, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(STraitDecl* decl)
+SmExpected<void> SmScriptElemTranslator::Visit(STraitDecl* decl)
 {
     RTypeDeclOuter_Namespace outer{rootNamespace, MakeNamespaceMemberAccessor(decl->accessModifier)};
-    SmTranslateTrait(rootDeclContext, outer, decl, rFactory, phaseManager);
+    return SmTranslateTrait(rootDeclContext, outer, decl, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(SImplTraitDecl* decl)
+SmExpected<void> SmScriptElemTranslator::Visit(SImplTraitDecl* decl)
 {
-    SmTranslateImplTrait(decl, rootDeclContext, RImplTraitDeclOuter{rootNamespace}, rFactory, phaseManager);
+    return SmTranslateImplTrait(decl, rootDeclContext, RImplTraitDeclOuter{rootNamespace}, rFactory, phaseManager);
 }
 
-void SmScriptElemTranslator::Visit(STypeAliasDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(STypeAliasDecl* elem)
 {
     // TODO: [79] type alias 구현
     throw NotImplementedException{};

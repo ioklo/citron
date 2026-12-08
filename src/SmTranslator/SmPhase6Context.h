@@ -1,5 +1,4 @@
 #pragma once
-#include <memory>
 #include "Infra/RefPtr.h"
 #include "RSymbol/RFactory.h"
 #include "NSymbol/NFactory.h"

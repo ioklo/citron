@@ -19,9 +19,9 @@ using namespace std;
 
 namespace Citron {
 
-expected<RType*, DiagPtr> TranslateImTypeExpToRType(ImTypeExp&& imTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<RType*> TranslateImTypeExpToRType(ImTypeExp&& imTypeExp, SmTypeTranslationContexts& contexts)
 {
-    return move(imTypeExp).Visit([&contexts](auto&& imTypeExp) -> expected<RType*, DiagPtr> {
+    return move(imTypeExp).Visit([&contexts](auto&& imTypeExp) -> SmExpected<RType*> {
         using T = remove_cvref_t<decltype(imTypeExp)>;
         if constexpr (same_as<T, ImTypeExp_Namespaces>)
         {
@@ -39,9 +39,9 @@ expected<RType*, DiagPtr> TranslateImTypeExpToRType(ImTypeExp&& imTypeExp, SmTyp
     });
 }
 
-expected<RAppliedDecl<RTraitDecl>, DiagPtr> TranslateImTypeExpToRTrait(ImTypeExp&& imTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<RAppliedDecl<RTraitDecl>> TranslateImTypeExpToRTrait(ImTypeExp&& imTypeExp, SmTypeTranslationContexts& contexts)
 {
-    return move(imTypeExp).Visit([](auto&& imTypeExp) -> expected<RAppliedDecl<RTraitDecl>, DiagPtr> {
+    return move(imTypeExp).Visit([](auto&& imTypeExp) -> SmExpected<RAppliedDecl<RTraitDecl>> {
         using T = remove_cvref_t<decltype(imTypeExp)>;
         if constexpr (same_as<T, ImTypeExp_Trait>)
         {
@@ -54,7 +54,7 @@ expected<RAppliedDecl<RTraitDecl>, DiagPtr> TranslateImTypeExpToRTrait(ImTypeExp
     });
 }
 
-expected<RType*, DiagPtr> TranslateSTypeExpToRType(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<RType*> TranslateSTypeExpToRType(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
 {
     auto e_imTypeExp = TranslateSTypeExpToImTypeExp(sTypeExp, contexts);
     RETURN_ON_ERROR(e_imTypeExp);
@@ -62,7 +62,7 @@ expected<RType*, DiagPtr> TranslateSTypeExpToRType(STypeExp* sTypeExp, SmTypeTra
     return TranslateImTypeExpToRType(move(*e_imTypeExp), contexts);
 }
 
-expected<RAppliedDecl<RTraitDecl>, DiagPtr> TranslateSTypeExpToRTrait(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
+SmExpected<RAppliedDecl<RTraitDecl>> TranslateSTypeExpToRTrait(STypeExp* sTypeExp, SmTypeTranslationContexts& contexts)
 {
     auto e_imTypeExp = TranslateSTypeExpToImTypeExp(sTypeExp, contexts);
     RETURN_ON_ERROR(e_imTypeExp);
@@ -70,9 +70,9 @@ expected<RAppliedDecl<RTraitDecl>, DiagPtr> TranslateSTypeExpToRTrait(STypeExp* 
     return TranslateImTypeExpToRTrait(move(*e_imTypeExp), contexts);
 }
 
-expected<RType*, DiagPtr> MakeType(SmTypeRes& typeRes, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<RType*> MakeType(SmTypeRes& typeRes, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
-    return typeRes.Visit([sMemberTypeArgs, &contexts](auto& typeRes) -> expected<RType*, DiagPtr> {
+    return typeRes.Visit([sMemberTypeArgs, &contexts](auto& typeRes) -> SmExpected<RType*> {
         using T = remove_cvref_t<decltype(typeRes)>;
 
         if constexpr (same_as<T, SmTypeRes_Namespaces>)
@@ -149,7 +149,7 @@ expected<RType*, DiagPtr> MakeType(SmTypeRes& typeRes, span<STypeExp*> sMemberTy
     });
 }
 
-expected<RTypeArguments*, DiagPtr> MakeRTypeArguments(span<STypeExp*> typeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<RTypeArguments*> MakeRTypeArguments(span<STypeExp*> typeArgs, SmTypeTranslationContexts& contexts)
 {
     vector<RType*> items;
     items.reserve(typeArgs.size());
@@ -165,7 +165,7 @@ expected<RTypeArguments*, DiagPtr> MakeRTypeArguments(span<STypeExp*> typeArgs, 
     return contexts.rFactory->MakeTypeArguments(items);
 }
 
-expected<RTypeArguments*, DiagPtr> MakeRTypeArguments(RTypeArguments* outerTypeArgs, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
+SmExpected<RTypeArguments*> MakeRTypeArguments(RTypeArguments* outerTypeArgs, span<STypeExp*> sMemberTypeArgs, SmTypeTranslationContexts& contexts)
 {
     vector<RType*> items;
     items.reserve(sMemberTypeArgs.size());

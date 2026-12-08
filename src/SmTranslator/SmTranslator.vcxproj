@@ -46,6 +46,7 @@
     <ClCompile Include="ISmPhase2Task.h" />
     <ClCompile Include="ISmPhase6Task.h" />
     <ClCompile Include="SmClassTranslation.cpp" />
+    <ClCompile Include="SmEnumElemTranslation.cpp" />
     <ClCompile Include="SmImplTraitFuncTranslation.cpp" />
     <ClCompile Include="SmImplTraitTranslation.cpp" />
     <ClCompile Include="SmPhase5Contexts.cpp" />
@@ -120,6 +121,8 @@
     <ClInclude Include="ISmPhase7Task.h" />
     <ClInclude Include="ISmPhaseTask.h" />
     <ClInclude Include="SmClassTranslation.h" />
+    <ClInclude Include="SmEnumElemTranslation.h" />
+    <ClInclude Include="SmExpected.h" />
     <ClInclude Include="SmImplTraitFuncTranslation.h" />
     <ClInclude Include="ImTypeExp.h" />
     <ClInclude Include="SmPhase3Contexts.h" />
