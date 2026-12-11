@@ -38,7 +38,7 @@ struct IrExp_Namespaces : IrExp
     RNamespaceGroup namespaces;
 
     IrExp_Namespaces(RNamespaceGroup&& namespaces);
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 struct IrExp_Class : IrExp
@@ -46,7 +46,7 @@ struct IrExp_Class : IrExp
     RAppliedDecl<RClassDecl> appliedDecl;
 
     IrExp_Class(RAppliedDecl<RClassDecl>&& appliedDecl);
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 struct IrExp_Struct : IrExp
@@ -54,7 +54,7 @@ struct IrExp_Struct : IrExp
     RAppliedDecl<RStructDecl> appliedDecl;
 
     IrExp_Struct(RAppliedDecl<RStructDecl>&& appliedDecl);
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 // &C.x
@@ -65,7 +65,7 @@ struct IrExp_Static : IrExp
     IrExp_Static(MLoc* loc)
         : loc{loc}
     { }
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 // &c.x => IrExp_ClassVar(MLoc_LocalVar("c"), C::x)
@@ -77,7 +77,7 @@ struct IrExp_ClassVar : IrExp
     IrExp_ClassVar(MLoc* base, RAppliedDecl<RClassVarDecl>&& appliedDecl)
         : base{base}, appliedDecl{std::move(appliedDecl)}
     { }
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 // shared S pS;
@@ -91,7 +91,7 @@ struct IrExp_SharedStructVar : IrExp
     IrExp_SharedStructVar(MLoc* base, RAppliedDecl<RStructVarDecl>&& appliedDecl)
         : base{base}, appliedDecl{std::move(appliedDecl)}
     { }
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 // C c;
@@ -104,7 +104,7 @@ struct IrExp_StructVar : IrExp
     IrExp_StructVar(IrExp* base, RAppliedDecl<RStructVarDecl>&& appliedDecl)
         : base{base}, appliedDecl{std::move(appliedDecl)}
     { }
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 // (*pS).id 를 처리하기 위해서
@@ -116,7 +116,7 @@ struct IrExp_SharedDeref : IrExp
     IrExp_SharedDeref(MRead_Loc&& srcShared)
         : srcShared{std::move(srcShared)}
     { }
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 struct IrExp_Loc : IrExp
@@ -124,7 +124,7 @@ struct IrExp_Loc : IrExp
     MLoc* loc;
 
     IrExp_Loc(MLoc* loc);
-    void Accept(IrExpVisitor& visitor) override;
+    void Accept(IrExpVisitor& visitor) final;
 };
 
 } // namespace Citron

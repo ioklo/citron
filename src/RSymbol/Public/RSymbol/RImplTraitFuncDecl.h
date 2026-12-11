@@ -27,7 +27,7 @@ public:
     RSYMBOL_API void InitTypeParams(std::vector<RTypeParam*>&& typeParams);
     RSYMBOL_API void Init(RDeclKey&& key, RFuncReturn&& funcRet, RThisKind&& thisKind, std::vector<RFuncParameter>&& funcParams, bool bLastParamVariadic);
 
-    std::span<RTypeParam*> GetTypeParams();
+    std::span<RTypeParam*> GetTypeParams() { return genericsComp.GetTypeParams(); }
 
 public:
     // from RDecl

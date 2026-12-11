@@ -28,11 +28,6 @@ void RImplTraitFuncDecl::Init(RDeclKey&& key, RFuncReturn&& funcRet, RThisKind&&
     commonFuncDeclComp.InitFuncSignature(move(funcRet), move(thisKind), move(funcParams), bLastParamVariadic);
 }
 
-span<RTypeParam*> RImplTraitFuncDecl::GetTypeParams()
-{
-    return genericsComp.GetTypeParams();
-}
-
 RDeclKey& RImplTraitFuncDecl::GetDeclKey()
 {
     assert(o_key);

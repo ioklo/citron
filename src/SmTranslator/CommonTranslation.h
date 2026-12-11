@@ -49,5 +49,4 @@ TRDecl* MakeRDeclWithTypeParams(size_t outerTypeParamCount, std::span<STypeParam
     return rDecl;
 }
 
-
 } // namespace Citron

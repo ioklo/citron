@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include <gtest/gtest-spi.h>
 #include <string>
+#include <vector>
 #include <sstream>
 
 #include "Infra/Json.h"
@@ -74,7 +75,7 @@ void DoTest(const string& code, const string& expected)
     auto logger = MakePtr<Logger>();
     auto mFactory = MakePtr<MFactory>();
 
-    auto e_rModuleMData = TranslateSyntax(moduleName, {sScript}, {}, logger, rFactory, mFactory);
+    auto e_rModuleMData = TranslateSyntax(moduleName, {&sScript, 1}, {}, logger, rFactory, mFactory);
     ASSERT_TRUE(e_rModuleMData);
     auto& [rModule, mData] = *e_rModuleMData;
 

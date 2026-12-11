@@ -24,6 +24,8 @@ class RImplTraitDecl final : public RDecl
         RAppliedDecl<RTraitDecl> appliedTraitDecl;
     };
 
+    RDecl* outerDecl;
+
     // target의 typeArgs는 이 decl의 typeParam으로 구성된다
     // TODO: [70] 2026-07-15, struct 이외에 class, enum에도 impl 넣기
     std::optional<LazyInit> o_lazyInit{};
@@ -31,13 +33,14 @@ class RImplTraitDecl final : public RDecl
     RGenericsComponent genericsComp{};
 
 public:
-    RSYMBOL_API RImplTraitDecl();
+    RSYMBOL_API RImplTraitDecl(RDecl* outerDecl);
     RSYMBOL_API void InitTypeParams(std::vector<RTypeParam*>&& typeParams);
     RSYMBOL_API void Init(RDeclKey&& key, RAppliedDecl<RStructDecl>&& target, RAppliedDecl<RTraitDecl> appliedTraitDecl);
     RSYMBOL_API void AddMember(RImplTraitMemberDecl&& decl);
     RAppliedDecl<RStructDecl>& GetTarget() { return o_lazyInit->target; }
     RAppliedDecl<RTraitDecl>& GetTrait() { return o_lazyInit->appliedTraitDecl; } 
     RSYMBOL_API std::span<RImplTraitMemberDecl> GetMembers();
+    std::span<RTypeParam*> GetTypeParams() { return genericsComp.GetTypeParams(); }
 
 public: // from RDecl
     RSYMBOL_API RDeclKey& GetDeclKey() final;

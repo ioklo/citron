@@ -90,7 +90,7 @@ SmExpected<void> SmClassElemTranslator::Visit(SStructDecl* decl)
 {
     auto accessor = MakeClassMemberAccessor(decl->accessModifier);
     RTypeDeclOuter_Class outer{rClass, accessor};
-    SmTranslateStruct(classDeclContext, outer, decl, rFactory, phaseManager);
+    return SmTranslateStruct(classDeclContext, outer, decl, rFactory, phaseManager);
 }
 
 SmExpected<void> SmClassElemTranslator::Visit(SEnumDecl* decl)

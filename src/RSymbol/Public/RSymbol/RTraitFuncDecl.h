@@ -29,8 +29,11 @@ class RTraitFuncDecl : public RDecl
 
 public:
     RSYMBOL_API RTraitFuncDecl(RTraitDecl* trait, bool bStatic, RName&& name);
-    RSYMBOL_API void Init(RDeclKey&& key, std::vector<RTypeParam*>&& typeParams, RFuncReturn&& funcReturn, std::vector<RFuncParameter>&& funcParameters, bool bLastParamVariadic);
+    RSYMBOL_API void InitTypeParams(std::vector<RTypeParam*>&& typeParams);
+    RSYMBOL_API void Init(RDeclKey&& key, RFuncReturn&& funcReturn, std::vector<RFuncParameter>&& funcParameters, bool bLastParamVariadic);
 
+    RTraitDecl* GetTrait() { return trait; }
+    std::span<RTypeParam*> GetTypeParams() { return genericsComp.GetTypeParams(); }
     RFuncReturn GetUnboundFuncReturn() { return o_lazyInit->funcReturn; }
     std::span<RFuncParameter> GetUnboundFuncParams() { return o_lazyInit->funcParameters; }
 

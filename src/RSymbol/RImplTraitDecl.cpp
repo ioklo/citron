@@ -13,7 +13,8 @@ namespace Citron {
 // impl S<T, U> : Trait { ... } 에서 <T, U>는 type parameter이다.
 // 즉 impl<T, U> S<T, U> : Trait { ... } 란 뜻이다.
 // 따라서 impl S<X, Y> : Trait 라고 해도 가능하다.
-RImplTraitDecl::RImplTraitDecl()
+RImplTraitDecl::RImplTraitDecl(RDecl* outerDecl)
+    : outerDecl{outerDecl}
 {
 }
 
@@ -24,6 +25,7 @@ void RImplTraitDecl::InitTypeParams(std::vector<RTypeParam*>&& typeParams)
 
 void RImplTraitDecl::Init(RDeclKey&& key, RAppliedDecl<RStructDecl>&& target, RAppliedDecl<RTraitDecl> appliedTraitDecl)
 {
+    assert(target.decl->GetOuter() == outerDecl);
     assert(target.decl->GetTypeParamCount() == genericsComp.GetTypeParamCount());
     o_lazyInit.emplace(move(key), move(target), move(appliedTraitDecl));
 }
@@ -47,7 +49,7 @@ RDeclKey& RImplTraitDecl::GetDeclKey()
 // from RDecl
 RDecl* RImplTraitDecl::GetOuter()
 {
-    return o_lazyInit->target.decl->GetOuter(); // target과 outer가 같다
+    return outerDecl;
 }
 
 // 이름으로 검색할 수 없다

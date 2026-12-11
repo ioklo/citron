@@ -25,20 +25,16 @@ namespace {
 
 class StructDtorTask
     : public ISmPhaseTask
-    , public ISmPhase4Task
     , public ISmPhase7Task
 {
     SmDeclContextPtr structDeclContext;
-    RStructDecl* rStruct;
+    RStructDtorDecl* rStructDtor;
     SStructDtorDecl* sStructDtor;
     RFactoryPtr rFactory;
 
-    RStructDtorDecl* rStructDtor;
-
 public:
-    StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory);
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
-    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
+    StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDtorDecl* rStructDtor, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory);
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) final;
 };
 
 } // namespace
@@ -48,22 +44,18 @@ namespace Citron {
 
 SmExpected<void> SmTranslateStructDtor(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<StructDtorTask>(structDeclContext, rStruct, sStructDtor, rFactory);
+    auto accessor = MakeStructMemberAccessor(sStructDtor->accessModifier);
+    auto* rStructDtor = rFactory->MakeDecl<RStructDtorDecl>(RDeclKey::Dtor(), rStruct, accessor);
+
+    phaseManager.AddTask<StructDtorTask>(structDeclContext, rStructDtor, sStructDtor, rFactory);
     return {};
 }
 
 namespace {
 
-StructDtorTask::StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory)
-    : structDeclContext{structDeclContext.Share()}, rStruct{rStruct}, sStructDtor{sStructDtor}, rFactory{rFactory.Share()}, rStructDtor{nullptr}
+StructDtorTask::StructDtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDtorDecl* rStructDtor, SStructDtorDecl* sStructDtor, InRefPtr<RFactory> rFactory)
+    : structDeclContext{structDeclContext.Share()}, rStructDtor{rStructDtor}, sStructDtor{sStructDtor}, rFactory{rFactory.Share()}
 {
-}
-
-SmExpected<void> StructDtorTask::RunPhase4(SmPhase4Context& context)
-{
-    auto accessor = MakeStructMemberAccessor(sStructDtor->accessModifier);
-    rStructDtor = rFactory->MakeDecl<RStructDtorDecl>(RDeclKey::Dtor(), rStruct, accessor);
-    return {};
 }
 
 SmExpected<MFuncBody> StructDtorTask::RunPhase7(SmPhase7Context& context)

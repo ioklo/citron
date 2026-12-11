@@ -29,7 +29,6 @@ SmExpected<tuple<vector<RFuncParameter>, bool>> SmPhase5Contexts::MakeFuncParame
 SmExpected<RAppliedDecl<RTraitDecl>> SmPhase5Contexts::MakeTrait(STypeExp* sTypeExp, SmDeclContext* declContext, span<RTypeParam*> typeParams)
 {
     SmTypeTranslationContexts contexts{SmTypeResolveScope_DeclHeader{declContext, typeParams}, rFactory};
-
     return TranslateSTypeExpToRTrait(sTypeExp, contexts);
 }
 

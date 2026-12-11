@@ -12,6 +12,8 @@ class ISmPhase4Task
 {
 public:
     virtual ~ISmPhase4Task() = default;
+
+    virtual RDecl* ISmPhase4Task_GetDecl() = 0;
     virtual SmExpected<void> RunPhase4(SmPhase4Context& context) = 0;
 };
 

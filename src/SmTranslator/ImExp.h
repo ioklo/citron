@@ -45,7 +45,7 @@ public:
     ImExp_Namespaces(RNamespaceGroup&& namespaces)
         : namespaces{std::move(namespaces)}
     { }
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 // 
@@ -59,7 +59,7 @@ public:
     {
     }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_TypeVar : ImExp
@@ -68,7 +68,7 @@ struct ImExp_TypeVar : ImExp
     ImExp_TypeVar(RType_TypeVar* type)
         : type{type}
     { }
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_Class : ImExp
@@ -78,7 +78,7 @@ struct ImExp_Class : ImExp
     ImExp_Class(RAppliedDecl<RClassDecl>&& appliedDecl)
         : appliedDecl{std::move(appliedDecl)}
     { }
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_ClassFuncs : ImExp
@@ -92,7 +92,7 @@ public:
     {
     }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_Struct : ImExp
@@ -103,7 +103,7 @@ struct ImExp_Struct : ImExp
         : appliedDecl{std::move(appliedDecl)}
     { }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_StructFuncs : ImExp
@@ -115,7 +115,7 @@ struct ImExp_StructFuncs : ImExp
         : funcDeclGroup{funcDeclGroup.outerTypeArgs, funcDeclGroup.decls, memberTypeArgs}, instanceKind{std::move(instanceKind)}
     { }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_Enum : ImExp
@@ -126,7 +126,7 @@ struct ImExp_Enum : ImExp
         : appliedDecl{std::move(appliedDecl)}
     { }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_EnumElem : ImExp
@@ -137,7 +137,7 @@ struct ImExp_EnumElem : ImExp
         : appliedDecl{std::move(appliedDecl)}
     { }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_ClassVar : ImExp
@@ -149,7 +149,7 @@ struct ImExp_ClassVar : ImExp
         : appliedDecl{std::move(appliedDecl)}, instanceKind{std::move(instanceKind)}
     { }
 
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_StructVar : ImExp
@@ -160,7 +160,7 @@ struct ImExp_StructVar : ImExp
     ImExp_StructVar(RAppliedDecl<RStructVarDecl>&& appliedDecl, ImExpInstanceKind&& instanceKind)
         : appliedDecl{std::move(appliedDecl)}, instanceKind{std::move(instanceKind)}
     { }
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 struct ImExp_ReExp : ImExp
@@ -170,7 +170,7 @@ struct ImExp_ReExp : ImExp
     ImExp_ReExp(ReExp&& reExp)
         : reExp{std::move(reExp)}
     { }
-    void Accept(ImExpVisitor& visitor) override;
+    void Accept(ImExpVisitor& visitor) final;
 };
 
 } // namespace Citron

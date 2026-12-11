@@ -28,21 +28,21 @@ class StructCtorTask
     , public ISmPhase7Task
 {
     SmDeclContextPtr structDeclContext;
-    RStructDecl* rStruct;
+    RStructCtorDecl* rStructCtor;
     SStructCtorDecl* sStructCtor;
 
-    RStructCtorDecl* rStructCtor;
     RFactoryPtr rFactory;
 
 public:
-    StructCtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructCtorDecl* sStructCtor, InRefPtr<RFactory> rFactory)
-        : structDeclContext{structDeclContext.Share()}, rStruct{rStruct}, sStructCtor{sStructCtor}, rStructCtor{nullptr}, rFactory{rFactory.Share()}
+    StructCtorTask(InRefPtr<SmDeclContext> structDeclContext, RStructCtorDecl* rStructCtor, SStructCtorDecl* sStructCtor, InRefPtr<RFactory> rFactory)
+        : structDeclContext{structDeclContext.Share()}, rStructCtor{rStructCtor}, sStructCtor{sStructCtor}, rFactory{rFactory.Share()}
     {
     }
 
 public:
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
-    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) final;
 };
 
 } // namespace
@@ -52,24 +52,28 @@ namespace Citron {
 
 SmExpected<void> SmTranslateStructCtor(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructCtorDecl* sStructCtor, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<StructCtorTask>(structDeclContext, rStruct, sStructCtor, rFactory);
+    auto accessor = MakeStructMemberAccessor(sStructCtor->accessModifier);
+    auto* rStructCtor = rFactory->MakeDecl<RStructCtorDecl>(rStruct, accessor, RStructCtorKind::Normal);
+
+    phaseManager.AddTask<StructCtorTask>(structDeclContext, rStructCtor, sStructCtor, rFactory);
     return {};
 }
 
 
 namespace {
 
-SmExpected<void> StructCtorTask::RunPhase4(SmPhase4Context& context)
+RDecl* StructCtorTask::ISmPhase4Task_GetDecl()
 {
-    auto accessor = MakeStructMemberAccessor(sStructCtor->accessModifier);
-    rStructCtor = rFactory->MakeDecl<RStructCtorDecl>(rStruct, accessor, RStructCtorKind::Normal);
+    return rStructCtor;
+}
 
-    vector<RTypeParam*> typeParams{};
-    SmTypeResolveScope_DeclHeader scope{structDeclContext.get(), typeParams};
+SmExpected<void> StructCtorTask::RunPhase4(SmPhase4Context& context)
+{   
+    SmTypeResolveScope_DeclHeader scope{structDeclContext.get(), {}};
     auto e_parameters = context.MakeFuncParameters(sStructCtor->parameters, scope);
     RETURN_ON_ERROR_REFDECL(e_parameters, [parameters, bLastParamVariadic]);
     rStructCtor->Init(RDeclKey::Ctor(parameters), vector<RTypeParam*>{}, move(parameters), bLastParamVariadic);
-    rStruct->AddCtor(rStructCtor);
+    rStructCtor->GetStructDecl()->AddCtor(rStructCtor);
 
     return {};
 }

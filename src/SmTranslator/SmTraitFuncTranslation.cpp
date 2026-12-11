@@ -26,16 +26,17 @@ class SmTraitFuncTask
     , public ISmPhase4Task
 {
     SmDeclContextPtr traitDeclContext;
-    RTraitDecl* rTraitDecl;
+    RTraitFuncDecl* rTraitFuncDecl;
     STraitFuncDecl* sTraitFuncDecl;
 
     RFactoryPtr rFactory;
 
 public:
-    SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory);
+    SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTraitFuncDecl* rTraitFuncDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory);
 
 public: // from ISmPhase4Task
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
 };
 
 } // namespace
@@ -45,21 +46,29 @@ namespace Citron {
 
 SmExpected<void> SmTranslateTraitFunc(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<SmTraitFuncTask>(traitDeclContext, rTraitDecl, sTraitFuncDecl, rFactory);
+    auto* rTraitFuncDecl = MakeRDeclWithTypeParams<RTraitFuncDecl>(
+        rTraitDecl->GetAllTypeParamCount(), sTraitFuncDecl->typeParams, rFactory,
+        rTraitDecl, sTraitFuncDecl->bStatic, RName::Normal(sTraitFuncDecl->name));
+
+    phaseManager.AddTask<SmTraitFuncTask>(traitDeclContext, rTraitFuncDecl, sTraitFuncDecl, rFactory);
     return {};
 }
 
 namespace {
 
-SmTraitFuncTask::SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTraitDecl* rTraitDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory)
-    : traitDeclContext{traitDeclContext.Share()}, rTraitDecl{rTraitDecl}, sTraitFuncDecl{sTraitFuncDecl}, rFactory{rFactory.Share()}
+SmTraitFuncTask::SmTraitFuncTask(InRefPtr<SmDeclContext> traitDeclContext, RTraitFuncDecl* rTraitFuncDecl, STraitFuncDecl* sTraitFuncDecl, InRefPtr<RFactory> rFactory)
+    : traitDeclContext{traitDeclContext.Share()}, rTraitFuncDecl{rTraitFuncDecl}, sTraitFuncDecl{sTraitFuncDecl}, rFactory{rFactory.Share()}
 {
+}
+
+RDecl* SmTraitFuncTask::ISmPhase4Task_GetDecl()
+{
+    return rTraitFuncDecl;
 }
 
 SmExpected<void> SmTraitFuncTask::RunPhase4(SmPhase4Context& context)
 {
-    auto* rTraitFuncDecl = context.MakeRDecl<RTraitFuncDecl>(rTraitDecl, sTraitFuncDecl->bStatic, RName::Normal(sTraitFuncDecl->name));
-    auto typeParams = MakeTypeParams(rTraitDecl->GetAllTypeParamCount(), rTraitFuncDecl, sTraitFuncDecl->typeParams, rFactory);
+    auto typeParams = rTraitFuncDecl->GetTypeParams();
 
     SmTypeResolveScope_DeclHeader scope{traitDeclContext.get(), typeParams};
     auto e_funcRet = context.MakeFuncReturn(sTraitFuncDecl->funcRet, rTraitFuncDecl, typeParams, scope);
@@ -68,8 +77,8 @@ SmExpected<void> SmTraitFuncTask::RunPhase4(SmPhase4Context& context)
     auto e_paramResult = context.MakeFuncParameters(sTraitFuncDecl->parameters, scope);
     RETURN_ON_ERROR_REFDECL(e_paramResult, [rParameters, bLastParamVariadic]);
 
-    rTraitFuncDecl->Init(RDeclKey::Func(RName::Normal(sTraitFuncDecl->name), rParameters), move(typeParams), move(*e_funcRet), move(rParameters), bLastParamVariadic);
-    rTraitDecl->AddMember(RTraitMemberDecl{rTraitFuncDecl});
+    rTraitFuncDecl->Init(RDeclKey::Func(RName::Normal(sTraitFuncDecl->name), rParameters), move(*e_funcRet), move(rParameters), bLastParamVariadic);
+    rTraitFuncDecl->GetTrait()->AddMember(RTraitMemberDecl{rTraitFuncDecl});
     return {};
 }
 

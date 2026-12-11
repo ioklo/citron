@@ -17,11 +17,11 @@ public:
     RClassDecl* GetRClassDecl() { return decl; }
 
 protected: // from SmDeclContext
-    SmDeclContext* GetOuter() override;
-    RDecl* GetDecl() override;
+    SmDeclContext* GetOuter() final;
+    RDecl* GetDecl() final;
 
-    std::optional<SmTypeRes> ResolveInheritedTypeMember(InRef<RName> name) override;
-    std::optional<SmDeclRes> ResolveInheritedMember(InRef<RName> name) override;
+    std::optional<SmTypeRes> ResolveInheritedTypeMember(InRef<RName> name) final;
+    std::optional<SmDeclRes> ResolveInheritedMember(InRef<RName> name) final;
 };
 
 } // namespace Citron

@@ -29,17 +29,19 @@ class StructVarTask
     , public ISmPhase4Task
 {
     SmDeclContextPtr structDeclContext;
-    RStructDecl* rStruct;
-    SStructVarDecl* sStructVar;
+    RStructVarDecl* rStructVarDecl;
+    SStructVarDecl* sStructVarDecl;
     RFactoryPtr rFactory;
 
 public:
-    StructVarTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructVarDecl* sStructVar, InRefPtr<RFactory> rFactory)
-        : structDeclContext{structDeclContext.Share()}, rStruct{rStruct}, sStructVar{sStructVar}, rFactory{rFactory.Share()}
+    StructVarTask(InRefPtr<SmDeclContext> structDeclContext, RStructVarDecl* rStructVarDecl, SStructVarDecl* sStructVarDecl, InRefPtr<RFactory> rFactory)
+        : structDeclContext{structDeclContext.Share()}, rStructVarDecl{rStructVarDecl}, sStructVarDecl{sStructVarDecl}, rFactory{rFactory.Share()}
     {
     }
 
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+public:
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
 };
 
 } // namespace
@@ -47,32 +49,38 @@ public:
 
 namespace Citron {
 
-SmExpected<void> SmTranslateStructVar(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rOuter, SStructVarDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStructVar(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructVarDecl* sStructVarDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<StructVarTask>(structDeclContext, rOuter, syntax, rFactory);
+    // var는 한번에 여러개를 만들 수 있기 때문에, syntax하나가 여러 task를 등록하는 방식으로 간다
+
+    auto accessor = MakeStructMemberAccessor(sStructVarDecl->accessModifier);
+    bool bStatic = false; // TODO: bStatic 지원
+
+    for (auto& varName : sStructVarDecl->varNames)
+    {
+        auto* rStructVarDecl = rFactory->MakeDecl<RStructVarDecl>(RDeclKey::Normal(RName::Normal(varName)), rStructDecl, accessor, bStatic, RName::Normal(varName));
+        phaseManager.AddTask<StructVarTask>(structDeclContext, rStructVarDecl, sStructVarDecl, rFactory);
+    }
+
     return {};
 }
 
 namespace {
 
+RDecl* StructVarTask::ISmPhase4Task_GetDecl()
+{
+    return rStructVarDecl;
+}
+
 SmExpected<void> StructVarTask::RunPhase4(SmPhase4Context& context)
 {
-    auto accessor = MakeStructMemberAccessor(sStructVar->accessModifier);
-    bool bStatic = false; // TODO: bStatic 지원
     SmTypeTranslationContexts contexts{SmTypeResolveScope_DeclContext{structDeclContext.get()}, rFactory.get()};
-    auto e_declType = TranslateSTypeExpToRType(sStructVar->varType, contexts);
+    auto e_declType = TranslateSTypeExpToRType(sStructVarDecl->varType, contexts);
     RETURN_ON_ERROR(e_declType);
 
-    vector<RStructVarDecl*> symbols;
-    symbols.reserve(sStructVar->varNames.size());
-
-    for (auto& varName : sStructVar->varNames)
-    {
-        auto* symbol = rFactory->MakeDecl<RStructVarDecl>(RDeclKey::Normal(RName::Normal(varName)), rStruct, accessor, bStatic, *e_declType, RName::Normal(varName), rStruct->GetVarCount());
-        symbols.push_back(symbol);
-        rStruct->AddVar(symbol);
-    }
-
+    auto* rStructDecl = rStructVarDecl->GetStructDecl();
+    rStructVarDecl->Init(*e_declType, rStructDecl->GetVarCount());
+    rStructDecl->AddVar(rStructVarDecl);
     return {};
 }
 

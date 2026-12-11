@@ -56,11 +56,11 @@ class SmFuncDeclMatchArgumentsInput : public IMatchArgumentsInput
 
 public:
     SmFuncDeclMatchArgumentsInput(RFuncDecl* funcDecl) : funcDecl{funcDecl} {}
-    virtual size_t GetTypeParamCount() override;
-    virtual RTypeParam* GetTypeParam(size_t index) override;
+    virtual size_t GetTypeParamCount() final;
+    virtual RTypeParam* GetTypeParam(size_t index) final;
 
-    virtual size_t GetFuncParamCount() override;
-    virtual RFuncParameter GetFuncParam(RTypeArguments* typeArgs, size_t index) override;
+    virtual size_t GetFuncParamCount() final;
+    virtual RFuncParameter GetFuncParam(RTypeArguments* typeArgs, size_t index) final;
 };
 
 SmExpected<SmArgumentsMatch> MatchArguments(

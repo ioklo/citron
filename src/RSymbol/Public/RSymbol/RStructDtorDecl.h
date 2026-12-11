@@ -13,14 +13,14 @@ enum class RStructMemberAccessor;
 class RStructDtorDecl final : public RDecl, public ImplRFuncDeclUsingCommonComponents<RStructDtorDecl>
 {
     RDeclKey key;
-    RStructDecl* _struct;
+    RStructDecl* structDecl;
     RStructMemberAccessor accessor;
     
     RCommonFuncDeclComponent commonFuncDeclComp;
 
 public:
-    RSYMBOL_API RStructDtorDecl(RDeclKey&& key, RStructDecl* _struct, RStructMemberAccessor accessor);
-    RStructDecl* GetStructDecl() { return _struct; }
+    RSYMBOL_API RStructDtorDecl(RDeclKey&& key, RStructDecl* structDecl, RStructMemberAccessor accessor);
+    RStructDecl* GetStructDecl() { return structDecl; }
     RStructMemberAccessor GetAccessor() { return accessor; }
 
 public: // from RDecl

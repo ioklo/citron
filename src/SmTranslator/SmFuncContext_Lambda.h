@@ -31,17 +31,17 @@ public: // from SmFuncContext
     void CommitTransaction_FuncContext() override {}
     void RollbackTransaction_FuncContext() override {}
 
-    bool CanAccess(RDecl* target) override;
-    std::optional<SmTypeRes> ResolveTypeIdentifier(InRef<RName> name) override;
-    SmExpected<std::optional<SmBodyRes>> ResolveIdentifier(InRef<RName> name) override;
+    bool CanAccess(RDecl* target) final;
+    std::optional<SmTypeRes> ResolveTypeIdentifier(InRef<RName> name) final;
+    SmExpected<std::optional<SmBodyRes>> ResolveIdentifier(InRef<RName> name) final;
 
-    RFuncReturn GetUnboundFuncReturn() override;
-    void SetOpenFuncReturn(RType* retType) override;
+    RFuncReturn GetUnboundFuncReturn() final;
+    void SetOpenFuncReturn(RType* retType) final;
 
-    RTypeArguments* MakeOpenTypeArgs() override;
+    RTypeArguments* MakeOpenTypeArgs() final;
 
-    bool IsSeqFunc() override;
-    MLoc_This* MakeThisLoc() override;
+    bool IsSeqFunc() final;
+    MLoc_This* MakeThisLoc() final;
 };
 
 } // namespace Citron

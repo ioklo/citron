@@ -11,6 +11,6 @@ class SmDeclContext;
 
 class SmPhaseManager;
 
-SmExpected<void> SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* sStructDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
+SmExpected<void> SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* sStructFuncDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager);
 
 } // namespace Citron

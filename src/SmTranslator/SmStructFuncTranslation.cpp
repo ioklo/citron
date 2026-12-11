@@ -30,20 +30,19 @@ class StructFuncTask
     , public ISmPhase7Task
 {
     SmDeclContextPtr structDeclContext;
-    RStructDecl* rStruct;
+    RStructFuncDecl* rStructFunc;
     SStructFuncDecl* sStructFunc;
     RFactoryPtr rFactory;
 
-    RStructFuncDecl* rStructFunc;
-
 public:
-    StructFuncTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStruct, SStructFuncDecl* sStructFunc, InRefPtr<RFactory> rFactory)
-        : structDeclContext{structDeclContext.Share()}, rStruct{rStruct}, sStructFunc{sStructFunc}, rFactory{rFactory.Share()}, rStructFunc{nullptr}
+    StructFuncTask(InRefPtr<SmDeclContext> structDeclContext, RStructFuncDecl* rStructFunc, SStructFuncDecl* sStructFunc, InRefPtr<RFactory> rFactory)
+        : structDeclContext{structDeclContext.Share()}, rStructFunc{rStructFunc}, sStructFunc{sStructFunc}, rFactory{rFactory.Share()}
     {
     }
 
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
-    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) final;
 };
 
 } // namespace
@@ -51,23 +50,28 @@ public:
 
 namespace Citron {
 
-SmExpected<void> SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* syntax, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateStructFunc(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructFuncDecl* sStructFuncDecl, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<StructFuncTask>(structDeclContext, rStructDecl, syntax, rFactory);
+    auto accessor = MakeStructMemberAccessor(sStructFuncDecl->accessModifier);
+
+    auto* rStructFuncDecl = MakeRDeclWithTypeParams<RStructFuncDecl>(rStructDecl->GetAllTypeParamCount(), sStructFuncDecl->typeParams, rFactory,
+        rStructDecl, accessor, RName::Normal(sStructFuncDecl->name), sStructFuncDecl->bSequence);
+
+    phaseManager.AddTask<StructFuncTask>(structDeclContext, rStructFuncDecl, sStructFuncDecl, rFactory);
     return {};
 }
 
 namespace {
 
+RDecl* StructFuncTask::ISmPhase4Task_GetDecl()
+{
+    return rStructFunc;
+}
+
 SmExpected<void> StructFuncTask::RunPhase4(SmPhase4Context& context)
 {
-    auto accessor = MakeStructMemberAccessor(sStructFunc->accessModifier);
-
-    rStructFunc = rFactory->MakeDecl<RStructFuncDecl>(
-        rStruct, accessor, RName::Normal(sStructFunc->name), sStructFunc->bSequence);
-
-    // typeParam을 만들땐 rStructFunc가 필요하다 (rStructFunc는 tree에 매달려있지 않은 상태라도 상관없다)
-    auto typeParams = MakeTypeParams(rStruct->GetAllTypeParamCount(), rStructFunc, sStructFunc->typeParams, rFactory);
+    auto* rStruct = rStructFunc->GetStruct();
+    auto typeParams = rStructFunc->GetTypeParams();
 
     // 만들어진 typeParam도 검색대상이다
     SmTypeResolveScope_DeclHeader scope{structDeclContext.get(), typeParams};
@@ -77,14 +81,14 @@ SmExpected<void> StructFuncTask::RunPhase4(SmPhase4Context& context)
     auto e_parameters = context.MakeFuncParameters(sStructFunc->parameters, scope);
     RETURN_ON_ERROR_REFDECL(e_parameters, [parameters, bLastParamVariadic]);
 
-    RThisKind thisKind = [this]() -> RThisKind {
+    RThisKind thisKind = [this, rStruct]() -> RThisKind {
         if (sStructFunc->bStatic) return RThisKind_Static{};
         auto* structType = rFactory->MakeStructType(RAppliedDecl<RStructDecl>{rStruct, rStruct->MakeOpenTypeArgs(*rFactory)});
         return RThisKind_Ref{structType};
-        }();
+    }();
 
     // init
-    rStructFunc->Init(RDeclKey::Func(RName::Normal(sStructFunc->name), parameters), move(thisKind), move(*e_funcRet), move(typeParams), move(parameters), bLastParamVariadic);
+    rStructFunc->Init(RDeclKey::Func(RName::Normal(sStructFunc->name), parameters), move(thisKind), move(*e_funcRet), move(parameters), bLastParamVariadic);
 
     // AddFunc할땐 declKey가 필요하다. declKey는 FuncParamter가 필요하다
     rStruct->AddFunc(rStructFunc);

@@ -304,7 +304,7 @@ struct Error_Trait_MissingImpl : ErrorDiag {};
 struct Error_NotSupported_LambdaParameterInference : ErrorDiag { }; // A9901_NotSupported_LambdaParameterInference
 struct Error_NotSupported_LambdaReturnTypeInference : ErrorDiag {}; // A9902_NotSupported_LambdaReturnTypeInference
 
-
+struct Error_Internal_PhaseCircularDependencyDetected : ErrorDiag {};
 
 
 template<typename TDiag, typename... TArgs> requires std::derived_from<TDiag, Diag>

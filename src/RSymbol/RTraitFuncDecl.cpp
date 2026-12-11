@@ -12,9 +12,13 @@ RTraitFuncDecl::RTraitFuncDecl(RTraitDecl* trait, bool bStatic, RName&& name)
 {
 }
 
-void RTraitFuncDecl::Init(RDeclKey&& key, vector<RTypeParam*>&& typeParams, RFuncReturn&& funcReturn, vector<RFuncParameter>&& funcParameters, bool bLastParamVariadic)
+void RTraitFuncDecl::InitTypeParams(std::vector<RTypeParam*>&& typeParams)
 {
     genericsComp.InitTypeParams(move(typeParams));
+}
+
+void RTraitFuncDecl::Init(RDeclKey&& key, RFuncReturn&& funcReturn, vector<RFuncParameter>&& funcParameters, bool bLastParamVariadic)
+{   
     o_lazyInit.emplace(std::move(key), move(funcReturn), move(funcParameters), bLastParamVariadic);
 }
 

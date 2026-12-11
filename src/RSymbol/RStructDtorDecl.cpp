@@ -5,8 +5,8 @@ using namespace std;
 
 namespace Citron {
 
-RStructDtorDecl::RStructDtorDecl(RDeclKey&& key, RStructDecl* _struct, RStructMemberAccessor accessor)
-    : key{std::move(key)}, _struct{_struct}, accessor{accessor}, commonFuncDeclComp{/*bSeqFunc*/false}
+RStructDtorDecl::RStructDtorDecl(RDeclKey&& key, RStructDecl* structDecl, RStructMemberAccessor accessor)
+    : key{std::move(key)}, structDecl{structDecl}, accessor{accessor}, commonFuncDeclComp{/*bSeqFunc*/false}
     , ImplRFuncDeclUsingCommonComponents{this, commonFuncDeclComp}
 {
 }
@@ -19,7 +19,7 @@ RDeclKey& RStructDtorDecl::GetDeclKey()
 // from RDecl
 RDecl* RStructDtorDecl::GetOuter()
 {
-    return _struct;
+    return structDecl;
 }
 
 RName* RStructDtorDecl::TryGetName()

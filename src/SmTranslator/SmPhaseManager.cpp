@@ -2,6 +2,7 @@
 
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 
 #include "MIR/MFuncBody.h"
 
@@ -67,11 +68,27 @@ SmExpected<vector<MFuncBody>> SmPhaseManager::Run()
     }
 
     // 2. Run
-    SmPhase4Context fvContext{rFactory};
+    auto ctx4 = SmPhase4Context::Make(phase4Tasks, rFactory);
     for (auto* task : phase4Tasks)
     {
-        auto e_result = task->RunPhase4(fvContext);
-        RETURN_ON_ERROR(e_result);
+        auto* rDecl = task->ISmPhase4Task_GetDecl();
+        switch (ctx4.InternalGetState(rDecl))
+        {
+        case SmPhase4TaskState::NotVisited:
+        {
+            ctx4.InternalSetVisiting(rDecl);
+            auto e_result = task->RunPhase4(ctx4);
+            ctx4.InternalSetVisited(rDecl);
+            RETURN_ON_ERROR(e_result);
+            break;
+        }
+
+        case SmPhase4TaskState::Visiting: 
+            assert(false);
+            return Error<Error_Internal_PhaseCircularDependencyDetected>();
+
+        case SmPhase4TaskState::Visited: break;
+        }
     }
 
     SmPhase5Contexts pbContext{this, rFactory.get(), smFactory.get()};

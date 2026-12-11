@@ -76,8 +76,9 @@ class SmStructTask
 
 public:
     SmStructTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructDecl* syntax);
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
-    SmExpected<void> RunPhase5(SmPhase5Contexts& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
+    SmExpected<void> RunPhase5(SmPhase5Contexts& context) final;
 
 
 private:
@@ -176,6 +177,11 @@ SmExpected<void> SmStructElemTranslator::Visit(SStructVarDecl* decl)
 SmStructTask::SmStructTask(InRefPtr<SmDeclContext> structDeclContext, RStructDecl* rStructDecl, SStructDecl* syntax)
     : structDeclContext{structDeclContext.Share()}, rStructDecl{rStructDecl}, syntax{syntax}
 {
+}
+
+RDecl* SmStructTask::ISmPhase4Task_GetDecl()
+{
+    return rStructDecl;
 }
 
 SmExpected<void> SmStructTask::RunPhase4(SmPhase4Context& context)

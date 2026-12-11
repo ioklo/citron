@@ -11,21 +11,29 @@ class RFactory;
 
 class RStructVarDecl final : public RDecl
 {
+    struct LazyInit
+    {
+        RType* declType;
+        size_t index;
+    };
+
     RDeclKey key;
-    RStructDecl* _struct;
+    RStructDecl* structDecl;
     RStructMemberAccessor accessor;
     bool bStatic;
-    RType* declType;
     RName name;
-    size_t index;
+
+    std::optional<LazyInit> o_lazyInit;
 
 public:
-    RSYMBOL_API RStructVarDecl(RDeclKey&& key,RStructDecl* _struct, RStructMemberAccessor accessor, bool bStatic, RType* declType, RName&& name, size_t index);
+    RSYMBOL_API RStructVarDecl(RDeclKey&& key, RStructDecl* _struct, RStructMemberAccessor accessor, bool bStatic, RName&& name);
+    RSYMBOL_API void Init(RType* declType, size_t index);
 
+    RStructDecl* GetStructDecl() { return structDecl; }
     bool IsStatic() { return bStatic; }
-    RType* GetUnboundDeclType() { assert(declType); return declType; }
+    RType* GetUnboundDeclType() { assert(o_lazyInit); return o_lazyInit->declType; }
     RName& GetName() { return name; }
-    size_t GetIndex() { return index; }
+    size_t GetIndex() { assert(o_lazyInit); return o_lazyInit->index; }
 
 public: // from RDecl
     RSYMBOL_API RDeclKey& GetDeclKey() final;

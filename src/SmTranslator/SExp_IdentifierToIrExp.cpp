@@ -3,6 +3,7 @@
 #include "Infra/Ptr.h"
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
+#include "Logging/Diag.h"
 #include "RSymbol/RNamespace.h"
 #include "RSymbol/RTypes.h"
 #include "RSymbol/RFactory.h"

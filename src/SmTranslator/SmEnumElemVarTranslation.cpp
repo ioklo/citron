@@ -36,7 +36,8 @@ public:
     {
     }
 
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
 };
 
 } // namespace
@@ -54,6 +55,11 @@ SmExpected<void> SmTranslateEnumElemVar(InRefPtr<SmDeclContext> enumElemDeclCont
 }
 
 namespace {
+
+RDecl* SmEnumElemVarTranslator::ISmPhase4Task_GetDecl()
+{
+    return rEnumElemVar;
+}
 
 SmExpected<void> SmEnumElemVarTranslator::RunPhase4(SmPhase4Context& context)
 {

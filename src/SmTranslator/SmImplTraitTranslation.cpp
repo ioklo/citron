@@ -1,5 +1,4 @@
 #include "SmImplTraitTranslation.h"
-#include <memory>
 #include "Infra/Exceptions.h"
 #include "Infra/Expected.h"
 #include "Infra/Ptr.h"
@@ -17,12 +16,14 @@
 #include "RSymbol/RTypeParam.h"
 #include "RSymbol/RImplTraitDeclOuter.h"
 #include "SmPhaseManager.h"
+#include "SmPhase4Context.h"
 #include "SmPhase5Contexts.h"
 #include "CommonTranslation.h"
 #include "SmDeclContext_Decl.h"
 #include "SmTypeTranslationContexts.h"
 #include "SmImplTraitFuncTranslation.h"
 #include "ISmPhaseTask.h"
+#include "ISmPhase4Task.h"
 #include "ISmPhase5Task.h"
 
 using namespace std;
@@ -32,65 +33,129 @@ namespace {
 
 class SmImplTraitTask
     : public ISmPhaseTask
+    , public ISmPhase4Task
     , public ISmPhase5Task
 {
     SImplTraitDecl* sImplDecl;
     SmDeclContextPtr outerDeclContext;
     RImplTraitDeclOuter rOuter;
+    RImplTraitDecl* rImplTraitDecl;
     RFactoryPtr rFactory;
 
-private: // 추후에 만들어짐
-    RImplTraitDecl* rImplTraitDecl;
+public:
+    SmImplTraitTask(SImplTraitDecl* sImplDecl, InRefPtr<SmDeclContext> outerDeclContext, RImplTraitDeclOuter rOuter, RImplTraitDecl* rImplTraitDecl, InRefPtr<RFactory> rFactory)
+        : sImplDecl{sImplDecl}, outerDeclContext{outerDeclContext.Share()}, rOuter{rOuter}, rImplTraitDecl{rImplTraitDecl}, rFactory{rFactory.Share()} {
+    }
+    
+    SmExpected<RAppliedDecl<RStructDecl>> MakeAppliedTarget(RTypeDecl* rTargetTypeDecl);
+    SmExpected<void> CheckTarget();
+    SmExpected<void> CheckTraitConformance();
 
 public:
-    SmImplTraitTask(SImplTraitDecl* sImplDecl, InRefPtr<SmDeclContext> outerDeclContext, RImplTraitDeclOuter rOuter, InRefPtr<RFactory> rFactory)
-        : sImplDecl{sImplDecl}, outerDeclContext{outerDeclContext.Share()}, rOuter{rOuter}, rImplTraitDecl{nullptr}, rFactory{rFactory.Share()} {
-    }
-
-    std::expected<void, DiagPtr> HandleImplTraitFuncDecl(SImplTraitFuncDecl* sImplTraitFuncDecl, SmPhase5Contexts& contexts);
-    std::expected<void, DiagPtr> CheckTarget();
-    std::expected<void, DiagPtr> CheckTraitConformance();
-
-public: // from ISmPhase5Task
-    std::expected<void, DiagPtr> RunPhase5(SmPhase5Contexts& context) final;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
+    SmExpected<void> RunPhase5(SmPhase5Contexts& context) final;
 
 };
 
 } // namespace
 } // namespace Citron
 
+// implementations
+
 namespace Citron {
 
-void SmTranslateImplTrait(SImplTraitDecl* sImplDecl, InRefPtr<SmDeclContext> outerDeclContext, RImplTraitDeclOuter rOuter, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
+SmExpected<void> SmTranslateImplTrait(SImplTraitDecl* sImplDecl, InRefPtr<SmDeclContext> outerDeclContext, RImplTraitDeclOuter rOuter, InRefPtr<RFactory> rFactory, SmPhaseManager& phaseManager)
 {
-    phaseManager.AddTask<SmImplTraitTask>(sImplDecl, outerDeclContext, rOuter, rFactory);
+    // SImplTraitDecl을 RImplTrait로 만든다
+    // impl S<T, U> : TraitName
+    auto* rOuterDecl = rOuter.GetDecl();
+    auto* rImplTraitDecl = MakeRDeclWithTypeParams<RImplTraitDecl>(
+        rOuterDecl->GetAllTypeParamCount(), sImplDecl->typeParams, rFactory, 
+        rOuterDecl);
+    phaseManager.AddTask<SmImplTraitTask>(sImplDecl, outerDeclContext, rOuter, rImplTraitDecl, rFactory);
+
+    auto* openTypeArgs = rImplTraitDecl->MakeOpenTypeArgs(*rFactory);
+    SmDeclContextPtr declContext = MakePtr<SmDeclContext_Decl<RImplTraitDecl>>(outerDeclContext, rImplTraitDecl, openTypeArgs);
+    for (auto& sMemberDecl : sImplDecl->memberDecls)
+    {
+        auto e_result = visit([rImplTraitDecl, &declContext, &rFactory, &phaseManager](auto& sMemberDecl) -> SmExpected<void> {
+            using T = remove_cvref_t<decltype(sMemberDecl)>;
+            if constexpr (same_as<T, SImplTraitFuncDecl*>)
+            {
+                // RImplTraitFuncDecl을 만듭니다.
+                return SmTranslateImplTraitFunc(declContext, sMemberDecl, rImplTraitDecl, rFactory, phaseManager);
+            }
+            else static_assert(false);
+
+        }, sMemberDecl);
+
+        RETURN_ON_ERROR(e_result);
+    }
+    
+    return {};
 }
 
 namespace {
-expected<void, DiagPtr> SmImplTraitTask::HandleImplTraitFuncDecl(SImplTraitFuncDecl* sImplTraitFuncDecl, SmPhase5Contexts& context)
+
+RDecl* SmImplTraitTask::ISmPhase4Task_GetDecl()
 {
-    // RImplTraitFuncDecl를 만든다
-    auto* rImplTraitFuncDecl = rFactory->MakeDecl<RImplTraitFuncDecl>(rImplTraitDecl, /*bSeqFunc*/sImplTraitFuncDecl->bSequence, RName::Normal(sImplTraitFuncDecl->name));
+    return rImplTraitDecl;
+}
 
-    auto typeParams = MakeTypeParams(rImplTraitDecl->GetAllTypeParamCount(), rImplTraitFuncDecl, sImplTraitFuncDecl->typeParams, rFactory);
+SmExpected<void> SmImplTraitTask::RunPhase4(SmPhase4Context& context)
+{
+    auto* rOuterDecl = rOuter.GetDecl();
 
-    SmTypeTranslationContexts contexts{SmTypeResolveScope_DeclHeader{outerDeclContext.get(), typeParams}, rFactory.get()};
-    auto e_funcRet = MakeFuncReturn(sImplTraitFuncDecl->funcReturn, rImplTraitFuncDecl, typeParams, contexts);
-    RETURN_ON_ERROR(e_funcRet);
+    // impl의 name은 다른 부분과 다르게 현재 scope에 있는 struct/class/enum 이름이다
+    auto* rTargetTypeDecl = rOuterDecl->GetTypeMember(RName::Normal(sImplDecl->name));
+    if (!rTargetTypeDecl) return Error<Error_ImplTrait_TargetNotFound>();
+    assert(rTargetTypeDecl->RTypeDecl_GetDecl()->GetOuter() == rOuterDecl);
 
-    auto e_funcInfo = MakeFuncParameters(sImplTraitFuncDecl->parameters, contexts);
-    RETURN_ON_ERROR_REFDECL(e_funcInfo, [funcParams, bLastParamVariadic]);
+    auto e_rTarget = MakeAppliedTarget(rTargetTypeDecl);
+    RETURN_ON_ERROR(e_rTarget);
 
-    auto key = RDeclKey::Func(RName::Normal(sImplTraitFuncDecl->name), funcParams);
+    // implTrait가 구현하는 trait 찾기
+    SmTypeResolveScope_DeclHeader typeResolveScope{outerDeclContext.get(), rImplTraitDecl->GetTypeParams()};
+    auto e_trait = context.MakeTrait(sImplDecl->trait, typeResolveScope);
+    RETURN_ON_ERROR(e_trait);
 
-    RThisKind thisKind{RThisKind_Ref{rFactory->MakeStructType(rImplTraitDecl->GetTarget())}};
+    // implTrait의 Key는 targetStruct와 trait를 사용해서 만든다
+    auto key = RDeclKey::ImplTrait(rTargetTypeDecl->RTypeDecl_GetDecl(), *e_trait);
 
-    rImplTraitFuncDecl->Init(move(key), move(typeParams), move(*e_funcRet), move(thisKind), move(funcParams), bLastParamVariadic);
-    rImplTraitDecl->AddMember(rImplTraitFuncDecl);
+    // ImplTraitDecl 초기화하고 rOuter에 달기
+    rImplTraitDecl->Init(move(key), move(*e_rTarget), *e_trait);
+    rOuter.AddImplTrait(rImplTraitDecl);
 
-    SmDeclContextPtr implTraitDeclContext = MakePtr<SmDeclContext_Decl<RImplTraitDecl>>(outerDeclContext, rImplTraitDecl, rImplTraitDecl->MakeOpenTypeArgs(*rFactory));
-    SmTranslateImplTraitFunc(implTraitDeclContext, rImplTraitFuncDecl, sImplTraitFuncDecl, rFactory, *context.phaseManager);
     return {};
+}
+
+SmExpected<void> SmImplTraitTask::RunPhase5(SmPhase5Contexts& contexts)
+{
+    auto e_verifyResult = CheckTarget();
+    RETURN_ON_ERROR(e_verifyResult);
+
+    // CheckTarget과 CheckConformance 수행
+    auto e_result = CheckTraitConformance();
+    RETURN_ON_ERROR(e_result);
+
+    return {};
+}
+
+SmExpected<RAppliedDecl<RStructDecl>> SmImplTraitTask::MakeAppliedTarget(RTypeDecl* rTargetTypeDecl)
+{
+    // TODO: [70] 2026-07-15, struct 이외에 class, enum에도 impl 넣기
+    auto* rTargetStructDecl = dynamic_cast<RStructDecl*>(rTargetTypeDecl);
+    assert(rTargetStructDecl);
+
+    // rTarget을 만들때 type parameter를 instantiate하기 위한 작업
+    // rImplTraitDecl이 아직 outer가 없으므로, 수동으로 처리한다
+    auto typeParams = rImplTraitDecl->GetTypeParams();
+    if (typeParams.size() != rTargetStructDecl->GetTypeParamCount())
+        return Error<Error_ImplTrait_MismatchTypeParamCountWithTarget>();
+
+    auto* targetTypeArgs = rImplTraitDecl->MakeOpenTypeArgs(*rFactory);
+    return RAppliedDecl<RStructDecl>{rTargetStructDecl, targetTypeArgs};
 }
 
 struct SmCorrespondTypeEnv
@@ -324,7 +389,7 @@ bool IsCorrespond(RType* x, InRef<optional<SmCorrespondTypeEnv>> o_typeEnvX, RTy
 
 // struct S<T5> : Tr0, Tr1, ... { ... }
 // impl S<T6> : Tr1 { ... }
-expected<void, DiagPtr> SmImplTraitTask::CheckTarget()
+SmExpected<void> SmImplTraitTask::CheckTarget()
 {
     auto& rTarget = rImplTraitDecl->GetTarget();
 
@@ -446,7 +511,7 @@ bool HasCorrespondFunc(RAppliedDecl<RImplTraitDecl>& rImplTrait, ROuterAppliedDe
     return false;
 }
 
-expected<void, DiagPtr> SmImplTraitTask::CheckTraitConformance()
+SmExpected<void> SmImplTraitTask::CheckTraitConformance()
 {
     RAppliedDecl<RImplTraitDecl> rImplTrait{rImplTraitDecl, rImplTraitDecl->MakeOpenTypeArgs(*rFactory)};
     auto rTrait = rImplTraitDecl->GetTrait();
@@ -475,74 +540,6 @@ expected<void, DiagPtr> SmImplTraitTask::CheckTraitConformance()
     return {};
 }
 
-expected<void, DiagPtr> SmImplTraitTask::RunPhase5(SmPhase5Contexts& contexts)
-{
-    // SImplTraitDecl을 RImplTrait로 만든다
-    // impl S<T, U> : TraitName
-    rImplTraitDecl = rFactory->MakeDecl<RImplTraitDecl>();
-
-    auto* rOuterDecl = rOuter.GetDecl();
-
-    // type parameter 처리
-    auto typeParams = MakeTypeParams(rOuterDecl->GetAllTypeParamCount(), rImplTraitDecl, sImplDecl->typeParams, rFactory);
-
-    // impl의 name은 다른 부분과 다르게 현재 scope에 있는 struct/class/enum 이름이다
-    auto* rTargetTypeDecl = rOuterDecl->GetTypeMember(RName::Normal(sImplDecl->name));
-    if (!rTargetTypeDecl) return Error<Error_ImplTrait_TargetNotFound>();
-
-    assert(rTargetTypeDecl->RTypeDecl_GetDecl()->GetOuter() == rOuterDecl);
-
-    // TODO: [70] 2026-07-15, struct 이외에 class, enum에도 impl 넣기
-    auto* rStructTargetDecl = dynamic_cast<RStructDecl*>(rTargetTypeDecl);
-    assert(rStructTargetDecl);
-
-    // typeParams를 적용해서, rStructTarget을 만들기
-    if (rStructTargetDecl->GetTypeParamCount() != typeParams.size())
-        return Error<Error_ImplTrait_MismatchTypeParamCountWithTarget>();
-
-    auto* outerTypeArgs = rOuterDecl->MakeOpenTypeArgs(*rFactory);
-    vector<RType*> curTypeArgs;
-    curTypeArgs.reserve(typeParams.size());
-    for (auto* typeParam : typeParams)
-        curTypeArgs.push_back(rFactory->MakeTypeVarType(typeParam));
-    auto* targetTypeArgs = rFactory->AppendTypeArguments(outerTypeArgs, curTypeArgs);
-
-    RAppliedDecl<RStructDecl> rTarget{rStructTargetDecl, targetTypeArgs};
-
-    // trait 얻기
-    auto e_trait = contexts.MakeTrait(sImplDecl->trait, outerDeclContext.get(), typeParams);
-    RETURN_ON_ERROR(e_trait);
-
-    auto key = RDeclKey::ImplTrait(rStructTargetDecl, *e_trait);
-    rImplTraitDecl->Init(move(key), move(typeParams), move(rTarget), *e_trait);
-    rOuter.AddImplTrait(rImplTraitDecl);
-
-    auto e_verifyResult = CheckTarget();
-    RETURN_ON_ERROR(e_verifyResult);
-
-    // 이제 child 처리
-    for (auto& sMemberDecl : sImplDecl->memberDecls)
-    {
-        auto e_result = visit([this, &contexts](auto& sMemberDecl) -> expected<void, DiagPtr> {
-            using T = remove_cvref_t<decltype(sMemberDecl)>;
-            if constexpr (same_as<T, SImplTraitFuncDecl*>)
-            {
-                // RImplTraitFuncDecl을 만듭니다.
-                return HandleImplTraitFuncDecl(sMemberDecl, contexts);
-            }
-            else static_assert(false);
-
-        }, sMemberDecl);
-
-        RETURN_ON_ERROR(e_result);
-    }
-
-    // 모든 child를 다 추가했으면, 이제 conformance check
-    auto e_result = CheckTraitConformance();
-    RETURN_ON_ERROR(e_result);
-
-    return {};
-}
 
 } // namespace
 } // namespace Citron

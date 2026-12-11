@@ -13,10 +13,14 @@ RStructFuncDecl::RStructFuncDecl(RStructDecl* _struct, RStructMemberAccessor acc
 {
 }
 
-void RStructFuncDecl::Init(RDeclKey&& key, RThisKind&& thisKind, RFuncReturn&& funcRet, std::vector<RTypeParam*>&& typeParams, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic)
+void RStructFuncDecl::InitTypeParams(std::vector<RTypeParam*>&& typeParams)
+{
+    genericsComp.InitTypeParams(move(typeParams));
+}
+
+void RStructFuncDecl::Init(RDeclKey&& key, RThisKind&& thisKind, RFuncReturn&& funcRet, std::vector<RFuncParameter>&& funcParameters, bool bLastParameterVariadic)
 {
     o_key = std::move(key);
-    genericsComp.InitTypeParams(move(typeParams));
     commonFuncDeclComp.InitFuncSignature(move(funcRet), move(thisKind), move(funcParameters), bLastParameterVariadic);
 }
 

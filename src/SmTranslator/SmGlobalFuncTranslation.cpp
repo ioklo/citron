@@ -42,8 +42,9 @@ public:
     {
     }
 
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
-    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
+    SmExpected<MFuncBody> RunPhase7(SmPhase7Context& context) final;
 };
 
 } // namespace
@@ -64,6 +65,11 @@ SmExpected<void> SmTranslateGlobalFunc(InRefPtr<SmDeclContext> outerDeclContext,
 }
 
 namespace {
+
+RDecl* SmGlobalFuncTask::ISmPhase4Task_GetDecl()
+{
+    return rFuncDecl;
+}
 
 SmExpected<void> SmGlobalFuncTask::RunPhase4(SmPhase4Context& context)
 {   

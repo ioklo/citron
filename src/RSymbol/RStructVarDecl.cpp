@@ -6,9 +6,14 @@ using namespace std;
 
 namespace Citron {
 
-RStructVarDecl::RStructVarDecl(RDeclKey&& key, RStructDecl* _struct, RStructMemberAccessor accessor, bool bStatic, RType* declType, RName&& name, size_t index)
-    : key{move(key)}, _struct{_struct}, accessor{accessor}, bStatic{bStatic}, declType{declType}, name{move(name)}, index{index}
+RStructVarDecl::RStructVarDecl(RDeclKey&& key, RStructDecl* _struct, RStructMemberAccessor accessor, bool bStatic, RName&& name)
+    : key{move(key)}, structDecl{_struct}, accessor{accessor}, bStatic{bStatic}, name{move(name)}
 {
+}
+
+void RStructVarDecl::Init(RType* declType, size_t index)
+{
+    o_lazyInit.emplace(declType, index);
 }
 
 // from RDecl
@@ -19,7 +24,7 @@ RDeclKey& RStructVarDecl::GetDeclKey()
 
 RDecl* RStructVarDecl::GetOuter()
 {
-    return _struct;
+    return structDecl;
 }
 
 RName* RStructVarDecl::TryGetName()

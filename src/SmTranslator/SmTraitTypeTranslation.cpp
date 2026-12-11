@@ -31,7 +31,8 @@ public:
     SmTraitTypeTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl);
 
 public: // from ISmPhase4Task
-    SmExpected<void> RunPhase4(SmPhase4Context& context) override;
+    RDecl* ISmPhase4Task_GetDecl() final;
+    SmExpected<void> RunPhase4(SmPhase4Context& context) final;
 };
 
 
@@ -52,6 +53,11 @@ SmExpected<void> SmTranslateTraitType(InRefPtr<SmDeclContext> traitDeclContext, 
 SmTraitTypeTask::SmTraitTypeTask(InRefPtr<SmDeclContext> traitDeclContext, STraitTypeDecl* sTraitTypeDecl, RTraitTypeDecl* rTraitTypeDecl)
     : traitDeclContext{traitDeclContext.Share()}, sTraitTypeDecl{sTraitTypeDecl}, rTraitTypeDecl{rTraitTypeDecl}
 {
+}
+
+RDecl* SmTraitTypeTask::ISmPhase4Task_GetDecl()
+{
+    return rTraitTypeDecl;
 }
 
 SmExpected<void> SmTraitTypeTask::RunPhase4(SmPhase4Context& context)
