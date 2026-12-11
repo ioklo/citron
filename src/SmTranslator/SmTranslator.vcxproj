@@ -75,6 +75,7 @@
     <ClCompile Include="SmScriptTranslation.cpp" />
     <ClCompile Include="SmTraitTranslation.cpp" />
     <ClCompile Include="SmTraitTypeTranslation.cpp" />
+    <ClCompile Include="SmTypeAliasTranslation.cpp" />
     <ClCompile Include="STypeExp_MemberToImTypeExp.cpp" />
     <ClCompile Include="SmTypeRes.cpp" />
     <ClCompile Include="SmTypeResolveScope.cpp" />
@@ -158,6 +159,7 @@
     <ClInclude Include="SmScriptTranslation.h" />
     <ClInclude Include="SmTraitTranslation.h" />
     <ClInclude Include="SmTraitTypeTranslation.h" />
+    <ClInclude Include="SmTypeAliasTranslation.h" />
     <ClInclude Include="STypeExp_MemberToImTypeExp.h" />
     <ClInclude Include="SmTypeRes.h" />
     <ClInclude Include="SmTypeResolveScope.h" />

@@ -198,6 +198,9 @@
     <ClCompile Include="SmEnumElemTranslation.cpp">
       <Filter>DeclTranslation\EnumTranslation</Filter>
     </ClCompile>
+    <ClCompile Include="SmTypeAliasTranslation.cpp">
+      <Filter>DeclTranslation</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SmFuncContext.h">
@@ -431,6 +434,9 @@
     </ClInclude>
     <ClInclude Include="SmExpected.h">
       <Filter>00_Structure</Filter>
+    </ClInclude>
+    <ClInclude Include="SmTypeAliasTranslation.h">
+      <Filter>DeclTranslation</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
