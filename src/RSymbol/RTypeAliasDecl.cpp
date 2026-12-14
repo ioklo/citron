@@ -10,9 +10,13 @@ RTypeAliasDecl::RTypeAliasDecl(RDeclKey&& key, RTypeDeclOuter&& outer, RName&& n
 {
 }
 
-void RTypeAliasDecl::Init(vector<RTypeParam*>&& typeParams, RTypeAliasTarget&& target)
-{   
+void RTypeAliasDecl::InitTypeParams(std::vector<RTypeParam*>&& typeParams)
+{
     genericsComponent.InitTypeParams(move(typeParams));
+}
+
+void RTypeAliasDecl::Init(RTypeAliasTarget&& target)
+{   
     this->target = move(target);
 }
 

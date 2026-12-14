@@ -10,6 +10,7 @@
 #include "STypeExpToImTypeExp.h"
 #include "SmTypeTranslationContexts.h"
 #include "SmTypeTranslation.h"
+#include "ISmTypeTranslationEventHandler.h"
 
 using namespace std;
 
@@ -115,12 +116,14 @@ SmExpected<ImTypeExp> TranslateRTypeAndMemberToImTypeExp(RType* type, string_vie
         ResultType Visit(RType_Box* rType) { return Error<Error_ResolveIdentifier_TypeCantHaveTypeMember>(); }
         ResultType Visit(RType_Class* rType) 
         {
+            contexts.eventHandler->EnsureDecl(rType->appliedDecl.decl);
             auto* rTypeDecl = rType->appliedDecl.decl->GetTypeMember(RName::Normal(string{name}));
             if (!rTypeDecl) return Error<Error_ResolveIdentifier_NotFound>();
             return TranslateRTypeDeclAndSTypeArgsToImTypeExp(rTypeDecl, rType->appliedDecl.typeArgs, sMemberTypeArgs, contexts);
         }
         ResultType Visit(RType_Struct* rType) 
         {
+            contexts.eventHandler->EnsureDecl(rType->appliedDecl.decl);
             auto* rTypeDecl = rType->appliedDecl.decl->GetTypeMember(RName::Normal(string{name}));
             if (!rTypeDecl) return Error<Error_ResolveIdentifier_NotFound>();
             return TranslateRTypeDeclAndSTypeArgsToImTypeExp(rTypeDecl, rType->appliedDecl.typeArgs, sMemberTypeArgs, contexts);

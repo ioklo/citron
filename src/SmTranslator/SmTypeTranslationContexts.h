@@ -4,11 +4,13 @@
 namespace Citron {
 
 class RFactory;
+class ISmTypeTranslationEventHandler;
 
 struct SmTypeTranslationContexts
 {
     SmTypeResolveScope scope;
     RFactory* rFactory;
+    ISmTypeTranslationEventHandler* eventHandler;
 };
 
 

@@ -132,21 +132,22 @@ SmExpected<void> SmScriptElemTranslator::Visit(SEnumDecl* elem)
     return SmTranslateEnum(rootDeclContext, outer, elem, rFactory, phaseManager);
 }
 
-SmExpected<void> SmScriptElemTranslator::Visit(STraitDecl* decl)
+SmExpected<void> SmScriptElemTranslator::Visit(STraitDecl* elem)
 {
-    RTypeDeclOuter_Namespace outer{rootNamespace, MakeNamespaceMemberAccessor(decl->accessModifier)};
-    return SmTranslateTrait(rootDeclContext, outer, decl, rFactory, phaseManager);
+    RTypeDeclOuter_Namespace outer{rootNamespace, MakeNamespaceMemberAccessor(elem->accessModifier)};
+    return SmTranslateTrait(rootDeclContext, outer, elem, rFactory, phaseManager);
 }
 
-SmExpected<void> SmScriptElemTranslator::Visit(SImplTraitDecl* decl)
+SmExpected<void> SmScriptElemTranslator::Visit(SImplTraitDecl* elem)
 {
-    return SmTranslateImplTrait(decl, rootDeclContext, RImplTraitDeclOuter{rootNamespace}, rFactory, phaseManager);
+    return SmTranslateImplTrait(elem, rootDeclContext, RImplTraitDeclOuter{rootNamespace}, rFactory, phaseManager);
 }
 
-SmExpected<void> SmScriptElemTranslator::Visit(STypeAliasDecl* elem)
+SmExpected<void> SmScriptElemTranslator::Visit(STypeAliasDecl* sElem)
 {
-    // TODO: [79] type alias 구현
-    throw NotImplementedException{};
+    RTypeDeclOuter_Namespace rOuter{rootNamespace, MakeNamespaceMemberAccessor(sElem->accessModifier)};
+
+    return SmTranslateTypeAlias(sElem, rOuter, rootDeclContext, rFactory, phaseManager);
 }
 
 } // namespace
