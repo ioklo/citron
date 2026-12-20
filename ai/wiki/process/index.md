@@ -7,6 +7,7 @@ Keywords: process, build, test, generated files, generator, windows, workflow
 빌드, 테스트, 생성 파일 규칙을 agent가 빠르게 찾기 위한 index다.
 
 ## Routing Hints
+- Citron의 Visual Studio·Xcode 프로젝트 생성 목표와 이행 기준은 [ProjectGenerator 설계](project-generator.md)
 - Windows 빌드/테스트 절차와 Dev Shell 사용은 `windows-build-and-test.md`
 - `.g.cpp`, `.g.h`와 generator 수정 규칙은 `generated-files.md`
 - 일반 agent 작업 흐름은 `ai/ai-guidelines/agent-workflow.md`
