@@ -1,6 +1,16 @@
 # Current Agenda
 
 ## Topic
+Citron의 macOS/Xcode 및 Windows/Visual Studio 프로젝트 생성
+
+## Current Direction
+- [ProjectGenerator 설계](wiki/process/project-generator.md)에 1~39번 논의 결과를 정리했다. `pg/`는 독립적으로 관리하는 생성기, `proj/`는 IDE별 프로젝트와 설정이다.
+- 설계 단계다. 기존 vcxproj를 기준으로 이행하며 기능을 모두 대체한 뒤 CMake를 제거한다.
+
+## Open Questions
+- 양쪽 IDE에서 전달 헤더의 증분 빌드와 탐색, static 링크 의존성, LLVM 선택 빌드를 검증해야 한다. 설치 절차와 XCTest 어댑터는 후속 작업이다.
+
+## Previous Topic
 SmTranslator Phase Task 배치 기준과 선언 완성 경계 (2026-12-02)
 
 ## Current Discussion
