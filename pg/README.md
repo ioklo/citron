@@ -27,7 +27,14 @@ pg/bin/Debug/ProjectGenerator
 
 ## Windows
 
-Visual Studio 2026의 C++ 도구 집합 v145로 빌드합니다. 저장소 루트에서 Developer PowerShell로 실행합니다.
+Visual Studio 2026의 C++ 도구 집합 v145로 빌드합니다. 두 솔루션은 저장소 루트의 `vcpkg_installed/<triplet>/`만 사용합니다. 최초 빌드 전에 저장소 루트에서 utfcpp와 패키지를 준비합니다. ARM64는 `arm64-windows`를 사용합니다.
+
+```powershell
+git submodule update --init externals/utfcpp
+vcpkg install --triplet x64-windows
+```
+
+저장소 루트에서 Developer PowerShell로 실행합니다. 생성기와 MSBuild는 패키지를 설치하지 않습니다.
 
 ```powershell
 msbuild pg/ProjectGenerator.vcxproj /p:Configuration=Debug /p:Platform=x64
@@ -37,7 +44,6 @@ msbuild proj/vs/Citron.slnx /p:Configuration=Debug /p:Platform=x64
 ```
 
 - `--llvm`은 QlTranslator를 솔루션 기본 빌드에 포함합니다. `proj/vs/LLVM.local.props`의 PropertyGroup에 `LLVMRoot`와 세미콜론으로 구분한 `LLVMLibraries`를 설정합니다. Builder.Tests는 구현 중인 API를 사용해 기본 빌드에서 제외했습니다.
-- 새 환경에서는 utfcpp 서브모듈을 준비하고 루트에서 `vcpkg install --triplet x64-windows`를 실행합니다. ARM64는 `arm64-windows`를 사용합니다. 루트 설치가 없으면 기존 `src/vcpkg_installed`를 읽습니다. 생성기와 MSBuild는 패키지를 설치하지 않습니다.
 
 ## 공통 동작
 

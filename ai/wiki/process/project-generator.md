@@ -139,7 +139,7 @@ Config 헤더 원본은 `proj/<IDE>/generated/Infra/InfraConfig.h`처럼 생성�
 
 ### vcpkg와 IDE별 설정
 
-`src/`와 `pp/`는 루트의 `vcpkg.json`과 `vcpkg-configuration.json`을 공유한다. 기존 패키지 `icu`, `boost-algorithm`, `boost-container-hash`, `gtest`를 통합한다. 설치 결과는 `vcpkg_installed/<triplet>/`에 두어 `build/`를 정리해도 남도록 한다.
+생성된 Citron과 CitronPP 프로젝트는 루트의 `vcpkg.json`과 `vcpkg-configuration.json`을 공유한다. 직접 의존성은 `icu`, `boost-algorithm`, `gtest`다. 설치 결과는 `vcpkg_installed/<triplet>/`에 두어 `build/`를 정리해도 남도록 한다.
 
 설치와 갱신은 수동으로 실행한다. ProjectGenerator와 IDE 빌드는 설치를 실행하지 않는다. MSBuild에서도 자동 설치를 끈다. 필요한 패키지는 미리 설치하고 IDE에서는 **선택한 빌드 대상**으로 검색 경로를 결정한다. Citron의 Shared/Static 설정은 triplet을 바꾸지 않는다.
 

@@ -6,8 +6,6 @@
     <OutDir>$(BuildRoot)bin\</OutDir>
     <IntDir>$(BuildRoot)obj\$(MSBuildProjectName)\</IntDir>
     <PackageRoot>$(RepoRoot)vcpkg_installed\$(Triplet)\</PackageRoot>
-    <!-- Migration fallback for the existing manual installation. -->
-    <PackageRoot Condition="!Exists('$(PackageRoot)include')">$(RepoRoot)src\vcpkg_installed\$(Triplet)\</PackageRoot>
     <PackageDir>$(PackageRoot)</PackageDir>
     <PackageDir Condition="'$(Configuration)'=='Debug'">$(PackageRoot)debug\</PackageDir>
   </PropertyGroup>

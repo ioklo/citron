@@ -2,7 +2,6 @@
   "dependencies": [
     "icu",
     "boost-algorithm",
-    "boost-container-hash",
     "gtest"
   ]
 }
