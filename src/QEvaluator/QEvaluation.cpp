@@ -118,7 +118,7 @@ T Get(QArg_Addr& arg, Environment& env)
     return visit([&env](auto& arg) -> T {
         using U = remove_cvref_t<decltype(arg)>;
         if constexpr (same_as<U, QArg_Addr_OfSlot>) return (T)env.curFrame->slots[arg.index].GetAddr();
-        else if constexpr (same_as<U, QArg_Addr_PtrSlot>) return env.curFrame->slots[arg.index].Get<T>();
+        else if constexpr (same_as<U, QArg_Addr_PtrSlot>) return env.curFrame->slots[arg.index].template Get<T>();
         else static_assert(false);
     }, arg);
 }
@@ -138,7 +138,7 @@ T Get(QArg_Value& arg, Environment& env)
             if constexpr (same_as<T, bool>) return arg.value;
             else throw RuntimeFatalException{};
         }
-        else if constexpr (same_as<U, QArg_Value_Slot>) return env.curFrame->slots[arg.index].Get<T>();
+        else if constexpr (same_as<U, QArg_Value_Slot>) return env.curFrame->slots[arg.index].template Get<T>();
         else throw NotImplementedException{};
     }, arg);
 }
@@ -159,9 +159,9 @@ T Get(QArg_CallArg& arg, Environment& env)
             else throw RuntimeFatalException{};
         }
         else if constexpr (same_as<U, QArg_CallArg_Slot>)
-            return env.curFrame->slots[arg.index].Get<T>();
+            return env.curFrame->slots[arg.index].template Get<T>();
         else if constexpr (same_as<U, QArg_CallArg_DerefPtrSlot>)
-            return *env.curFrame->slots[arg.index].Get<T*>();
+            return *env.curFrame->slots[arg.index].template Get<T*>();
         else if constexpr (same_as<U, QArg_CallArg_AddrOfSlot>)
         {
             if constexpr (is_pointer_v<T>)
@@ -179,7 +179,7 @@ T Get(size_t index, Environment& env)
     return env.curFrame->slots[index].Get<T>();
 }
 
-template<typename T, typename U>
+template<typename, typename U>
 void Set(QArg_Dest& dest, U&& value, Environment& env)
 {
     visit([&env, &value](auto& dest) {
@@ -543,7 +543,7 @@ StackFrame MakeStackFrame(QFuncBody* qFuncBody, StackFrame& curFrame, optional<Q
                 frame.stackPointer -= size;
                 frame.slots[i] = Slot{frame.stackPointer};
 
-                void* pSrc = curFrame.slots[arg.index].Get<void*>();
+                void* pSrc = curFrame.slots[arg.index].template Get<void*>();
                 memcpy(frame.slots[i].GetAddr(), pSrc, size);
             }
             else if constexpr (same_as<T, QArg_CallArg_ConstBool>)

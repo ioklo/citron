@@ -2,10 +2,9 @@
 #pragma once
 
 #include "Infra/Hash.h"
+#include "RSymbol/RTypeArguments.h"
 
 namespace Citron {
-
-class RTypeArguments;
 
 // fully applied typeParam
 template<typename TRDecl>

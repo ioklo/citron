@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme version="1.7">
+  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="FB52E789FEEDC2EEEB23EE22" BuildableName="CodeGenerator" BlueprintName="CodeGenerator" ReferencedContainer="container:CitronPP.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="031895C9C363CCCBFA5A36A5" BuildableName="DocUpdater" BlueprintName="DocUpdater" ReferencedContainer="container:CitronPP.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="30840046780593D55994BE99" BuildableName="TestGenerator" BlueprintName="TestGenerator" ReferencedContainer="container:CitronPP.xcodeproj"/>
+      </BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+</Scheme>

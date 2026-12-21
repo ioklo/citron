@@ -1,9 +1,12 @@
 // @public
 #pragma once
+#include <concepts>
 #include <variant>
 #include <memory>
+
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
+
 #include "RSymbol/RNamespaceDeclContainerComponent.h"
 #include "RSymbol/RTypeDeclContainerComponent.h"
 #include "RSymbol/RFuncDeclContainerComponent.h"

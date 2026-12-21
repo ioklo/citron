@@ -1,0 +1,3 @@
+#include? "LLVM.local.xcconfig"
+LLVM_HEADERS = "$(LLVM_ROOT)/include"
+LLVM_LINK = -L"$(LLVM_ROOT)/lib" $(LLVM_LIBRARIES)

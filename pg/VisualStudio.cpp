@@ -1,8 +1,5 @@
 #include "Project.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <format>
 #include <sstream>
 #include <stdexcept>
 
@@ -11,13 +8,7 @@ using namespace std;
 
 string Guid(string name)
 {
-    // Two fixed FNV-1a streams, independent of std::hash and host byte order.
-    auto hash = [](string key) {
-        uint64_t n = 14695981039346656037ull;
-        for (unsigned char c : key) n = (n ^ c) * 1099511628211ull;
-        return format("{:016x}", n);
-    };
-    auto id = hash("vs/project/" + name) + hash("citron/project/" + name);
+    auto id = HashId("vs/project/" + name) + HashId("citron/project/" + name);
     return id.substr(0, 8) + "-" + id.substr(8, 4) + "-" + id.substr(12, 4) + "-" +
         id.substr(16, 4) + "-" + id.substr(20);
 }
@@ -39,77 +30,12 @@ string XmlPath(const fs::path& path)
 
 const fs::path vs = "proj/vs";
 
-fs::path Config(string name)
-{
-    return vs / "generated" / name / (name + "Config.h");
-}
-
-void Headers(Outputs& out, Project& p, bool shared)
-{
-    if (p.kind == Kind::Library)
-    {
-        auto api = Upper(p.name) + "_API";
-        auto exports = "CITRON_" + Upper(p.name) + "_EXPORTS";
-        string body = "// @public\n#pragma once\n\n";
-        if (!shared) body += "#define " + api + "\n";
-        else body += format(
-            "#if defined(_WIN32)\n"
-            "#  if defined({0})\n#    define {1} __declspec(dllexport)\n"
-            "#  else\n#    define {1} __declspec(dllimport)\n#  endif\n"
-            "#elif defined({0})\n#  define {1} __attribute__((visibility(\"default\")))\n"
-            "#else\n#  define {1}\n#endif\n", exports, api);
-        auto config = Config(p.name);
-        out.emplace(config.lexically_relative(vs), body);
-        p.publicHeaders.insert(config);
-        p.files.insert(config);
-
-        // Existing quoted includes still find a sibling Config.h first. Consume
-        // its #pragma once before applying the generated definition via /FI.
-        if (!p.legacyConfig.empty())
-        {
-            auto shim = config.parent_path() / "LegacyConfig.h";
-            out.emplace(shim.lexically_relative(vs), format(
-                "#pragma once\n#include \"{}\"\n#undef {}\n#include \"{}\"\n",
-                p.legacyConfig.lexically_relative(shim.parent_path()).generic_string(), api, config.filename().string()));
-        }
-    }
-    for (auto& header : p.publicHeaders)
-    {
-        auto dir = vs / "include" / ("_" + p.name) / p.name;
-        out.emplace((dir / header.filename()).lexically_relative(vs),
-            "#include \"" + Utf8(header.lexically_relative(dir)) + "\"\n");
-    }
-}
-
-using Index = map<string, Project*>;
-
-void Dependencies(const Index& index, Project& p, set<string>& names, set<string>& visiting)
-{
-    if (!visiting.insert(p.name).second) throw runtime_error("Dependency cycle: " + p.name);
-    for (auto& dep : p.dependencies)
-    {
-        if (names.contains(dep)) continue;
-        if (!index.contains(dep)) throw runtime_error("Unknown dependency: " + dep);
-        Dependencies(index, *index.at(dep), names, visiting);
-        names.insert(dep);
-    }
-    visiting.erase(p.name);
-}
-
 constexpr auto xml = "<Project xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\n";
 
 void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
 {
-    set<string> deps, visiting;
-    Dependencies(index, p, deps, visiting);
+    auto [refs, packages] = LinkInputs(index, p, shared);
     set<string> direct(p.dependencies.begin(), p.dependencies.end());
-    auto refs = !shared && p.kind == Kind::Program ? deps : direct;
-    auto packages = p.packages;
-    if (!shared && p.kind == Kind::Program)
-        for (auto& ref : refs)
-            for (auto& package : index.at(ref)->packages)
-                if (ranges::find(packages, package) == packages.end()) packages.push_back(package);
-
     auto type = p.kind == Kind::Program ? "Application" :
         shared && p.kind == Kind::Library ? "DynamicLibrary" : "StaticLibrary";
     ostringstream project, filters;
@@ -169,7 +95,7 @@ void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
         if (file.parent_path() == p.root) filters << item << " />\n";
         else
         {
-            auto folder = file == Config(p.name) ? "Generated" : XmlPath(file.parent_path().lexically_relative(p.root));
+            auto folder = file == Config(vs, p.name) ? "Generated" : XmlPath(file.parent_path().lexically_relative(p.root));
             filters << item << "><Filter>" << folder << "</Filter></" << tag << ">\n";
         }
     }
@@ -188,7 +114,7 @@ void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
     out.emplace(p.name + ".vcxproj.filters", filters.str());
 }
 
-Outputs GenerateVS(vector<Solution>& solutions, bool shared, bool llvm)
+Outputs GenerateVS(vector<Solution> solutions, bool shared, bool llvm)
 {
     Outputs out;
     set<string> ids;
@@ -199,7 +125,7 @@ Outputs GenerateVS(vector<Solution>& solutions, bool shared, bool llvm)
         {
             if (!ids.insert(Guid(p.name)).second) throw runtime_error("Duplicate GUID: " + p.name);
             index.emplace(p.name, &p);
-            Headers(out, p, shared);
+            Headers(vs, out, p, shared);
         }
         ostringstream sln;
         sln << "<Solution>\n  <Configurations>\n    <Platform Name=\"ARM64\" />\n"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme version="1.7">
+  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="501168E5C9F07131CC372EBF" BuildableName="TestConsole" BlueprintName="TestConsole" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+  <LaunchAction buildConfiguration="Debug" useCustomWorkingDirectory="YES" customWorkingDirectory="$(SRCROOT)/../..">
+    <BuildableProductRunnable runnableDebuggingMode="0">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="501168E5C9F07131CC372EBF" BuildableName="TestConsole" BlueprintName="TestConsole" ReferencedContainer="container:Citron.xcodeproj"/>
+    </BuildableProductRunnable>
+  </LaunchAction>
+</Scheme>

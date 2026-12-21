@@ -1,0 +1,2 @@
+UtfCpp_HEADERS = "$(REPO)/externals/utfcpp/source"
+UtfCpp_FLAGS = -DUTF_CPP_CPLUSPLUS=201703L

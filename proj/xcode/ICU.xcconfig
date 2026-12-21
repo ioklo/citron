@@ -1,0 +1,2 @@
+ICU_HEADERS = "$(VCPKG)/include"
+ICU_LINK = -L"$(VCPKG_LIB)" -licui18n -licuuc -licudata

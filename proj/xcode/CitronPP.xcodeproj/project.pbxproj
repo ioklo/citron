@@ -1,0 +1,54 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 56;
+	objects = {
+		6175137DF2F818AD6FBCABA7 = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = "CodeGenerator"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E246214716B3A3075845AE0E = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "CodeGenerator.cpp"; sourceTree = "<group>"; };
+		C253BA4D96FF6117B255F9AD = {isa = PBXBuildFile; fileRef = E246214716B3A3075845AE0E; };
+		326B841AB37FC955B2933053 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "Misc.cpp"; sourceTree = "<group>"; };
+		11688181CD1E4C85D399352E = {isa = PBXBuildFile; fileRef = 326B841AB37FC955B2933053; };
+		02923C8FF4EE6C9CB93CF7F8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = "Misc.h"; sourceTree = "<group>"; };
+		1BA5E3745878AAEAD6101166 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "SyntaxCodeGenerator.cpp"; sourceTree = "<group>"; };
+		5075B3D90AE714FAAB897341 = {isa = PBXBuildFile; fileRef = 1BA5E3745878AAEAD6101166; };
+		FAC47DF1B40BE4CFC3EA14ED = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = "SyntaxCodeGenerator.h"; sourceTree = "<group>"; };
+		44544861FAA24FEE34261038 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "VisitorGenerator.cpp"; sourceTree = "<group>"; };
+		985913984C517E1E28D67BCF = {isa = PBXBuildFile; fileRef = 44544861FAA24FEE34261038; };
+		8372E716A04E5613CBDE9A24 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = "VisitorGenerator.h"; sourceTree = "<group>"; };
+		C39A2C95A71E5D333519855C = {isa = PBXSourcesBuildPhase; files = (C253BA4D96FF6117B255F9AD,11688181CD1E4C85D399352E,5075B3D90AE714FAAB897341,985913984C517E1E28D67BCF,); };
+		388BAD94FEEF2152E80F6F94 = {isa = PBXFrameworksBuildPhase; files = (); };
+		70B4F652EDB24A2F331FC7B7 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/CodeGenerator","$(SRCROOT)/include/_CodeGenerator",); OTHER_CPLUSPLUSFLAGS = "$(inherited)"; OTHER_LDFLAGS = "$(inherited)";}; };
+		EBC03680E2A1CD95E2E026B0 = {isa = XCBuildConfiguration; name = Release; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/CodeGenerator","$(SRCROOT)/include/_CodeGenerator",); OTHER_CPLUSPLUSFLAGS = "$(inherited)"; OTHER_LDFLAGS = "$(inherited)";}; };
+		189C11A6FEB59543198E086A = {isa = XCConfigurationList; buildConfigurations = (70B4F652EDB24A2F331FC7B7,EBC03680E2A1CD95E2E026B0,); defaultConfigurationName = Debug; };
+		FB52E789FEEDC2EEEB23EE22 = {isa = PBXNativeTarget; name = "CodeGenerator"; productName = "CodeGenerator"; productReference = 6175137DF2F818AD6FBCABA7; productType = "com.apple.product-type.tool"; buildConfigurationList = 189C11A6FEB59543198E086A; buildPhases = (C39A2C95A71E5D333519855C,388BAD94FEEF2152E80F6F94,); dependencies = (); };
+		71862A5D71C33596ED0AB7EE = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = "DocUpdater"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E90EE06880368853F045F019 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "DocUpdater.cpp"; sourceTree = "<group>"; };
+		034900DF61581CA356E66CC7 = {isa = PBXBuildFile; fileRef = E90EE06880368853F045F019; };
+		59D69B8D3210C1282AD641A3 = {isa = PBXSourcesBuildPhase; files = (034900DF61581CA356E66CC7,); };
+		FD753DDA50534FFFAEC903A2 = {isa = PBXFrameworksBuildPhase; files = (); };
+		48AF9E1D7A55CA747840516E = {isa = XCBuildConfiguration; name = Debug; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/DocUpdater","$(SRCROOT)/include/_DocUpdater","$(BoostAlgorithm_HEADERS)",); OTHER_CPLUSPLUSFLAGS = "$(inherited) $(BoostAlgorithm_FLAGS)"; OTHER_LDFLAGS = "$(inherited) $(BoostAlgorithm_LINK)";}; };
+		EBC6975638EDFCBA776CD336 = {isa = XCBuildConfiguration; name = Release; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/DocUpdater","$(SRCROOT)/include/_DocUpdater","$(BoostAlgorithm_HEADERS)",); OTHER_CPLUSPLUSFLAGS = "$(inherited) $(BoostAlgorithm_FLAGS)"; OTHER_LDFLAGS = "$(inherited) $(BoostAlgorithm_LINK)";}; };
+		EDB9FF2A77260F38A7EB87CE = {isa = XCConfigurationList; buildConfigurations = (48AF9E1D7A55CA747840516E,EBC6975638EDFCBA776CD336,); defaultConfigurationName = Debug; };
+		031895C9C363CCCBFA5A36A5 = {isa = PBXNativeTarget; name = "DocUpdater"; productName = "DocUpdater"; productReference = 71862A5D71C33596ED0AB7EE; productType = "com.apple.product-type.tool"; buildConfigurationList = EDB9FF2A77260F38A7EB87CE; buildPhases = (59D69B8D3210C1282AD641A3,FD753DDA50534FFFAEC903A2,); dependencies = (); };
+		7485603AEFCB3E06F9D5D589 = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; path = "TestGenerator"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D9819F18BD7EAFBF16F383D = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "TestGenerator.cpp"; sourceTree = "<group>"; };
+		496F3D10C54E758BDAB46E54 = {isa = PBXBuildFile; fileRef = 3D9819F18BD7EAFBF16F383D; };
+		CC719453DB8255A0733DB555 = {isa = PBXSourcesBuildPhase; files = (496F3D10C54E758BDAB46E54,); };
+		D496640DEEC057E98B58F540 = {isa = PBXFrameworksBuildPhase; files = (); };
+		FC442B34FBBCE22C36EA6903 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/TestGenerator","$(SRCROOT)/include/_TestGenerator","$(BoostAlgorithm_HEADERS)",); OTHER_CPLUSPLUSFLAGS = "$(inherited) $(BoostAlgorithm_FLAGS)"; OTHER_LDFLAGS = "$(inherited) $(BoostAlgorithm_LINK)";}; };
+		3913366AC7819EE21238612F = {isa = XCBuildConfiguration; name = Release; buildSettings = {HEADER_SEARCH_PATHS = ("$(SRCROOT)/../../pp/TestGenerator","$(SRCROOT)/include/_TestGenerator","$(BoostAlgorithm_HEADERS)",); OTHER_CPLUSPLUSFLAGS = "$(inherited) $(BoostAlgorithm_FLAGS)"; OTHER_LDFLAGS = "$(inherited) $(BoostAlgorithm_LINK)";}; };
+		5F869A1532BA8B904A8283BC = {isa = XCConfigurationList; buildConfigurations = (FC442B34FBBCE22C36EA6903,3913366AC7819EE21238612F,); defaultConfigurationName = Debug; };
+		30840046780593D55994BE99 = {isa = PBXNativeTarget; name = "TestGenerator"; productName = "TestGenerator"; productReference = 7485603AEFCB3E06F9D5D589; productType = "com.apple.product-type.tool"; buildConfigurationList = 5F869A1532BA8B904A8283BC; buildPhases = (CC719453DB8255A0733DB555,D496640DEEC057E98B58F540,); dependencies = (); };
+		083FB1D8E4D13F116AF6C575 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Common.xcconfig; sourceTree = SOURCE_ROOT; };
+		D3C990C8AD8ABA20637A4141 = {isa = XCBuildConfiguration; baseConfigurationReference = 083FB1D8E4D13F116AF6C575; name = Debug; buildSettings = {}; };
+		67BB24B0E07A48B65802696A = {isa = XCBuildConfiguration; baseConfigurationReference = 083FB1D8E4D13F116AF6C575; name = Release; buildSettings = {}; };
+		E8D39710759FDD4C1ABEE264 = {isa = XCConfigurationList; buildConfigurations = (D3C990C8AD8ABA20637A4141,67BB24B0E07A48B65802696A,); defaultConfigurationName = Debug; };
+		E2BD4532AF3F65E1121CDEB0 = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (6175137DF2F818AD6FBCABA7,71862A5D71C33596ED0AB7EE,7485603AEFCB3E06F9D5D589,); };
+		F28C56E7744FF6B9BA8E81C5 = {isa = PBXGroup; name = ""; sourceTree = "<group>"; children = (00191306F38AC16DA32FB707,E181BB3BCCD194565B3EF3CF,CF9B2FD5A9D123C65350ACBC,083FB1D8E4D13F116AF6C575,E2BD4532AF3F65E1121CDEB0,); };
+		00191306F38AC16DA32FB707 = {isa = PBXGroup; name = "CodeGenerator"; path = "../../pp/CodeGenerator"; sourceTree = SOURCE_ROOT; children = (E246214716B3A3075845AE0E,326B841AB37FC955B2933053,02923C8FF4EE6C9CB93CF7F8,1BA5E3745878AAEAD6101166,FAC47DF1B40BE4CFC3EA14ED,44544861FAA24FEE34261038,8372E716A04E5613CBDE9A24,); };
+		E181BB3BCCD194565B3EF3CF = {isa = PBXGroup; name = "DocUpdater"; path = "../../pp/DocUpdater"; sourceTree = SOURCE_ROOT; children = (E90EE06880368853F045F019,); };
+		CF9B2FD5A9D123C65350ACBC = {isa = PBXGroup; name = "TestGenerator"; path = "../../pp/TestGenerator"; sourceTree = SOURCE_ROOT; children = (3D9819F18BD7EAFBF16F383D,); };
+		7AEC8155013485F885F7E171 = {isa = PBXProject; buildConfigurationList = E8D39710759FDD4C1ABEE264; compatibilityVersion = "Xcode 14.0"; mainGroup = F28C56E7744FF6B9BA8E81C5; productRefGroup = E2BD4532AF3F65E1121CDEB0; targets = (FB52E789FEEDC2EEEB23EE22,031895C9C363CCCBFA5A36A5,30840046780593D55994BE99,); };
+	};
+	rootObject = 7AEC8155013485F885F7E171;
+}

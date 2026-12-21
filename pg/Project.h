@@ -42,5 +42,17 @@ inline std::string Utf8(const fs::path& path)
 }
 
 std::string Upper(std::string s);
-Outputs GenerateVS(std::vector<Solution>& solutions, bool shared, bool llvm);
+using Index = std::map<std::string, Project*>;
+struct Links
+{
+    std::set<std::string> projects;
+    std::vector<std::string> packages;
+};
+
+std::string HashId(std::string key);
+fs::path Config(const fs::path& root, std::string name);
+void Headers(const fs::path& root, Outputs& out, Project& p, bool shared);
+Links LinkInputs(const Index& index, Project& p, bool shared);
+Outputs GenerateVS(std::vector<Solution> solutions, bool shared, bool llvm);
+Outputs GenerateXcode(std::vector<Solution> solutions, bool shared, bool llvm);
 }

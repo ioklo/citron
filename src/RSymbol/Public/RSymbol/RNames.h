@@ -1,8 +1,11 @@
 // @public
 #pragma once
 #include "RSymbol/RSymbolConfig.h"
+
+#include <concepts>
 #include <string>
 #include <variant>
+
 #include "Infra/Ref.h"
 #include "Infra/Hash.h"
 

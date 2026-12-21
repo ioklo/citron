@@ -400,3 +400,7 @@ vcpkg_installed/
 /src/cmake-build-*
 /src/out/
 src/CMakeUserPresets.json
+
+/build/
+xcuserdata/
+/proj/xcode/LLVM.local.xcconfig

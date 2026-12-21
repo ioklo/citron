@@ -1,5 +1,6 @@
 // @public
 #pragma once
+#include <concepts>
 #include <variant>
 
 namespace Citron {

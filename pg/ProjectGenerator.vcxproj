@@ -32,6 +32,7 @@
   <ItemGroup>
     <ClCompile Include="ProjectGenerator.cpp" />
     <ClCompile Include="VisualStudio.cpp" />
+    <ClCompile Include="Xcode.cpp" />
     <ClInclude Include="Project.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

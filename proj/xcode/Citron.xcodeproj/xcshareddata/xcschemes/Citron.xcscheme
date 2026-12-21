@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme version="1.7">
+  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C3C90FCFB4DE19429ED87477" BuildableName="libInfra.dylib" BlueprintName="Infra" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="CCDB2DC3BEBE0A4DD7256569" BuildableName="libLogging.dylib" BlueprintName="Logging" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="449C53CC2C064A6769E20CF9" BuildableName="libSyntax.dylib" BlueprintName="Syntax" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="EA6DB4160D3A6E3B74D3039B" BuildableName="libESymbol.dylib" BlueprintName="ESymbol" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="5D0C0406E90F939E04E8C713" BuildableName="libNSymbol.dylib" BlueprintName="NSymbol" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="850BD215A6B4ED0AA31A7232" BuildableName="libRSymbol.dylib" BlueprintName="RSymbol" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="4AEC4D8926B591546A68DBE5" BuildableName="libMIR.dylib" BlueprintName="MIR" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="B0A774A0862BA7C7F6F76F9F" BuildableName="QEvaluator.Tests" BlueprintName="QEvaluator.Tests" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="BB771D382550AD0C66832310" BuildableName="libQEvaluator.dylib" BlueprintName="QEvaluator" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="3F28C189B1870088BD2ADFE5" BuildableName="libQIR.dylib" BlueprintName="QIR" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="05C89408424C36A6F4C9C583" BuildableName="TextAnalysis.Tests" BlueprintName="TextAnalysis.Tests" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="91F1917F436DE42DCCC5568C" BuildableName="libTextAnalysis.dylib" BlueprintName="TextAnalysis" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="31CB05CC442FFFEE6EEE69B8" BuildableName="libSmTranslator.dylib" BlueprintName="SmTranslator" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="89B5A00F0CBC33A0B8C0B0E0" BuildableName="libMqTranslator.dylib" BlueprintName="MqTranslator" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="0FCA342DED99FDFB71C032A1" BuildableName="libRuntimeLibrary.a" BlueprintName="RuntimeLibrary" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="001360AF6748539B5705D6BA" BuildableName="libBuilder.dylib" BlueprintName="Builder" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="15B0E27F0CF6644937106CE3" BuildableName="SyntaxPrinter" BlueprintName="SyntaxPrinter" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="840E252D37A4A5ABABB64417" BuildableName="EvalTests" BlueprintName="EvalTests" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+      <BuildActionEntry buildForRunning="YES" buildForTesting="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="501168E5C9F07131CC372EBF" BuildableName="TestConsole" BlueprintName="TestConsole" ReferencedContainer="container:Citron.xcodeproj"/>
+      </BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+</Scheme>

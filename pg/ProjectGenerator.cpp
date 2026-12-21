@@ -1,6 +1,8 @@
 #include "Project.h"
 
 #include <algorithm>
+#include <cstdint>
+#include <format>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -50,6 +52,84 @@ string Upper(string s)
     for (char& c : s)
         if ('a' <= c && c <= 'z') c -= 'a' - 'A';
     return s;
+}
+
+// Fixed FNV-1a, independent of std::hash and host byte order.
+string HashId(string key)
+{
+    uint64_t n = 14695981039346656037ull;
+    for (unsigned char c : key) n = (n ^ c) * 1099511628211ull;
+    return format("{:016x}", n);
+}
+
+fs::path Config(const fs::path& root, string name)
+{
+    return root / "generated" / name / (name + "Config.h");
+}
+
+void Headers(const fs::path& root, Outputs& out, Project& p, bool shared)
+{
+    if (p.kind == Kind::Library)
+    {
+        auto api = Upper(p.name) + "_API";
+        auto exports = "CITRON_" + Upper(p.name) + "_EXPORTS";
+        string body = "// @public\n#pragma once\n\n";
+        if (!shared) body += "#define " + api + "\n";
+        else body += format(
+            "#if defined(_WIN32)\n"
+            "#  if defined({0})\n#    define {1} __declspec(dllexport)\n"
+            "#  else\n#    define {1} __declspec(dllimport)\n#  endif\n"
+            "#elif defined({0})\n#  define {1} __attribute__((visibility(\"default\")))\n"
+            "#else\n#  define {1}\n#endif\n", exports, api);
+        auto config = Config(root, p.name);
+        out.emplace(config.lexically_relative(root), body);
+        p.publicHeaders.insert(config);
+        p.files.insert(config);
+
+        // Existing quoted includes still find a sibling Config.h first. Consume
+        // its #pragma once before applying the generated definition via forced inclusion.
+        if (!p.legacyConfig.empty())
+        {
+            auto shim = config.parent_path() / "LegacyConfig.h";
+            out.emplace(shim.lexically_relative(root), format(
+                "#pragma once\n#include \"{}\"\n#undef {}\n#include \"{}\"\n",
+                p.legacyConfig.lexically_relative(shim.parent_path()).generic_string(), api, config.filename().string()));
+        }
+    }
+    for (auto& header : p.publicHeaders)
+    {
+        auto dir = root / "include" / ("_" + p.name) / p.name;
+        out.emplace((dir / header.filename()).lexically_relative(root),
+            "#include \"" + Utf8(header.lexically_relative(dir)) + "\"\n");
+    }
+}
+
+void Dependencies(const Index& index, Project& p, set<string>& names, set<string>& visiting)
+{
+    if (!visiting.insert(p.name).second) throw runtime_error("Dependency cycle: " + p.name);
+    for (auto& dep : p.dependencies)
+    {
+        if (names.contains(dep)) continue;
+        if (!index.contains(dep)) throw runtime_error("Unknown dependency: " + dep);
+        Dependencies(index, *index.at(dep), names, visiting);
+        names.insert(dep);
+    }
+    visiting.erase(p.name);
+}
+
+Links LinkInputs(const Index& index, Project& p, bool shared)
+{
+    set<string> deps, visiting;
+    Dependencies(index, p, deps, visiting);
+    set<string> direct(p.dependencies.begin(), p.dependencies.end());
+    auto refs = !shared && p.kind == Kind::Program ? deps : direct;
+    auto packages = p.packages;
+    if (!shared && p.kind == Kind::Program)
+        for (auto& ref : refs)
+            for (auto& package : index.at(ref)->packages)
+                if (ranges::find(packages, package) == packages.end()) packages.push_back(package);
+
+    return {refs, packages};
 }
 
 bool IsPublic(const fs::path& file)
@@ -155,7 +235,12 @@ void Save(const fs::path& root, Outputs& outputs)
                 (ext == ".VCXPROJ" || ext == ".SLNX" || line.ends_with(".vcxproj.filters"));
             bool header = (line.starts_with("include/") || line.starts_with("generated/")) &&
                 (ext == ".H" || ext == ".HPP");
-            if (!project && !header)
+            auto parent = path.parent_path();
+            bool xcode = (parent.extension() == ".xcworkspace" && path.filename() == "contents.xcworkspacedata") ||
+                (parent.extension() == ".xcodeproj" && path.filename() == "project.pbxproj") ||
+                (parent.filename() == "xcschemes" && parent.parent_path().filename() == "xcshareddata" &&
+                    parent.parent_path().parent_path().extension() == ".xcodeproj" && ext == ".XCSCHEME");
+            if (!project && !header && !xcode)
                 throw runtime_error("Unexpected manifest entry: " + line);
             if (fs::is_regular_file(root / path)) fs::remove(root / path);
         }
@@ -193,7 +278,9 @@ try
     auto solutions = Projects();
     for (auto& solution : solutions) Scan(solution);
     auto outputs = GenerateVS(solutions, shared, llvm);
+    auto xcode = GenerateXcode(solutions, shared, llvm);
     Save("proj/vs", outputs);
+    Save("proj/xcode", xcode);
 }
 catch (const std::exception& e)
 {

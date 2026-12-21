@@ -1,0 +1,2 @@
+GoogleTest_HEADERS = "$(VCPKG)/include"
+GoogleTest_LINK = -L"$(VCPKG_LIB)" -L"$(VCPKG_LIB)/manual-link" -lgtest_main -lgtest

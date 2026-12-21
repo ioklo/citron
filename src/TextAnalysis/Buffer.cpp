@@ -1,8 +1,8 @@
 #include "Buffer.h"
 
 #include <cassert>
-#include <Unicode/unistr.h>
-#include <Unicode/uchar.h>
+#include <unicode/unistr.h>
+#include <unicode/uchar.h>
 
 using namespace std;
 using namespace icu;
