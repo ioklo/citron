@@ -1,0 +1,15 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="LLVM.local.props" Condition="Exists('LLVM.local.props')" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(LLVMRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(LLVMRoot)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(LLVMLibraries);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CheckLLVM" BeforeTargets="ClCompile">
+    <Error Condition="'$(LLVMRoot)'=='' Or '$(LLVMLibraries)'==''" Text="Set LLVMRoot and LLVMLibraries in LLVM.local.props." />
+  </Target>
+</Project>

@@ -1,0 +1,13 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\Builder" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\Builder\BuilderConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\Builder\Builder.cpp" />
+    <ClInclude Include="..\..\src\Builder\Public\Builder\Builder.h"><Filter>Public\Builder</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Builder\Public\Builder\IFileSystem.h"><Filter>Public\Builder</Filter></ClInclude>
+  </ItemGroup>
+</Project>

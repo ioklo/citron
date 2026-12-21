@@ -1,0 +1,42 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\MIR" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\MIR\MIRConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\MIR\MCallable.cpp" />
+    <ClCompile Include="..\..\src\MIR\MCreate.cpp" />
+    <ClCompile Include="..\..\src\MIR\MData.cpp" />
+    <ClCompile Include="..\..\src\MIR\MExp.cpp" />
+    <ClCompile Include="..\..\src\MIR\MFactory.cpp" />
+    <ClCompile Include="..\..\src\MIR\MInitExp.cpp" />
+    <ClCompile Include="..\..\src\MIR\MLoc.cpp" />
+    <ClCompile Include="..\..\src\MIR\MPrinter.cpp" />
+    <ClCompile Include="..\..\src\MIR\MRead.cpp" />
+    <ClCompile Include="..\..\src\MIR\MSharedExp.cpp" />
+    <ClCompile Include="..\..\src\MIR\MStmt.cpp" />
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MArgument.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MCallable.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MCatch.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MCreate.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MData.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MExp.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MExpVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MFactory.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MFuncBody.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExp.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExpVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MLoc.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MLocVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MMoveSource.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MPrinter.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MRead.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MScopeKind.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MSharedExp.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MSharedExpVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MStmt.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MStmtVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
+  </ItemGroup>
+</Project>

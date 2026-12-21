@@ -1,0 +1,14 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\CommandLexerTests.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\ExpParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\LexerTests.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\ScriptParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\StmtParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\TestMisc.cpp" />
+    <ClInclude Include="..\..\src\TextAnalysis.Tests\TestMisc.h" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\TypeExpParserTests.g.cpp" />
+  </ItemGroup>
+</Project>

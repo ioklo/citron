@@ -1,0 +1,49 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\MqTranslator" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\MqTranslator\MqTranslatorConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\MqTranslator\CommonQInstsTranslation.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\CommonQInstsTranslation.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MCreateToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MCreateToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MExpToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MExpToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MInitExpToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MInitExpToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MLocToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MLocToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MReadToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MReadToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MStmtToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MStmtToQInsts.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqAbi.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqAbi_Citron_X64.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqAbi_Citron_X64.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqBodyContext.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqBodyContext.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqCreateTarget.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqEmitState.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqEmitState.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqFactory.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqFactory.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqFuncInfo.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqIntrinsicInfo.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqIntrinsicInfo.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqJumpBlockInfo.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqLazyBlock.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqLazyBlock.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqLocResult.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqMisc.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqReadResult.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqReadResult.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqScopeGuard.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqTranslationContexts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqTranslationContexts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqTranslator.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\Public\MqTranslator\MqTranslator.h"><Filter>Public\MqTranslator</Filter></ClInclude>
+  </ItemGroup>
+</Project>

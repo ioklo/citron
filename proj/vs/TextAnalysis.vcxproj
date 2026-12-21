@@ -1,0 +1,61 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8479d32c-982b-13d4-6dfe-ccc88d3cef20}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+    <Import Project="ICU.props" />
+    <Import Project="UtfCpp.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_TEXTANALYSIS_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\TextAnalysis;$(ProjectDir)..\..\src\TextAnalysis;$(ProjectDir)..\..\src\TextAnalysis\Public;$(ProjectDir)..\..\src\TextAnalysis\Public\TextAnalysis;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Syntax;$(ProjectDir)include\_TextAnalysis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;$(ProjectDir)generated\TextAnalysis\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\TextAnalysis\TextAnalysisConfig.h" />
+    <ClCompile Include="..\..\src\TextAnalysis\Buffer.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis\ExpParser.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis\Lexer.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis\ParserMisc.cpp" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\Buffer.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ExpParser.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\Lexer.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ParserMisc.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ScriptParser.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\StmtParser.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\TypeExpParser.h" />
+    <ClCompile Include="..\..\src\TextAnalysis\ScriptParser.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis\StmtParser.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis\TypeExpParser.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Syntax.vcxproj">
+      <Project>{4c56d15a-23d7-c4ca-2c74-fa30681e85ae}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

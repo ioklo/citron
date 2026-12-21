@@ -1,0 +1,32 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\..\</RepoRoot>
+    <Triplet>$(Platform.ToLowerInvariant())-windows</Triplet>
+    <BuildRoot>$(RepoRoot)build\$(Triplet)-$(Configuration.ToLowerInvariant())\</BuildRoot>
+    <OutDir>$(BuildRoot)bin\</OutDir>
+    <IntDir>$(BuildRoot)obj\$(MSBuildProjectName)\</IntDir>
+    <PackageRoot>$(RepoRoot)vcpkg_installed\$(Triplet)\</PackageRoot>
+    <!-- Migration fallback for the existing manual installation. -->
+    <PackageRoot Condition="!Exists('$(PackageRoot)include')">$(RepoRoot)src\vcpkg_installed\$(Triplet)\</PackageRoot>
+    <PackageDir>$(PackageRoot)</PackageDir>
+    <PackageDir Condition="'$(Configuration)'=='Debug'">$(PackageRoot)debug\</PackageDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 /MP4 %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>Level3</WarningLevel>
+      <TreatSpecificWarningsAsErrors>4062;%(TreatSpecificWarningsAsErrors)</TreatSpecificWarningsAsErrors>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Release'">NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CopyPackageDlls" AfterTargets="Build" Condition="'@(PackageDll)'!=''">
+    <Copy SourceFiles="@(PackageDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Retries="3" />
+  </Target>
+</Project>

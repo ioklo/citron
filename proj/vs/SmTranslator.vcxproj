@@ -1,0 +1,216 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7e820632-42e7-e81f-1dbb-21f4e5d300d3}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_SMTRANSLATOR_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\SmTranslator;$(ProjectDir)..\..\src\SmTranslator;$(ProjectDir)..\..\src\SmTranslator\Public;$(ProjectDir)..\..\src\SmTranslator\Public\SmTranslator;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Logging;$(ProjectDir)include\_MIR;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_RSymbol;$(ProjectDir)include\_SmTranslator;$(ProjectDir)include\_Syntax;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Logging\LegacyConfig.h;$(ProjectDir)generated\MIR\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;$(ProjectDir)generated\SmTranslator\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\SmTranslator\SmTranslatorConfig.h" />
+    <ClCompile Include="..\..\src\SmTranslator\BinOpQueryService.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\BinOpQueryService.h" />
+    <ClCompile Include="..\..\src\SmTranslator\CommonTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\CommonTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\DesignatedDiagnostic.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\DesignatedDiagnostic.h" />
+    <ClCompile Include="..\..\src\SmTranslator\FuncMatching.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\FuncMatching.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase2Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase3Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase4Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase5Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase6Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhase7Task.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmPhaseTask.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmTypeResolverDelegate.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ISmTypeTranslationEventHandler.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ImExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ImExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ImExpToReExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ImExpToReExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ImExpTranslations.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ImExpTranslations.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ImExpVisitor.g.h" />
+    <ClInclude Include="..\..\src\SmTranslator\ImTypeExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\IrExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\IrExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\IrExpToMLoc.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\IrExpToMLoc.h" />
+    <ClCompile Include="..\..\src\SmTranslator\IrExpToMSharedExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\IrExpToMSharedExp.h" />
+    <ClInclude Include="..\..\src\SmTranslator\IrExpVisitor.g.h" />
+    <ClCompile Include="..\..\src\SmTranslator\Misc.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\Misc.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ModuleDecls.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ModuleDecls.h" />
+    <ClInclude Include="..\..\src\SmTranslator\Public\SmTranslator\SmTranslator.h" />
+    <ClCompile Include="..\..\src\SmTranslator\RFuncAndRArgsToMExpTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\RFuncAndRArgsToMExpTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ReExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ReExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\ReExpToMIR.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\ReExpToMIR.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExpToImExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExpToImExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExpToIrExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExpToIrExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExpToReExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExpToReExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExpTranslations.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExpTranslations.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExp_CallToImExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExp_CallToImExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExp_IdentifierToImExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExp_IdentifierToImExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExp_IdentifierToIrExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExp_IdentifierToIrExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExp_MemberToImExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExp_MemberToImExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SExp_MemberToIrExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SExp_MemberToIrExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SStmtToMStmt.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SStmtToMStmt.h" />
+    <ClCompile Include="..\..\src\SmTranslator\STypeExpToImTypeExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\STypeExpToImTypeExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\STypeExp_IdToImTypeExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\STypeExp_IdToImTypeExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\STypeExp_MemberToImTypeExp.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\STypeExp_MemberToImTypeExp.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SVarDeclToMStmts.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SVarDeclToMStmts.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmBodyRes.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmBodyRes.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmClassTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmClassTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmDeclContext.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmDeclContext.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmDeclContext_ClassDecl.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmDeclContext_ClassDecl.h" />
+    <ClInclude Include="..\..\src\SmTranslator\SmDeclContext_Decl.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmDeclRes.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmDeclRes.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmEnumElemTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmEnumElemTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmEnumElemVarTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmEnumElemVarTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmEnumTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmEnumTranslation.h" />
+    <ClInclude Include="..\..\src\SmTranslator\SmExpected.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmFactory.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmFactory.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmFuncContext.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmFuncContext.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmFuncContext_FuncDecl.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmFuncContext_FuncDecl.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmFuncContext_Lambda.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmFuncContext_Lambda.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmGlobalContext.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmGlobalContext.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmGlobalFuncTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmGlobalFuncTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmImplTraitFuncTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmImplTraitFuncTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmImplTraitTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmImplTraitTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmNamespaceTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmNamespaceTranslation.h" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPartiallyAppliedFuncDeclGroup.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase2Context.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase2Context.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase3Contexts.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase3Contexts.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase4Context.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase4Context.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase5Contexts.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase5Contexts.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase6Context.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase6Context.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhase7Context.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhase7Context.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmPhaseManager.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmPhaseManager.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmScopeContext.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmScopeContext.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmScriptTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmScriptTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmStructCtorTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmStructCtorTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmStructDtorTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmStructDtorTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmStructFuncTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmStructFuncTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmStructTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmStructTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmStructVarTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmStructVarTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTraitFuncTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTraitFuncTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTraitTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTraitTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTraitTypeTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTraitTypeTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTranslationContexts.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTranslationContexts.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTranslator.cpp" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTypeAliasTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeAliasTranslation.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTypeRes.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeRes.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTypeResolveScope.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeResolveScope.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTypeTranslation.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeTranslation.h" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeTranslationContexts.h" />
+    <ClCompile Include="..\..\src\SmTranslator\SmTypeUtil.cpp" />
+    <ClInclude Include="..\..\src\SmTranslator\SmTypeUtil.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ESymbol.vcxproj">
+      <Project>{40465712-ea8a-864c-0961-e7ca4c267698}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Logging.vcxproj">
+      <Project>{bad5cb8c-94d0-aa56-3084-e3c351f30212}</Project>
+    </ProjectReference>
+    <ProjectReference Include="MIR.vcxproj">
+      <Project>{32d82e9a-00b6-101b-83e4-f6e0d22bef6f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="NSymbol.vcxproj">
+      <Project>{864d1184-7e08-ff2d-5255-39f2dbf7ac19}</Project>
+    </ProjectReference>
+    <ProjectReference Include="RSymbol.vcxproj">
+      <Project>{4ed5b6d8-03db-be39-d4ff-ae164f09bc8d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Syntax.vcxproj">
+      <Project>{4c56d15a-23d7-c4ca-2c74-fa30681e85ae}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

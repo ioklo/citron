@@ -1,0 +1,57 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/00_Core/">
+    <Project Path="Infra.vcxproj" Id="7c6624e2-91c5-1e15-01dc-3790e28f52b1" />
+    <Project Path="Logging.vcxproj" Id="bad5cb8c-94d0-aa56-3084-e3c351f30212" />
+  </Folder>
+  <Folder Name="/01_Syntax/">
+    <Project Path="Syntax.vcxproj" Id="4c56d15a-23d7-c4ca-2c74-fa30681e85ae" />
+  </Folder>
+  <Folder Name="/02_Symbol/">
+    <Project Path="ESymbol.vcxproj" Id="40465712-ea8a-864c-0961-e7ca4c267698" />
+    <Project Path="NSymbol.vcxproj" Id="864d1184-7e08-ff2d-5255-39f2dbf7ac19" />
+    <Project Path="RSymbol.vcxproj" Id="4ed5b6d8-03db-be39-d4ff-ae164f09bc8d" />
+  </Folder>
+  <Folder Name="/03_MIR/">
+    <Project Path="MIR.vcxproj" Id="32d82e9a-00b6-101b-83e4-f6e0d22bef6f" />
+  </Folder>
+  <Folder Name="/04_QIR/">
+    <Project Path="QEvaluator.Tests.vcxproj" Id="aa151537-3b81-be7e-0440-91f674d69c42" />
+    <Project Path="QEvaluator.vcxproj" Id="89943bb9-71ae-ba15-f1c0-636b669f6f29" />
+    <Project Path="QIR.vcxproj" Id="2561a29a-8a15-eacf-915b-82e048cc14bb" />
+  </Folder>
+  <Folder Name="/05_TextAnalysis/">
+    <Project Path="TextAnalysis.Tests.vcxproj" Id="b0490dcd-a1d0-1f9f-1db3-fe0a5785f81b" />
+    <Project Path="TextAnalysis.vcxproj" Id="8479d32c-982b-13d4-6dfe-ccc88d3cef20" />
+  </Folder>
+  <Folder Name="/06_SmTranslator/">
+    <Project Path="SmTranslator.vcxproj" Id="7e820632-42e7-e81f-1dbb-21f4e5d300d3" />
+  </Folder>
+  <Folder Name="/07_MqTranslator/">
+    <Project Path="MqTranslator.vcxproj" Id="814bd911-2c26-1b89-99e4-d25c9a7ec4ed" />
+  </Folder>
+  <Folder Name="/08_QlTranslator/">
+    <Project Path="QlTranslator.vcxproj" Id="9de0070d-a0db-c106-c13b-be69d7b85d4a">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/09_RuntimeLibrary/">
+    <Project Path="RuntimeLibrary.vcxproj" Id="66fe48f7-b392-7dc6-0be3-9f6bc5e59bba" />
+  </Folder>
+  <Folder Name="/10_Builder/">
+    <Project Path="Builder.Tests.vcxproj" Id="33215a8d-9b81-0b63-c8cd-fe238204768f">
+      <Build Project="false" />
+    </Project>
+    <Project Path="Builder.vcxproj" Id="3855db6a-5b62-0098-01ee-246c132c4044" />
+  </Folder>
+  <Folder Name="/11_Tools/">
+    <Project Path="SyntaxPrinter.vcxproj" Id="bca5d406-98ef-73fe-9eb4-b353cb71ffd2" />
+  </Folder>
+  <Folder Name="/12_EvalTests/">
+    <Project Path="EvalTests.vcxproj" Id="5cff8ca5-723d-8320-0e82-e3777750883c" />
+  </Folder>
+  <Project Path="TestConsole.vcxproj" Id="690deb63-418b-fce2-3b3b-946acc8d433e" />
+</Solution>

@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="CodeGenerator.vcxproj" Id="285bee68-82f0-4e61-444d-9911a38c5185" />
+  <Project Path="DocUpdater.vcxproj" Id="679ebfb8-1ab4-47ba-8ab0-c183dd0480fe" />
+  <Project Path="TestGenerator.vcxproj" Id="611bd5b0-dd08-88ba-a320-426f6b0fa8ee" />
+</Solution>

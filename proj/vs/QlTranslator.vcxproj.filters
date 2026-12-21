@@ -1,0 +1,12 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\QlTranslator" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\QlTranslator\QlTranslatorConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QlTranslator\Public\QlTranslator\QlTranslator.h"><Filter>Public\QlTranslator</Filter></ClInclude>
+    <ClCompile Include="..\..\src\QlTranslator\QlTranslator.cpp" />
+  </ItemGroup>
+</Project>

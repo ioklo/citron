@@ -1,0 +1,76 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5cff8ca5-723d-8320-0e82-e3777750883c}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+    <Import Project="GoogleTest.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\EvalTests;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_EvalTests;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Logging;$(ProjectDir)include\_MIR;$(ProjectDir)include\_MqTranslator;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_QEvaluator;$(ProjectDir)include\_QIR;$(ProjectDir)include\_RSymbol;$(ProjectDir)include\_SmTranslator;$(ProjectDir)include\_Syntax;$(ProjectDir)include\_TextAnalysis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Logging\LegacyConfig.h;$(ProjectDir)generated\MIR\LegacyConfig.h;$(ProjectDir)generated\MqTranslator\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\QEvaluator\LegacyConfig.h;$(ProjectDir)generated\QIR\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;$(ProjectDir)generated\SmTranslator\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;$(ProjectDir)generated\TextAnalysis\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\EvalTests\EvalTests.cpp" />
+    <ClCompile Include="..\..\src\EvalTests\EvalTests.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ESymbol.vcxproj">
+      <Project>{40465712-ea8a-864c-0961-e7ca4c267698}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Logging.vcxproj">
+      <Project>{bad5cb8c-94d0-aa56-3084-e3c351f30212}</Project>
+    </ProjectReference>
+    <ProjectReference Include="MIR.vcxproj">
+      <Project>{32d82e9a-00b6-101b-83e4-f6e0d22bef6f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="MqTranslator.vcxproj">
+      <Project>{814bd911-2c26-1b89-99e4-d25c9a7ec4ed}</Project>
+    </ProjectReference>
+    <ProjectReference Include="NSymbol.vcxproj">
+      <Project>{864d1184-7e08-ff2d-5255-39f2dbf7ac19}</Project>
+    </ProjectReference>
+    <ProjectReference Include="QEvaluator.vcxproj">
+      <Project>{89943bb9-71ae-ba15-f1c0-636b669f6f29}</Project>
+    </ProjectReference>
+    <ProjectReference Include="QIR.vcxproj">
+      <Project>{2561a29a-8a15-eacf-915b-82e048cc14bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="RSymbol.vcxproj">
+      <Project>{4ed5b6d8-03db-be39-d4ff-ae164f09bc8d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="SmTranslator.vcxproj">
+      <Project>{7e820632-42e7-e81f-1dbb-21f4e5d300d3}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Syntax.vcxproj">
+      <Project>{4c56d15a-23d7-c4ca-2c74-fa30681e85ae}</Project>
+    </ProjectReference>
+    <ProjectReference Include="TextAnalysis.vcxproj">
+      <Project>{8479d32c-982b-13d4-6dfe-ccc88d3cef20}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

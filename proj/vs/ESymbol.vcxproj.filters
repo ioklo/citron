@@ -1,0 +1,51 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\ESymbol" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\ESymbol\ESymbolConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\ESymbol\EDeclId.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\EEnumElemDecl.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\EModule.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\ENames.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\ENamespaceDeclContainerComponent.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\EType.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\ETypeArguments.cpp" />
+    <ClCompile Include="..\..\src\ESymbol\ETypeDeclContainerComponent.cpp" />
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EAccessor.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EBodyDeclOuter.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EClassCtorDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EClassDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EClassFuncDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EClassVarDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ECommonFuncDeclComponent.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EDeclId.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EEnumDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EEnumElemDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EEnumElemVarDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EFunc.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EFuncDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EFuncDeclContainerComponent.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EFuncParameter.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EFuncReturn.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EGlobalFuncDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EIdentifier.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EInterfaceDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EModule.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ENames.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ENamespaceDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ENamespaceDeclContainerComponent.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructCtorDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructFuncDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructVarDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EType.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeArguments.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeDeclContainerComponent.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeDeclOuter.h"><Filter>Public\ESymbol</Filter></ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,148 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{4ed5b6d8-03db-be39-d4ff-ae164f09bc8d}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_RSYMBOL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\RSymbol;$(ProjectDir)..\..\src\RSymbol;$(ProjectDir)..\..\src\RSymbol\Public;$(ProjectDir)..\..\src\RSymbol\Public\RSymbol;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\RSymbol\RSymbolConfig.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\ImplRFuncDeclUsingCommonComponents.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAccessor.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAppliedDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RClassCtorDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RClassDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RClassFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RClassVarDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RCommonFuncDeclComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RCopyStrategy.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RDeclKey.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\REnumDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\REnumElemDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\REnumElemVarDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFactory.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncDeclContainerComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncDeclOuter.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncDeclVisitor.g.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncParameter.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RFuncReturn.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RGenericsComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RGlobalFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RIdentifier.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RImplTraitDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RImplTraitDeclContainerComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RImplTraitDeclOuter.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RImplTraitFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RImplTraitMemberDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RInterfaceDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RLambdaDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RLambdaVarDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RMember.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RModule.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RNames.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RNamespace.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RNamespaceDeclContainerComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RNamespaceGroup.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\ROuterAppliedDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructCtorDecl.h" />
+    <ClCompile Include="..\..\src\RSymbol\Public\RSymbol\RStructDecl.cpp" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructDtorDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructVarDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RThisKind.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitFuncDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitMemberDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitTypeDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeAliasDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeArguments.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeDeclContainerComponent.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeDeclOuter.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeDeclVisitor.g.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeIdentifier.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeParam.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypeVisitor.g.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTypes.h" />
+    <ClCompile Include="..\..\src\RSymbol\RClassCtorDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RClassDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RClassFuncDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RClassVarDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RCommonFuncDeclComponent.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RDeclKey.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\REnumDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\REnumElemDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\REnumElemVarDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RFactory.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RFuncDeclOuter.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RFuncParameter.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RFuncReturn.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RGenericsComponent.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RGlobalFuncDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RIdentifier.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RImplTraitDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RImplTraitDeclOuter.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RImplTraitFuncDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RInterfaceDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RLambdaDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RLambdaVarDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RMember.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RModule.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RNames.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RNamespace.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RNamespaceDeclContainerComponent.cpp" />
+    <ClInclude Include="..\..\src\RSymbol\RNamespaceMemberAccessor.h" />
+    <ClCompile Include="..\..\src\RSymbol\RStructCtorDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RStructDtorDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RStructFuncDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RStructVarDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTraitDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTraitFuncDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTraitMemberDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTraitTypeDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypeAliasDecl.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypeArguments.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypeDeclContainerComponent.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypeDeclOuter.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypeParam.cpp" />
+    <ClCompile Include="..\..\src\RSymbol\RTypes.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ESymbol.vcxproj">
+      <Project>{40465712-ea8a-864c-0961-e7ca4c267698}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

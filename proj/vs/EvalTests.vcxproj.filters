@@ -1,0 +1,8 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\EvalTests\EvalTests.cpp" />
+    <ClCompile Include="..\..\src\EvalTests\EvalTests.g.cpp" />
+  </ItemGroup>
+</Project>

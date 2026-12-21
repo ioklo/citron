@@ -1,0 +1,62 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_INFRA_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\Infra;$(ProjectDir)..\..\src\Infra;$(ProjectDir)..\..\src\Infra\Public;$(ProjectDir)..\..\src\Infra\Public\Infra;$(ProjectDir)include\_Infra;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\Infra\InfraConfig.h" />
+    <ClCompile Include="..\..\src\Infra\Json.cpp" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrSizedRange.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrView.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyRange.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Concepts.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Copy.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Defaults.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Exceptions.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Expected.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Hash.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\IWriter.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Indirect.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Json.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Ptr.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Ref.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\RefPtr.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\SmallMap.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\StringWriter.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Transaction.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\USpan.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Unreachable.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Variants.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Visitor.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\make_vector.h" />
+    <ClCompile Include="..\..\src\Infra\StringWriter.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

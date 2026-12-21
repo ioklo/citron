@@ -1,0 +1,13 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\pp\CodeGenerator\CodeGenerator.cpp" />
+    <ClCompile Include="..\..\pp\CodeGenerator\Misc.cpp" />
+    <ClInclude Include="..\..\pp\CodeGenerator\Misc.h" />
+    <ClCompile Include="..\..\pp\CodeGenerator\SyntaxCodeGenerator.cpp" />
+    <ClInclude Include="..\..\pp\CodeGenerator\SyntaxCodeGenerator.h" />
+    <ClCompile Include="..\..\pp\CodeGenerator\VisitorGenerator.cpp" />
+    <ClInclude Include="..\..\pp\CodeGenerator\VisitorGenerator.h" />
+  </ItemGroup>
+</Project>

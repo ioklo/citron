@@ -1,0 +1,17 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\NSymbol" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\NSymbol\NSymbolConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\NSymbol\NFactory.cpp" />
+    <ClCompile Include="..\..\src\NSymbol\NImplTrait.cpp" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NFactory.h"><Filter>Public\NSymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTrait.h"><Filter>Public\NSymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTraitFunc.h"><Filter>Public\NSymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTraitMember.h"><Filter>Public\NSymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NStructInfo.h"><Filter>Public\NSymbol</Filter></ClInclude>
+  </ItemGroup>
+</Project>

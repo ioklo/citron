@@ -1,0 +1,35 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\Infra" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\Infra\InfraConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\Infra\Json.cpp" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrSizedRange.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrView.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\AnyRange.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Concepts.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Copy.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Defaults.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Exceptions.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Expected.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Hash.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\IWriter.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Indirect.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Json.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Ptr.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Ref.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\RefPtr.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\SmallMap.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\StringWriter.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Transaction.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\USpan.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Unreachable.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Variants.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\Visitor.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\make_vector.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClCompile Include="..\..\src\Infra\StringWriter.cpp" />
+  </ItemGroup>
+</Project>

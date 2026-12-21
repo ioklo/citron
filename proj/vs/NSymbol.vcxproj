@@ -1,0 +1,55 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{864d1184-7e08-ff2d-5255-39f2dbf7ac19}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_NSYMBOL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\NSymbol;$(ProjectDir)..\..\src\NSymbol;$(ProjectDir)..\..\src\NSymbol\Public;$(ProjectDir)..\..\src\NSymbol\Public\NSymbol;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\NSymbol\NSymbolConfig.h" />
+    <ClCompile Include="..\..\src\NSymbol\NFactory.cpp" />
+    <ClCompile Include="..\..\src\NSymbol\NImplTrait.cpp" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NFactory.h" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTrait.h" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTraitFunc.h" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NImplTraitMember.h" />
+    <ClInclude Include="..\..\src\NSymbol\Public\NSymbol\NStructInfo.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ESymbol.vcxproj">
+      <Project>{40465712-ea8a-864c-0961-e7ca4c267698}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="RSymbol.vcxproj">
+      <Project>{4ed5b6d8-03db-be39-d4ff-ae164f09bc8d}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

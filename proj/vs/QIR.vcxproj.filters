@@ -1,0 +1,22 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\QIR" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\QIR\QIRConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QArgs.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QBlock.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QData.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QFactory.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QFuncBody.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QInsts.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QIR\Public\QIR\QPrinter.h"><Filter>Public\QIR</Filter></ClInclude>
+    <ClCompile Include="..\..\src\QIR\QArgs.cpp" />
+    <ClCompile Include="..\..\src\QIR\QBlock.cpp" />
+    <ClCompile Include="..\..\src\QIR\QData.cpp" />
+    <ClCompile Include="..\..\src\QIR\QFactory.cpp" />
+    <ClCompile Include="..\..\src\QIR\QPrinter.cpp" />
+  </ItemGroup>
+</Project>

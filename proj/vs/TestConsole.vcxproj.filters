@@ -1,0 +1,9 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\TestConsole\TestConsole.cpp" />
+    <ClCompile Include="..\..\src\TestConsole\pch.cpp" />
+    <ClInclude Include="..\..\src\TestConsole\pch.h" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Public\Logging" />
+    <Filter Include="Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\Logging\LoggingConfig.h"><Filter>Generated</Filter></ClInclude>
+    <ClCompile Include="..\..\src\Logging\Diag.cpp" />
+    <ClCompile Include="..\..\src\Logging\Logger.cpp" />
+    <ClInclude Include="..\..\src\Logging\Public\Logging\Diag.h"><Filter>Public\Logging</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Logging\Public\Logging\Logger.h"><Filter>Public\Logging</Filter></ClInclude>
+  </ItemGroup>
+</Project>

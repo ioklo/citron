@@ -1,0 +1,55 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{b0490dcd-a1d0-1f9f-1db3-fe0a5785f81b}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+    <Import Project="GoogleTest.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\TextAnalysis.Tests;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Syntax;$(ProjectDir)include\_TextAnalysis;$(ProjectDir)include\_TextAnalysis.Tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;$(ProjectDir)generated\TextAnalysis\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\CommandLexerTests.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\ExpParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\LexerTests.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\ScriptParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\StmtParserTests.g.cpp" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\TestMisc.cpp" />
+    <ClInclude Include="..\..\src\TextAnalysis.Tests\TestMisc.h" />
+    <ClCompile Include="..\..\src\TextAnalysis.Tests\TypeExpParserTests.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Syntax.vcxproj">
+      <Project>{4c56d15a-23d7-c4ca-2c74-fa30681e85ae}</Project>
+    </ProjectReference>
+    <ProjectReference Include="TextAnalysis.vcxproj">
+      <Project>{8479d32c-982b-13d4-6dfe-ccc88d3cef20}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

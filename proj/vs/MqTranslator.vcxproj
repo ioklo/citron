@@ -1,0 +1,96 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{814bd911-2c26-1b89-99e4-d25c9a7ec4ed}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="Common.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CITRON_MQTRANSLATOR_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)generated\MqTranslator;$(ProjectDir)..\..\src\MqTranslator;$(ProjectDir)..\..\src\MqTranslator\Public;$(ProjectDir)..\..\src\MqTranslator\Public\MqTranslator;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Logging;$(ProjectDir)include\_MIR;$(ProjectDir)include\_MqTranslator;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_QIR;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Logging\LegacyConfig.h;$(ProjectDir)generated\MIR\LegacyConfig.h;$(ProjectDir)generated\MqTranslator\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\QIR\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\MqTranslator\MqTranslatorConfig.h" />
+    <ClCompile Include="..\..\src\MqTranslator\CommonQInstsTranslation.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\CommonQInstsTranslation.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MCreateToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MCreateToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MExpToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MExpToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MInitExpToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MInitExpToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MLocToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MLocToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MReadToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MReadToQInsts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MStmtToQInsts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MStmtToQInsts.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqAbi.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqAbi_Citron_X64.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqAbi_Citron_X64.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqBodyContext.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqBodyContext.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqCreateTarget.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqEmitState.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqEmitState.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqFactory.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqFactory.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqFuncInfo.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqIntrinsicInfo.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqIntrinsicInfo.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqJumpBlockInfo.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqLazyBlock.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqLazyBlock.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqLocResult.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqMisc.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqReadResult.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqReadResult.h" />
+    <ClInclude Include="..\..\src\MqTranslator\MqScopeGuard.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqTranslationContexts.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\MqTranslationContexts.h" />
+    <ClCompile Include="..\..\src\MqTranslator\MqTranslator.cpp" />
+    <ClInclude Include="..\..\src\MqTranslator\Public\MqTranslator\MqTranslator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Infra.vcxproj">
+      <Project>{7c6624e2-91c5-1e15-01dc-3790e28f52b1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Logging.vcxproj">
+      <Project>{bad5cb8c-94d0-aa56-3084-e3c351f30212}</Project>
+    </ProjectReference>
+    <ProjectReference Include="MIR.vcxproj">
+      <Project>{32d82e9a-00b6-101b-83e4-f6e0d22bef6f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="NSymbol.vcxproj">
+      <Project>{864d1184-7e08-ff2d-5255-39f2dbf7ac19}</Project>
+    </ProjectReference>
+    <ProjectReference Include="QIR.vcxproj">
+      <Project>{2561a29a-8a15-eacf-915b-82e048cc14bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="RSymbol.vcxproj">
+      <Project>{4ed5b6d8-03db-be39-d4ff-ae164f09bc8d}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
