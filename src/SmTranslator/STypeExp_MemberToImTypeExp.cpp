@@ -10,6 +10,7 @@
 #include "STypeExpToImTypeExp.h"
 #include "SmTypeTranslationContexts.h"
 #include "SmTypeTranslation.h"
+#include "ISmTypeTranslationEventHandler.h"
 
 using namespace std;
 
@@ -114,13 +115,21 @@ SmExpected<ImTypeExp> TranslateRTypeAndMemberToImTypeExp(RType* type, string_vie
         ResultType Visit(RType_Shared* rType) { return Error<Error_ResolveIdentifier_TypeCantHaveTypeMember>(); }
         ResultType Visit(RType_Box* rType) { return Error<Error_ResolveIdentifier_TypeCantHaveTypeMember>(); }
         ResultType Visit(RType_Class* rType) 
-        {
-            auto* rTypeDecl = rType->appliedDecl.decl->GetTypeMember(RName::Normal(string{name}));
-            if (!rTypeDecl) return Error<Error_ResolveIdentifier_NotFound>();
-            return TranslateRTypeDeclAndSTypeArgsToImTypeExp(rTypeDecl, rType->appliedDecl.typeArgs, sMemberTypeArgs, contexts);
+        {   
+            auto rName = RName::Normal(string{name});
+
+            if (auto* rTypeDecl = rType->appliedDecl.decl->GetTypeMember(rName))
+                return TranslateRTypeDeclAndSTypeArgsToImTypeExp(rTypeDecl, rType->appliedDecl.typeArgs, sMemberTypeArgs, contexts);
+
+            auto o_typeRes = ResolveInheritedTypeMember(rType->appliedDecl, rName, contexts.eventHandler);
+            if (!o_typeRes)
+                return Error<Error_ResolveIdentifier_NotFound>();
+
+            return Error<Error_ResolveIdentifier_NotFound>();
         }
         ResultType Visit(RType_Struct* rType) 
         {
+            contexts.eventHandler->EnsureDecl(rType->appliedDecl.decl);
             auto* rTypeDecl = rType->appliedDecl.decl->GetTypeMember(RName::Normal(string{name}));
             if (!rTypeDecl) return Error<Error_ResolveIdentifier_NotFound>();
             return TranslateRTypeDeclAndSTypeArgsToImTypeExp(rTypeDecl, rType->appliedDecl.typeArgs, sMemberTypeArgs, contexts);

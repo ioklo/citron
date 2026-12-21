@@ -30,7 +30,8 @@ class RTypeAliasDecl final : public RDecl, public RTypeDecl
 
 public:
     RSYMBOL_API RTypeAliasDecl(RDeclKey&& key, RTypeDeclOuter&& outer, RName&& name);
-    RSYMBOL_API void Init(std::vector<RTypeParam*>&& typeParams, RTypeAliasTarget&& target);
+    RSYMBOL_API void InitTypeParams(std::vector<RTypeParam*>&& typeParams);
+    RSYMBOL_API void Init(RTypeAliasTarget&& target);
 
 public: // from RDecl
     RSYMBOL_API RDeclKey& GetDeclKey() final;

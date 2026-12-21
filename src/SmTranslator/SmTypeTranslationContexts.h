@@ -4,11 +4,13 @@
 namespace Citron {
 
 class RFactory;
+class ISmTypeResolverDelegate;
 
 struct SmTypeTranslationContexts
 {
     SmTypeResolveScope scope;
     RFactory* rFactory;
+    ISmTypeResolverDelegate* delegate;
 };
 
 
