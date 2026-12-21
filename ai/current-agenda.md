@@ -4,11 +4,11 @@
 Citron의 macOS/Xcode 및 Windows/Visual Studio 프로젝트 생성
 
 ## Current Direction
-- [ProjectGenerator 설계](wiki/process/project-generator.md)에 1~39번 논의 결과를 정리했다. `pg/`는 독립적으로 관리하는 생성기, `proj/`는 IDE별 프로젝트와 설정이다.
-- 설계 단계다. 기존 vcxproj를 기준으로 이행하며 기능을 모두 대체한 뒤 CMake를 제거한다.
+- 2026-12-21 · VS 생성기 1차 구현과 공개 헤더 181개 이행 완료. 기존·신규 VS 경로에서 기존에 빌드되던 Citron 16개 프로젝트와 TextAnalysis.Tests 130개를 확인했다.
+- **다음 작업은 Mac에서 현재 소스 배치 그대로 Xcode 생성기를 구현하는 것이다.** [Mac 인수인계 및 검증 기준](notes/2026-12-21-project-generator-mac-handoff.md)과 [공통 설계](wiki/process/project-generator.md)를 먼저 읽는다. 기존 VS와 CMake는 이행 중 유지한다.
 
 ## Open Questions
-- 양쪽 IDE에서 전달 헤더의 증분 빌드와 탐색, static 링크 의존성, LLVM 선택 빌드를 검증해야 한다. 설치 절차와 XCTest 어댑터는 후속 작업이다.
+- 양쪽 IDE에서 재생성 일치, 전달 헤더 탐색과 증분 빌드, 실제 Static 링크, LLVM 선택 빌드를 확인한다. 기존 필터 기반 파일 재배치와 호환 코드 제거 시점은 양쪽 검증 후 결정한다. 설치 절차와 XCTest 어댑터는 후속 작업이다.
 
 ## Previous Topic
 SmTranslator Phase Task 배치 기준과 선언 완성 경계 (2026-12-02)

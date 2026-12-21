@@ -111,7 +111,7 @@ Status: current snapshot
 - `.g.cpp`, `.g.h`는 직접 수정하지 않고 generator를 통해 갱신한다.
 
 ## Project Generator
-- [Citron 프로젝트 생성과 빌드 설계](process/project-generator.md)에 1~39번 합의와 이행 기준을 정리했다. 구현 전이며 기존 빌드 절차는 이행 완료까지 유지한다.
+- [Citron 프로젝트 생성과 빌드 설계](process/project-generator.md)에 1~39번 합의와 이행 기준을 정리했다. VS 생성기 1차 구현과 공개 헤더 표시를 적용했다. 기존 빌드 절차는 이행 완료까지 유지한다. [Mac 인수인계](../notes/2026-12-21-project-generator-mac-handoff.md)
 - `pg/`는 독립적인 C++ ProjectGenerator와 직접 관리하는 자체 프로젝트다. `proj/vs/`와 `proj/xcode/`에는 생성된 IDE 프로젝트와 수동 관리하는 설정을 둔다.
 - 공개 헤더는 첫 줄의 `// @public`으로 표시한다. 공개 헤더끼리는 같은 컴포넌트라도 `"Infra/A.h"`처럼 참조한다. 직접 의존성만 노출한다.
 - IDE 프로젝트, Config 헤더와 전달 헤더를 Git에 커밋한다. 빌드 시 헤더 복사나 별도 Bootstrap은 없다. 세 생성기는 독립적으로 수동 실행한다.
