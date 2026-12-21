@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "NSymbolConfig.h"
+#include "NSymbol/NSymbolConfig.h"
 
 #include <vector>
 #include <memory>

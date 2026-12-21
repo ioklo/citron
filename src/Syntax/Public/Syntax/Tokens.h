@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "SyntaxConfig.h"
+#include "Syntax/SyntaxConfig.h"
 
 #include <string>
 #include <variant>

@@ -1,3 +1,4 @@
+// @public
 #pragma once
 
 namespace Citron {
@@ -27,4 +28,4 @@ public:
 
 } // namespace Citron
 
-#include "RTypeDeclVisitor.g.h"
+#include "RSymbol/RTypeDeclVisitor.g.h"

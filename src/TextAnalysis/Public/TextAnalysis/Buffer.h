@@ -1,6 +1,7 @@
+// @public
 #pragma once
 
-#include "TextAnalysisConfig.h"
+#include "TextAnalysis/TextAnalysisConfig.h"
 
 #include <vector>
 #include <optional>

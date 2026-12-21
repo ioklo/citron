@@ -1,12 +1,13 @@
+// @public
 #pragma once
-#include "TextAnalysisConfig.h"
+#include "TextAnalysis/TextAnalysisConfig.h"
 
 #include <optional>
 #include <vector>
 
 #include "Syntax/Syntax.h"
 
-#include "Lexer.h"
+#include "TextAnalysis/Lexer.h"
 
 namespace Citron {
 

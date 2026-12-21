@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "MqTranslatorConfig.h"
+#include "MqTranslator/MqTranslatorConfig.h"
 #include "Infra/RefPtr.h"
 #include "QIR/QData.h"
 #include "QIR/QFuncBody.h"

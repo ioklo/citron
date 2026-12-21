@@ -1,3 +1,4 @@
+// @public
 #pragma once
 #include <variant>
 #include <functional>

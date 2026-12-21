@@ -1,7 +1,8 @@
+// @public
 #pragma once
 #include <vector>
 #include <variant>
-#include "NImplTrait.h"
+#include "NSymbol/NImplTrait.h"
 
 namespace Citron {
 

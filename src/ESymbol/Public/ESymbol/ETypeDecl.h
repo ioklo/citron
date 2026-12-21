@@ -1,6 +1,7 @@
+// @public
 #pragma once
 
-#include "EDecl.h"
+#include "ESymbol/EDecl.h"
 
 namespace Citron {
 

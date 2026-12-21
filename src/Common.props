@@ -7,7 +7,7 @@
     <OutDir>$(CitronRepoRoot)bin\$(Platform)-$(Configuration)\</OutDir>
     <IntDir>$(CitronRepoRoot)obj\$(Platform)-$(Configuration)\$(ProjectName)\</IntDir>
     <PublicIncludeDirectories>$(ProjectDir)Public;$(PublicIncludeDirectories)</PublicIncludeDirectories>
-    <IncludePath>$(ProjectDir)Public\$(ProjectName);$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)Public\$(ProjectName);$(ProjectDir)Public;$(IncludePath)</IncludePath>
     <AllProjectBMIsArePublic>true</AllProjectBMIsArePublic>
   </PropertyGroup>
   <PropertyGroup Label="Vcpkg">

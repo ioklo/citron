@@ -1,3 +1,4 @@
+// @public
 #pragma once
 
 #include <string>
@@ -7,11 +8,11 @@
 
 #include "RSymbol/RAppliedDecl.h"
 
-#include "MCreate.h"
-#include "MRead.h"
-#include "MArgument.h"
-#include "MCallable.h"
-#include "MCatch.h"
+#include "MIR/MCreate.h"
+#include "MIR/MRead.h"
+#include "MIR/MArgument.h"
+#include "MIR/MCallable.h"
+#include "MIR/MCatch.h"
 
 namespace Citron {
 
@@ -251,4 +252,4 @@ MIR_API RType* GetType(MInitExp* initExp, RFactory* rFactory);
 
 } // namespace Citron
 
-#include "MInitExpVisitor.g.h"
+#include "MIR/MInitExpVisitor.g.h"

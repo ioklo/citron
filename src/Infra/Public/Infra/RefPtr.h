@@ -1,7 +1,8 @@
+// @public
 #pragma once
 #include <memory>
 #include <cassert>
-#include "Concepts.h"
+#include "Infra/Concepts.h"
 
 namespace Citron {
 

@@ -1,9 +1,10 @@
+// @public
 #pragma once
 #include <span>
-#include "RFuncDecl.h"
-#include "RThisKind.h"
-#include "RFuncReturn.h"
-#include "RCommonFuncDeclComponent.h"
+#include "RSymbol/RFuncDecl.h"
+#include "RSymbol/RThisKind.h"
+#include "RSymbol/RFuncReturn.h"
+#include "RSymbol/RCommonFuncDeclComponent.h"
 
 namespace Citron {
 

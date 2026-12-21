@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "SmTranslatorConfig.h"
+#include "SmTranslator/SmTranslatorConfig.h"
 
 #include <span>
 #include <expected>

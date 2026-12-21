@@ -1,19 +1,20 @@
+// @public
 #pragma once
-#include "RSymbolConfig.h"
+#include "RSymbol/RSymbolConfig.h"
 #include <memory>
 
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
-#include "RTypeDeclOuter.h"
-#include "RGenericsComponent.h"
-#include "RTypeDeclContainerComponent.h"
-#include "RImplTraitDeclContainerComponent.h"
-#include "RFuncDeclContainerComponent.h"
-#include "RDecl.h"
-#include "RTypeDecl.h"
-#include "RStructFuncDecl.h"
-#include "RDeclKey.h"
-#include "RAppliedDecl.h"
+#include "RSymbol/RTypeDeclOuter.h"
+#include "RSymbol/RGenericsComponent.h"
+#include "RSymbol/RTypeDeclContainerComponent.h"
+#include "RSymbol/RImplTraitDeclContainerComponent.h"
+#include "RSymbol/RFuncDeclContainerComponent.h"
+#include "RSymbol/RDecl.h"
+#include "RSymbol/RTypeDecl.h"
+#include "RSymbol/RStructFuncDecl.h"
+#include "RSymbol/RDeclKey.h"
+#include "RSymbol/RAppliedDecl.h"
 
 namespace Citron {
 

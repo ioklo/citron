@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "InfraConfig.h"
+#include "Infra/InfraConfig.h"
 
 #include <cassert>
 

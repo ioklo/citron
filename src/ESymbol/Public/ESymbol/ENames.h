@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "ESymbolConfig.h"
+#include "ESymbol/ESymbolConfig.h"
 
 #include <string>
 #include <variant>

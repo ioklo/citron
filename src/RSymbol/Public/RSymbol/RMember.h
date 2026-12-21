@@ -1,8 +1,9 @@
+// @public
 #pragma once
-#include "RSymbolConfig.h"
+#include "RSymbol/RSymbolConfig.h"
 #include <variant>
 #include <vector>
-#include "RNamespaceGroup.h"
+#include "RSymbol/RNamespaceGroup.h"
 
 namespace Citron {
 

@@ -1,3 +1,16 @@
+- 다른 프로젝트에서 사용할 수 있는 공개 헤더는 첫 줄에 `// @public`을 적고 그 다음 줄에 `#pragma once`를 둔다.
+  - ProjectGenerator는 이 표시를 보고 다른 프로젝트에서 `"프로젝트명/헤더이름.h"`로 참조할 수 있도록 전달 헤더를 만든다.
+  - 공개 헤더에서 다른 공개 헤더를 include할 때는 **같은 프로젝트, 같은 디렉터리에 있어도 프로젝트명을 붙인다.** 다른 프로젝트에서 이 헤더를 읽을 때도 내부 include를 찾을 수 있어야 한다.
+  - 공개 헤더에서는 비공개 헤더를 include하지 않는다. `.cpp`와 비공개 헤더에서는 같은 프로젝트의 헤더를 파일명만으로 참조한다.
+  - 예를 들어 Infra의 공개 헤더 `StringWriter.h`에서는 다음과 같이 쓴다.
+
+  ```cpp
+  // @public
+  #pragma once
+  #include "Infra/InfraConfig.h"
+  #include "Infra/IWriter.h"
+  ```
+
 - ```std::expected```는 접두사 ```e_```를, ```std::optional```은 접두사 ```o_```를 붙인다
 사용할때 ```*```로 참조해야할거라는걸 알게된다
 ```cs

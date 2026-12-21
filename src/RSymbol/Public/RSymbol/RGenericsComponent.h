@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "RSymbolConfig.h"
+#include "RSymbol/RSymbolConfig.h"
 #include <vector>
 #include <span>
 #include <optional>

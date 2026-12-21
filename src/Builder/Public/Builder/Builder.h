@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "BuilderConfig.h"
+#include "Builder/BuilderConfig.h"
 
 #include <memory>
 

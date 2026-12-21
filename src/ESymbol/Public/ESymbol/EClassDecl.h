@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "ESymbolConfig.h"
+#include "ESymbol/ESymbolConfig.h"
 
 #include <vector>
 #include <optional>
@@ -7,19 +8,19 @@
 #include <string>
 #include "Infra/Hash.h"
 
-#include "EClassCtorDecl.h"
-#include "EClassFuncDecl.h"
-#include "EClassVarDecl.h"
+#include "ESymbol/EClassCtorDecl.h"
+#include "ESymbol/EClassFuncDecl.h"
+#include "ESymbol/EClassVarDecl.h"
 
-#include "EDecl.h"
-#include "ETypeDecl.h"
-#include "ETypeDeclOuter.h"
-#include "ETypeDeclContainerComponent.h"
-#include "EFuncDeclContainerComponent.h"
-#include "ETypeDeclOuter.h"
+#include "ESymbol/EDecl.h"
+#include "ESymbol/ETypeDecl.h"
+#include "ESymbol/ETypeDeclOuter.h"
+#include "ESymbol/ETypeDeclContainerComponent.h"
+#include "ESymbol/EFuncDeclContainerComponent.h"
+#include "ESymbol/ETypeDeclOuter.h"
 
-#include "EAccessor.h"
-#include "ENames.h"
+#include "ESymbol/EAccessor.h"
+#include "ESymbol/ENames.h"
 
 namespace Citron
 {

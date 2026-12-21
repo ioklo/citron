@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "RSymbolConfig.h"
+#include "RSymbol/RSymbolConfig.h"
 #include <string>
 #include <variant>
 #include "Infra/Ref.h"

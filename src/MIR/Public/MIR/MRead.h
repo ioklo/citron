@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "MIRConfig.h"
+#include "MIR/MIRConfig.h"
 
 #include <variant>
 

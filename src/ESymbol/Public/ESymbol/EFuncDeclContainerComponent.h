@@ -1,12 +1,13 @@
+// @public
 #pragma once
 
 #include <vector>
 #include <unordered_map>
 #include <variant>
 
-#include "EIdentifier.h"
+#include "ESymbol/EIdentifier.h"
 
-#include "ENames.h"
+#include "ESymbol/ENames.h"
 
 namespace Citron {
 

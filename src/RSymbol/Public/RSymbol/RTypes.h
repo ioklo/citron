@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "RSymbolConfig.h"
+#include "RSymbol/RSymbolConfig.h"
 
 #include <vector>
 #include <optional>
@@ -9,10 +10,10 @@
 #include "Infra/Ref.h"
 #include "Infra/Exceptions.h"
 
-#include "RCopyStrategy.h"
-#include "RFuncParameter.h"
-#include "RNames.h"
-#include "RAppliedDecl.h"
+#include "RSymbol/RCopyStrategy.h"
+#include "RSymbol/RFuncParameter.h"
+#include "RSymbol/RNames.h"
+#include "RSymbol/RAppliedDecl.h"
 
 namespace Citron {
 
@@ -423,4 +424,4 @@ struct hash<Citron::RType_Func::Parameter>
 
 } // namespace std
 
-#include "RTypeVisitor.g.h"
+#include "RSymbol/RTypeVisitor.g.h"

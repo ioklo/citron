@@ -1,11 +1,12 @@
+// @public
 #pragma once
-#include "MIRConfig.h"
+#include "MIR/MIRConfig.h"
 
 #include "Infra/Ref.h"
 #include "RSymbol/RNames.h"
 #include "RSymbol/RAppliedDecl.h"
-#include "MCreate.h"
-#include "MRead.h"
+#include "MIR/MCreate.h"
+#include "MIR/MRead.h"
 
 namespace Citron {
 
@@ -159,5 +160,5 @@ MIR_API RType* GetType(MLoc* loc, RFactory* rFactory);
 
 }
 
-#include "MLocVisitor.g.h"
+#include "MIR/MLocVisitor.g.h"
 

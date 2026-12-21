@@ -1,3 +1,4 @@
+// @public
 #pragma once
 
 #include <vector>
@@ -5,8 +6,8 @@
 #include <variant>
 
 
-#include "ETypeDecl.h"
-#include "ENames.h"
+#include "ESymbol/ETypeDecl.h"
+#include "ESymbol/ENames.h"
 
 namespace Citron {
 

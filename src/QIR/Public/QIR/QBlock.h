@@ -1,10 +1,11 @@
+// @public
 #pragma once
 
 #include <vector>
 #include <string>
 #include <span>
 
-#include "QInsts.h"
+#include "QIR/QInsts.h"
 
 namespace Citron {
 

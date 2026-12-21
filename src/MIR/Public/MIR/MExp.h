@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "MIRConfig.h"
+#include "MIR/MIRConfig.h"
 
 #include <variant>
 #include <vector>
@@ -8,10 +9,10 @@
 #include "RSymbol/RNames.h"
 #include "RSymbol/RAppliedDecl.h"
 
-#include "MRead.h"
-#include "MCatch.h"
-#include "MCallable.h"
-#include "MArgument.h"
+#include "MIR/MRead.h"
+#include "MIR/MCatch.h"
+#include "MIR/MCallable.h"
+#include "MIR/MArgument.h"
 
 namespace Citron {
 
@@ -269,4 +270,4 @@ MIR_API RType* GetType(MExp* exp, RFactory* rFactory);
 
 }
 
-#include "MExpVisitor.g.h"
+#include "MIR/MExpVisitor.g.h"

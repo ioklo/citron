@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "QEvaluatorConfig.h"
+#include "QEvaluator/QEvaluatorConfig.h"
 
 #include <span>
 #include <expected>

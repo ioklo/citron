@@ -1,5 +1,6 @@
+// @public
 #pragma once
-#include "QlTranslatorConfig.h"
+#include "QlTranslator/QlTranslatorConfig.h"
 #include <memory>
 #include <string>
 #include "Infra/RefPtr.h"

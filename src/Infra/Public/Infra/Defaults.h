@@ -1,3 +1,4 @@
+// @public
 #pragma once
 
 #define DECLARE_DEFAULTS(linkage, className) \
