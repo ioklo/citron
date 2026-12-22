@@ -2,11 +2,10 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\QEvaluator" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\QEvaluator\QEvaluatorConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClInclude Include="..\..\src\QEvaluator\Public\QEvaluator\QEvaluation.h"><Filter>Public\QEvaluator</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QEvaluator\Public\QEvaluator\QEvaluatorConfig.h"><Filter>Public\QEvaluator</Filter></ClInclude>
     <ClCompile Include="..\..\src\QEvaluator\QEvaluation.cpp" />
   </ItemGroup>
 </Project>

@@ -31,6 +31,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ProjectGenerator.cpp" />
+    <ClCompile Include="ForwardingHeaderGenerator.cpp" />
     <ClCompile Include="VisualStudio.cpp" />
     <ClCompile Include="Xcode.cpp" />
     <ClInclude Include="Project.h" />

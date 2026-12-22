@@ -26,12 +26,10 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_ESYMBOL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\ESymbol;$(ProjectDir)..\..\src\ESymbol;$(ProjectDir)..\..\src\ESymbol\Public;$(ProjectDir)..\..\src\ESymbol\Public\ESymbol;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\ESymbol;$(ProjectDir)..\..\src\ESymbol\Public;$(ProjectDir)..\..\src\ESymbol\Public\ESymbol;$(ProjectDir)..\forwarding-headers\_ESymbol;$(ProjectDir)..\forwarding-headers\_Infra;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\ESymbol\ESymbolConfig.h" />
     <ClCompile Include="..\..\src\ESymbol\EDeclId.cpp" />
     <ClCompile Include="..\..\src\ESymbol\EEnumElemDecl.cpp" />
     <ClCompile Include="..\..\src\ESymbol\EModule.cpp" />
@@ -68,6 +66,7 @@
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructDecl.h" />
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructFuncDecl.h" />
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructVarDecl.h" />
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ESymbolConfig.h" />
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EType.h" />
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeArguments.h" />
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeDecl.h" />

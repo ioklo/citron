@@ -2,12 +2,11 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\Builder" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Builder\BuilderConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\Builder\Builder.cpp" />
     <ClInclude Include="..\..\src\Builder\Public\Builder\Builder.h"><Filter>Public\Builder</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Builder\Public\Builder\BuilderConfig.h"><Filter>Public\Builder</Filter></ClInclude>
     <ClInclude Include="..\..\src\Builder\Public\Builder\IFileSystem.h"><Filter>Public\Builder</Filter></ClInclude>
   </ItemGroup>
 </Project>

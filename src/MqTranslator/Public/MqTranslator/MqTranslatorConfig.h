@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(MQTRANSLATOR_EXPORTS)
+#if defined(CITRON_MQTRANSLATOR_EXPORTS) || defined(MQTRANSLATOR_EXPORTS)
+    #if defined(_WIN32)
         #define MQTRANSLATOR_API __declspec(dllexport)
     #else
-        #define MQTRANSLATOR_API __declspec(dllimport)
+        #define MQTRANSLATOR_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(MQTRANSLATOR_EXPORTS)
-        #define MQTRANSLATOR_API __attribute__((visibility ("default")))
-    #else
-        #define MQTRANSLATOR_API
-    #endif
+#elif defined(_WIN32)
+    #define MQTRANSLATOR_API __declspec(dllimport)
+#else
+    #define MQTRANSLATOR_API
 #endif

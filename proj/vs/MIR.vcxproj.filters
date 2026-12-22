@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\MIR" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\MIR\MIRConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\MIR\MCallable.cpp" />
     <ClCompile Include="..\..\src\MIR\MCreate.cpp" />
     <ClCompile Include="..\..\src\MIR\MData.cpp" />
@@ -26,6 +24,7 @@
     <ClInclude Include="..\..\src\MIR\Public\MIR\MExpVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
     <ClInclude Include="..\..\src\MIR\Public\MIR\MFactory.h"><Filter>Public\MIR</Filter></ClInclude>
     <ClInclude Include="..\..\src\MIR\Public\MIR\MFuncBody.h"><Filter>Public\MIR</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MIRConfig.h"><Filter>Public\MIR</Filter></ClInclude>
     <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExp.h"><Filter>Public\MIR</Filter></ClInclude>
     <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExpVisitor.g.h"><Filter>Public\MIR</Filter></ClInclude>
     <ClInclude Include="..\..\src\MIR\Public\MIR\MLoc.h"><Filter>Public\MIR</Filter></ClInclude>

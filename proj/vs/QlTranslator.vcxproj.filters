@@ -2,11 +2,10 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\QlTranslator" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\QlTranslator\QlTranslatorConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClInclude Include="..\..\src\QlTranslator\Public\QlTranslator\QlTranslator.h"><Filter>Public\QlTranslator</Filter></ClInclude>
+    <ClInclude Include="..\..\src\QlTranslator\Public\QlTranslator\QlTranslatorConfig.h"><Filter>Public\QlTranslator</Filter></ClInclude>
     <ClCompile Include="..\..\src\QlTranslator\QlTranslator.cpp" />
   </ItemGroup>
 </Project>

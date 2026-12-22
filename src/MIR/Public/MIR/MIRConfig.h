@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(MIR_EXPORTS)
+#if defined(CITRON_MIR_EXPORTS) || defined(MIR_EXPORTS)
+    #if defined(_WIN32)
         #define MIR_API __declspec(dllexport)
     #else
-        #define MIR_API __declspec(dllimport)
+        #define MIR_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(MIR_EXPORTS)
-        #define MIR_API __attribute__((visibility ("default")))
-    #else
-        #define MIR_API
-    #endif
+#elif defined(_WIN32)
+    #define MIR_API __declspec(dllimport)
+#else
+    #define MIR_API
 #endif

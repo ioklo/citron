@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(SYNTAX_EXPORTS)
+#if defined(CITRON_SYNTAX_EXPORTS) || defined(SYNTAX_EXPORTS)
+    #if defined(_WIN32)
         #define SYNTAX_API __declspec(dllexport)
     #else
-        #define SYNTAX_API __declspec(dllimport)
+        #define SYNTAX_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(SYNTAX_EXPORTS)
-        #define SYNTAX_API __attribute__((visibility ("default")))
-    #else
-        #define SYNTAX_API
-    #endif
+#elif defined(_WIN32)
+    #define SYNTAX_API __declspec(dllimport)
+#else
+    #define SYNTAX_API
 #endif

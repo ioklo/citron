@@ -47,17 +47,17 @@ msbuild proj/vs/Citron.slnx /p:Configuration=Debug /p:Platform=x64
 
 ## 공통 동작
 
-- 기본값은 Shared입니다. `--static`으로 컴파일러 라이브러리를 일괄 변경합니다. RuntimeLibrary는 항상 Static입니다. 옵션 없이 다시 실행하면 기본 설정으로 돌아갑니다.
+- 컴파일러 라이브러리는 Shared로 빌드합니다. RuntimeLibrary는 정적 라이브러리입니다. 옵션 없이 실행하면 LLVM을 기본 빌드에서 제외합니다.
 - 직접 관리하는 .props와 .xcconfig는 덮어쓰지 않습니다. `ProjectGenerator.files`는 사라진 생성물을 정리할 때 사용하므로 생성물과 함께 관리합니다.
 - 프로젝트 등록과 의존성은 `ProjectGenerator.cpp`의 `Projects()`에서 관리합니다. 소스 파일을 추가하거나 이동한 뒤에는 생성기를 다시 실행합니다. 헤더 첫 줄에 `// @public`을 적으면 전달 헤더가 생성됩니다.
-- 이행 중에는 기존 `Public/<프로젝트>/`의 헤더도 공개합니다. 기존 Config 파일이 있으면 `LegacyConfig.h`를 강제 포함해 같은 폴더의 Config를 읽은 뒤 생성된 API 정의를 적용합니다. 기존 Config를 제거하면 이 호환 처리는 자동으로 빠집니다.
+- 기존 `*Config.h` 파일도 소스에서 직접 관리합니다. 두 IDE는 Git으로 관리하는 공용 전달 헤더 `proj/forwarding-headers/_<프로젝트>/<프로젝트>/`를 사용합니다. 공개 여부는 디렉터리에 관계없이 첫 줄의 `// @public`으로 결정합니다.
 - 로컬 빌드 디렉터리와 기존 CMake 전용 도구인 `pp/CMakeSourcesGenerator`는 수집에서 제외합니다.
 
 ## 검증
 
-macOS에서는 PowerShell 7으로 `pwsh -File pg/Test-ProjectGenerator.ps1 -Generator pg/bin/Debug/ProjectGenerator -Xcode`를 실행합니다. 별도 트리에서 전달 헤더 이동, 증분 빌드, Shared에서 Static으로 전환한 뒤 실제 링크 결과를 확인합니다.
+macOS에서는 PowerShell 7으로 `pwsh -File pg/Test-ProjectGenerator.ps1 -Generator pg/bin/Debug/ProjectGenerator -Xcode`를 실행합니다. 별도 트리에서 전달 헤더 이동, 증분 빌드, 공유 라이브러리 링크 결과를 확인합니다.
 
-Windows에서는 PowerShell 7에서 `pwsh -File pg/Test-ProjectGenerator.ps1`을 실행합니다. 아래 명령은 별도의 테스트 트리에서 Shared, 증분 빌드, Static 링크까지 검사합니다. 테스트 산출물은 `pg/obj/tests/`에 남습니다.
+Windows에서는 PowerShell 7에서 `pwsh -File pg/Test-ProjectGenerator.ps1`을 실행합니다. 아래 명령은 별도의 테스트 트리에서 공유 라이브러리 링크와 증분 빌드를 검사합니다. 테스트 산출물은 `pg/obj/tests/`에 남습니다.
 
 ```powershell
 pwsh -File pg/Test-ProjectGenerator.ps1 -MSBuild (Get-Command msbuild.exe).Source

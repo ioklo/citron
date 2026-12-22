@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(NSYMBOL_EXPORTS)
+#if defined(CITRON_NSYMBOL_EXPORTS) || defined(NSYMBOL_EXPORTS)
+    #if defined(_WIN32)
         #define NSYMBOL_API __declspec(dllexport)
     #else
-        #define NSYMBOL_API __declspec(dllimport)
+        #define NSYMBOL_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(NSYMBOL_EXPORTS)
-        #define NSYMBOL_API __attribute__((visibility ("default")))
-    #else
-        #define NSYMBOL_API
-    #endif
+#elif defined(_WIN32)
+    #define NSYMBOL_API __declspec(dllimport)
+#else
+    #define NSYMBOL_API
 #endif

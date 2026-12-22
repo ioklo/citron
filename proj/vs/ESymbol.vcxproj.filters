@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\ESymbol" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\ESymbol\ESymbolConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\ESymbol\EDeclId.cpp" />
     <ClCompile Include="..\..\src\ESymbol\EEnumElemDecl.cpp" />
     <ClCompile Include="..\..\src\ESymbol\EModule.cpp" />
@@ -42,6 +40,7 @@
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructFuncDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EStructVarDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ESymbolConfig.h"><Filter>Public\ESymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\EType.h"><Filter>Public\ESymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeArguments.h"><Filter>Public\ESymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\ESymbol\Public\ESymbol\ETypeDecl.h"><Filter>Public\ESymbol</Filter></ClInclude>

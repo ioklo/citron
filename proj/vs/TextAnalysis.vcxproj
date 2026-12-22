@@ -28,12 +28,10 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_TEXTANALYSIS_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\TextAnalysis;$(ProjectDir)..\..\src\TextAnalysis;$(ProjectDir)..\..\src\TextAnalysis\Public;$(ProjectDir)..\..\src\TextAnalysis\Public\TextAnalysis;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Syntax;$(ProjectDir)include\_TextAnalysis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;$(ProjectDir)generated\TextAnalysis\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\TextAnalysis;$(ProjectDir)..\..\src\TextAnalysis\Public;$(ProjectDir)..\..\src\TextAnalysis\Public\TextAnalysis;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_Syntax;$(ProjectDir)..\forwarding-headers\_TextAnalysis;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\TextAnalysis\TextAnalysisConfig.h" />
     <ClCompile Include="..\..\src\TextAnalysis\Buffer.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\ExpParser.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\Lexer.cpp" />
@@ -44,6 +42,7 @@
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ParserMisc.h" />
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ScriptParser.h" />
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\StmtParser.h" />
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\TextAnalysisConfig.h" />
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\TypeExpParser.h" />
     <ClCompile Include="..\..\src\TextAnalysis\ScriptParser.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\StmtParser.cpp" />

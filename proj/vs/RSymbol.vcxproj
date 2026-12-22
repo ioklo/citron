@@ -26,12 +26,10 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_RSYMBOL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\RSymbol;$(ProjectDir)..\..\src\RSymbol;$(ProjectDir)..\..\src\RSymbol\Public;$(ProjectDir)..\..\src\RSymbol\Public\RSymbol;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\RSymbol;$(ProjectDir)..\..\src\RSymbol\Public;$(ProjectDir)..\..\src\RSymbol\Public\RSymbol;$(ProjectDir)..\forwarding-headers\_ESymbol;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\RSymbol\RSymbolConfig.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\ImplRFuncDeclUsingCommonComponents.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAccessor.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAppliedDecl.h" />
@@ -77,6 +75,7 @@
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructDtorDecl.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructFuncDecl.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructVarDecl.h" />
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RSymbolConfig.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RThisKind.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitDecl.h" />
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitFuncDecl.h" />

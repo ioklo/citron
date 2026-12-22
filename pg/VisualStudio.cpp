@@ -32,12 +32,12 @@ const fs::path vs = "proj/vs";
 
 constexpr auto xml = "<Project xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\n";
 
-void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
+void WriteProject(Outputs& out, const Project& p)
 {
-    auto [refs, packages] = LinkInputs(index, p, shared);
-    set<string> direct(p.dependencies.begin(), p.dependencies.end());
+    set<string> refs(p.dependencies.begin(), p.dependencies.end());
+    auto direct = refs;
     auto type = p.kind == Kind::Program ? "Application" :
-        shared && p.kind == Kind::Library ? "DynamicLibrary" : "StaticLibrary";
+        p.kind == Kind::Library ? "DynamicLibrary" : "StaticLibrary";
     ostringstream project, filters;
     project << xml << R"(  <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
@@ -63,28 +63,22 @@ void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
   <ImportGroup Label="PropertySheets">
     <Import Project="Common.props" />
 )";
-    for (auto& package : packages) project << "    <Import Project=\"" << package << ".props\" />\n";
+    for (auto& package : p.packages) project << "    <Import Project=\"" << package << ".props\" />\n";
     project << "  </ImportGroup>\n  <ItemDefinitionGroup>\n    <ClCompile>\n";
-    if (shared && p.kind == Kind::Library)
+    if (p.kind == Kind::Library)
         project << "      <PreprocessorDefinitions>CITRON_" << Upper(p.name)
             << "_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>\n";
 
     direct.insert(p.name);
     project << "      <AdditionalIncludeDirectories>";
-    if (p.kind == Kind::Library) project << "$(ProjectDir)generated\\" << p.name << ";";
     for (auto& dir : p.directories) project << "$(ProjectDir)" << XmlPath(dir.lexically_relative(vs)) << ";";
-    for (auto& dep : direct) project << "$(ProjectDir)include\\_" << dep << ";";
-    project << "%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>\n";
-    string forced;
     for (auto& dep : direct)
-        if (!index.at(dep)->legacyConfig.empty()) forced += "$(ProjectDir)generated\\" + dep + "\\LegacyConfig.h;";
-    if (!forced.empty())
-        project << "      <ForcedIncludeFiles>" << forced << "%(ForcedIncludeFiles)</ForcedIncludeFiles>\n";
+        project << "$(ProjectDir)" << XmlPath(ForwardingRoot.lexically_relative(vs)) << "\\_" << dep << ";";
+    project << "%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>\n";
     project << "    </ClCompile>\n  </ItemDefinitionGroup>\n";
     filters << xml << "  <ItemGroup>\n";
     for (auto& dir : p.directories)
         if (dir != p.root) filters << "    <Filter Include=\"" << XmlPath(dir.lexically_relative(p.root)) << "\" />\n";
-    if (p.kind == Kind::Library) filters << "    <Filter Include=\"Generated\" />\n";
     filters << "  </ItemGroup>\n  <ItemGroup>\n";
     project << "  <ItemGroup>\n";
     for (auto& file : p.files)
@@ -95,7 +89,7 @@ void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
         if (file.parent_path() == p.root) filters << item << " />\n";
         else
         {
-            auto folder = file == Config(vs, p.name) ? "Generated" : XmlPath(file.parent_path().lexically_relative(p.root));
+            auto folder = XmlPath(file.parent_path().lexically_relative(p.root));
             filters << item << "><Filter>" << folder << "</Filter></" << tag << ">\n";
         }
     }
@@ -114,18 +108,15 @@ void WriteProject(Outputs& out, Project& p, const Index& index, bool shared)
     out.emplace(p.name + ".vcxproj.filters", filters.str());
 }
 
-Outputs GenerateVS(vector<Solution> solutions, bool shared, bool llvm)
+Outputs GenerateVS(span<const Solution> solutions, bool llvm)
 {
     Outputs out;
     set<string> ids;
     for (auto& solution : solutions)
     {
-        Index index;
         for (auto& p : solution.projects)
         {
             if (!ids.insert(Guid(p.name)).second) throw runtime_error("Duplicate GUID: " + p.name);
-            index.emplace(p.name, &p);
-            Headers(vs, out, p, shared);
         }
         ostringstream sln;
         sln << "<Solution>\n  <Configurations>\n    <Platform Name=\"ARM64\" />\n"
@@ -133,7 +124,7 @@ Outputs GenerateVS(vector<Solution> solutions, bool shared, bool llvm)
         string folder;
         for (auto& p : solution.projects)
         {
-            WriteProject(out, p, index, shared);
+            WriteProject(out, p);
             if (folder != p.folder)
             {
                 if (!folder.empty()) sln << "  </Folder>\n";

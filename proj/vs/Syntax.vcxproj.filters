@@ -2,12 +2,11 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\Syntax" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Syntax\SyntaxConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\SFactory.h"><Filter>Public\Syntax</Filter></ClInclude>
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Syntax.h"><Filter>Public\Syntax</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Syntax\Public\Syntax\SyntaxConfig.h"><Filter>Public\Syntax</Filter></ClInclude>
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Syntaxes.g.h"><Filter>Public\Syntax</Filter></ClInclude>
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Tokens.h"><Filter>Public\Syntax</Filter></ClInclude>
     <ClCompile Include="..\..\src\Syntax\SFactory.cpp" />

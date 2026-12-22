@@ -27,12 +27,12 @@ function Test-Link([int]$Expected) {
     if ($LASTEXITCODE -ne $Expected) { throw "Expected $Expected, got $LASTEXITCODE" }
 }
 
-function Test-XcodeLink([int]$Expected, [switch]$Static) {
+function Test-XcodeLink([int]$Expected) {
     & xcodebuild -workspace proj/xcode/Citron.xcworkspace -scheme TestConsole -configuration Debug -quiet
     if ($LASTEXITCODE) { throw 'Xcode fixture build failed' }
     $tool = (Get-Item build/*-osx-debug/bin/TestConsole).FullName
     $linked = (& otool -L $tool) -match 'libSyntax.dylib'
-    if ([bool]$linked -eq [bool]$Static) { throw 'Wrong Xcode linkage' }
+    if (!$linked) { throw 'Wrong Xcode linkage' }
     & $tool
     if ($LASTEXITCODE -ne $Expected) { throw "Expected $Expected, got $LASTEXITCODE" }
 }
@@ -54,6 +54,12 @@ try {
         }
     }
     New-Item -ItemType Directory -Path 'src/Infra/01_A&B', 'src/Infra/02_B' | Out-Null
+    foreach ($name in 'Infra', 'Syntax') {
+        Copy-Item "$PSScriptRoot/../src/$name/Public/$name/$($name)Config.h" "src/$name/"
+    }
+    New-Item -ItemType Directory 'src/Infra/Public/Infra' | Out-Null
+    Set-Content 'src/Infra/Public/Infra/Unmarked.h' '#pragma once'
+    Invoke-Generation -Options '--static' -ExpectedError 'Usage:' | Out-Null
     Set-Content 'src/Infra/01_A&B/A.h' "// @public$([Environment]::NewLine)#pragma once" -Encoding utf8BOM
     Set-Content 'src/Infra/02_B/A.cpp' @'
 #include "Infra/InfraConfig.h"
@@ -76,22 +82,30 @@ INFRA_API int value();
 '@
     Set-Content 'src/Infra/02_B/Private.h' '#pragma once'
     Invoke-Generation
-    $forward = 'proj/vs/include/_Infra/Infra/A.h'
+    $forward = 'proj/forwarding-headers/_Infra/Infra/A.h'
     Assert-Content $forward '01_A&B/A.h'
     Assert-Content 'proj/vs/Infra.vcxproj.filters' '01_A&amp;B'
-    if (Test-Path 'proj/vs/include/_Infra/Infra/Private.h') { throw 'Private header exposed' }
+    if (Test-Path 'proj/forwarding-headers/_Infra/Infra/Private.h') { throw 'Private header exposed' }
     $pbx = 'proj/xcode/Citron.xcodeproj/project.pbxproj'
     $scheme = 'proj/xcode/Citron.xcodeproj/xcshareddata/xcschemes/Citron.xcscheme'
-    $xforward = 'proj/xcode/include/_Infra/Infra/A.h'
+    if (Test-Path 'proj/forwarding-headers/_Infra/Infra/Unmarked.h') { throw 'Public folder bypassed @public' }
+    foreach ($ide in 'vs', 'xcode') {
+        if ((Test-Path "proj/$ide/include") -or (Test-Path "proj/$ide/generated")) { throw 'IDE-specific headers generated' }
+    }
+    Assert-Content 'proj/forwarding-headers/_Infra/Infra/InfraConfig.h' '\.\./src/Infra/InfraConfig\.h'
+    Assert-Content 'proj/vs/Infra.vcxproj' 'DynamicLibrary'
+    Assert-Content 'proj/vs/Infra.vcxproj' 'forwarding-headers\\_Infra'
+    Assert-Content $pbx 'forwarding-headers/_Infra'
+    Assert-Content 'proj/vs/RuntimeLibrary.vcxproj' 'StaticLibrary'
     $fileId = Get-HeaderId
     Assert-Content $pbx 'PBXGroup; name = "Infra"; path = "\.\./\.\./src/Infra"; sourceTree = SOURCE_ROOT'
     Assert-Content $pbx "PBXGroup; path = `"01_A&B`"; sourceTree = `"<group>`"; children = \([^)]*$fileId"
-    Assert-Content $pbx 'name = "InfraConfig\.h"; path = "generated/Infra/InfraConfig\.h"; sourceTree = SOURCE_ROOT'
-    Assert-Content $xforward '01_A&B/A.h'
+    Assert-Content $pbx 'path = "InfraConfig\.h"; sourceTree = "<group>"'
     Assert-Content $pbx 'libInfra.dylib'
     if (Select-String -Path $scheme -Pattern 'QlTranslator') { throw 'LLVM enabled by default' }
     $stamp = (Get-Item $forward).LastWriteTimeUtc
-    if ((Invoke-Generation) -notmatch ', 0 written' -or (Get-Item $forward).LastWriteTimeUtc -ne $stamp) {
+    $again = Invoke-Generation
+    if ([regex]::Matches($again, ', 0 written').Count -ne 3 -or (Get-Item $forward).LastWriteTimeUtc -ne $stamp) {
         throw 'Regeneration changed output'
     }
     if ($Xcode) {
@@ -114,31 +128,17 @@ INFRA_API int value();
     Set-Content "$personal/user.txt" 'personal'
     Set-Content 'proj/xcode/LLVM.local.xcconfig' '// local'
     Move-Item -LiteralPath 'src/Infra/01_A&B/A.h' -Destination 'src/Infra/02_B/A.h'
-    Invoke-Generation -Options '--static','--llvm'
-    Assert-Content $xforward '02_B/A.h'
+    Invoke-Generation -Options '--llvm'
     Assert-Content $scheme 'QlTranslator'
     if ((Get-HeaderId) -ne $fileId) { throw 'Xcode file ID changed on move' }
     Assert-Content $pbx "PBXGroup; path = `"02_B`"; sourceTree = `"<group>`"; children = \([^)]*$fileId"
-    if ($Xcode) {
-        Test-XcodeLink 3 -Static
-        Add-Content 'src/Infra/02_B/A.h' "#undef OFFSET`n#define OFFSET 3"
-        Test-XcodeLink 4 -Static
-    }
     Assert-Content $forward '02_B/A.h'
-    Assert-Content 'proj/vs/Infra.vcxproj' 'StaticLibrary'
-    Assert-Content 'proj/vs/generated/Infra/InfraConfig.h' '(?m)^#define INFRA_API$'
-    Assert-Content 'proj/vs/TestConsole.vcxproj' 'ProjectReference Include="Infra.vcxproj"'
-    if ($MSBuild) {
-        foreach ($name in 'Infra', 'Syntax') {
-            Rename-Item -LiteralPath "build/x64-windows-debug/bin/$name.dll" -NewName "$name.previous"
-        }
-        Test-Link 3
-    }
+    if ($Xcode) { Test-XcodeLink 3 }
+    if ($MSBuild) { Test-Link 3 }
     Set-Content 'src/Infra/02_B/A.h' '#pragma once'
     Invoke-Generation
     Assert-Content "$personal/user.txt" 'personal'
     Assert-Content 'proj/xcode/LLVM.local.xcconfig' 'local'
-    if (Test-Path $xforward) { throw 'Stale Xcode forwarding header' }
     if (Test-Path $forward) { throw 'Stale forwarding header' }
     Assert-Content 'proj/vs/Infra.vcxproj.user' 'personal'
     Assert-Content 'proj/vs/LLVM.local.props' 'local'

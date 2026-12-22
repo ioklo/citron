@@ -26,13 +26,12 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_QEVALUATOR_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\QEvaluator;$(ProjectDir)..\..\src\QEvaluator;$(ProjectDir)..\..\src\QEvaluator\Public;$(ProjectDir)..\..\src\QEvaluator\Public\QEvaluator;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Logging;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_QEvaluator;$(ProjectDir)include\_QIR;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Logging\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\QEvaluator\LegacyConfig.h;$(ProjectDir)generated\QIR\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\QEvaluator;$(ProjectDir)..\..\src\QEvaluator\Public;$(ProjectDir)..\..\src\QEvaluator\Public\QEvaluator;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_Logging;$(ProjectDir)..\forwarding-headers\_NSymbol;$(ProjectDir)..\forwarding-headers\_QEvaluator;$(ProjectDir)..\forwarding-headers\_QIR;$(ProjectDir)..\forwarding-headers\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\QEvaluator\QEvaluatorConfig.h" />
     <ClInclude Include="..\..\src\QEvaluator\Public\QEvaluator\QEvaluation.h" />
+    <ClInclude Include="..\..\src\QEvaluator\Public\QEvaluator\QEvaluatorConfig.h" />
     <ClCompile Include="..\..\src\QEvaluator\QEvaluation.cpp" />
   </ItemGroup>
   <ItemGroup>

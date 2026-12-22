@@ -26,12 +26,10 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_MIR_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\MIR;$(ProjectDir)..\..\src\MIR;$(ProjectDir)..\..\src\MIR\Public;$(ProjectDir)..\..\src\MIR\Public\MIR;$(ProjectDir)include\_ESymbol;$(ProjectDir)include\_Infra;$(ProjectDir)include\_MIR;$(ProjectDir)include\_NSymbol;$(ProjectDir)include\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\ESymbol\LegacyConfig.h;$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\MIR\LegacyConfig.h;$(ProjectDir)generated\NSymbol\LegacyConfig.h;$(ProjectDir)generated\RSymbol\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\MIR;$(ProjectDir)..\..\src\MIR\Public;$(ProjectDir)..\..\src\MIR\Public\MIR;$(ProjectDir)..\forwarding-headers\_ESymbol;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_MIR;$(ProjectDir)..\forwarding-headers\_NSymbol;$(ProjectDir)..\forwarding-headers\_RSymbol;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\MIR\MIRConfig.h" />
     <ClCompile Include="..\..\src\MIR\MCallable.cpp" />
     <ClCompile Include="..\..\src\MIR\MCreate.cpp" />
     <ClCompile Include="..\..\src\MIR\MData.cpp" />
@@ -52,6 +50,7 @@
     <ClInclude Include="..\..\src\MIR\Public\MIR\MExpVisitor.g.h" />
     <ClInclude Include="..\..\src\MIR\Public\MIR\MFactory.h" />
     <ClInclude Include="..\..\src\MIR\Public\MIR\MFuncBody.h" />
+    <ClInclude Include="..\..\src\MIR\Public\MIR\MIRConfig.h" />
     <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExp.h" />
     <ClInclude Include="..\..\src\MIR\Public\MIR\MInitExpVisitor.g.h" />
     <ClInclude Include="..\..\src\MIR\Public\MIR\MLoc.h" />

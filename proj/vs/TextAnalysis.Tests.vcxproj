@@ -26,8 +26,7 @@
   </ImportGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\TextAnalysis.Tests;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Syntax;$(ProjectDir)include\_TextAnalysis;$(ProjectDir)include\_TextAnalysis.Tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;$(ProjectDir)generated\TextAnalysis\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\TextAnalysis.Tests;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_Syntax;$(ProjectDir)..\forwarding-headers\_TextAnalysis;$(ProjectDir)..\forwarding-headers\_TextAnalysis.Tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>

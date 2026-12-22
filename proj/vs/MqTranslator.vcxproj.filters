@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\MqTranslator" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\MqTranslator\MqTranslatorConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\MqTranslator\CommonQInstsTranslation.cpp" />
     <ClInclude Include="..\..\src\MqTranslator\CommonQInstsTranslation.h" />
     <ClCompile Include="..\..\src\MqTranslator\MCreateToQInsts.cpp" />
@@ -45,5 +43,6 @@
     <ClInclude Include="..\..\src\MqTranslator\MqTranslationContexts.h" />
     <ClCompile Include="..\..\src\MqTranslator\MqTranslator.cpp" />
     <ClInclude Include="..\..\src\MqTranslator\Public\MqTranslator\MqTranslator.h"><Filter>Public\MqTranslator</Filter></ClInclude>
+    <ClInclude Include="..\..\src\MqTranslator\Public\MqTranslator\MqTranslatorConfig.h"><Filter>Public\MqTranslator</Filter></ClInclude>
   </ItemGroup>
 </Project>

@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\Infra" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Infra\InfraConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\Infra\Json.cpp" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrSizedRange.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrView.h"><Filter>Public\Infra</Filter></ClInclude>
@@ -18,6 +16,7 @@
     <ClInclude Include="..\..\src\Infra\Public\Infra\Hash.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\IWriter.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\Indirect.h"><Filter>Public\Infra</Filter></ClInclude>
+    <ClInclude Include="..\..\src\Infra\Public\Infra\InfraConfig.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\Json.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\Ptr.h"><Filter>Public\Infra</Filter></ClInclude>
     <ClInclude Include="..\..\src\Infra\Public\Infra\Ref.h"><Filter>Public\Infra</Filter></ClInclude>

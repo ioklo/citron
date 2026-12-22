@@ -62,74 +62,17 @@ string HashId(string key)
     return format("{:016x}", n);
 }
 
-fs::path Config(const fs::path& root, string name)
-{
-    return root / "generated" / name / (name + "Config.h");
-}
-
-void Headers(const fs::path& root, Outputs& out, Project& p, bool shared)
-{
-    if (p.kind == Kind::Library)
-    {
-        auto api = Upper(p.name) + "_API";
-        auto exports = "CITRON_" + Upper(p.name) + "_EXPORTS";
-        string body = "// @public\n#pragma once\n\n";
-        if (!shared) body += "#define " + api + "\n";
-        else body += format(
-            "#if defined(_WIN32)\n"
-            "#  if defined({0})\n#    define {1} __declspec(dllexport)\n"
-            "#  else\n#    define {1} __declspec(dllimport)\n#  endif\n"
-            "#elif defined({0})\n#  define {1} __attribute__((visibility(\"default\")))\n"
-            "#else\n#  define {1}\n#endif\n", exports, api);
-        auto config = Config(root, p.name);
-        out.emplace(config.lexically_relative(root), body);
-        p.publicHeaders.insert(config);
-        p.files.insert(config);
-
-        // Existing quoted includes still find a sibling Config.h first. Consume
-        // its #pragma once before applying the generated definition via forced inclusion.
-        if (!p.legacyConfig.empty())
-        {
-            auto shim = config.parent_path() / "LegacyConfig.h";
-            out.emplace(shim.lexically_relative(root), format(
-                "#pragma once\n#include \"{}\"\n#undef {}\n#include \"{}\"\n",
-                p.legacyConfig.lexically_relative(shim.parent_path()).generic_string(), api, config.filename().string()));
-        }
-    }
-    for (auto& header : p.publicHeaders)
-    {
-        auto dir = root / "include" / ("_" + p.name) / p.name;
-        out.emplace((dir / header.filename()).lexically_relative(root),
-            "#include \"" + Utf8(header.lexically_relative(dir)) + "\"\n");
-    }
-}
-
-void Dependencies(const Index& index, Project& p, set<string>& names, set<string>& visiting)
+void CheckDependencies(const Index& index, const Project& p, set<string>& names, set<string>& visiting)
 {
     if (!visiting.insert(p.name).second) throw runtime_error("Dependency cycle: " + p.name);
     for (auto& dep : p.dependencies)
     {
         if (names.contains(dep)) continue;
         if (!index.contains(dep)) throw runtime_error("Unknown dependency: " + dep);
-        Dependencies(index, *index.at(dep), names, visiting);
+        CheckDependencies(index, *index.at(dep), names, visiting);
         names.insert(dep);
     }
     visiting.erase(p.name);
-}
-
-Links LinkInputs(const Index& index, Project& p, bool shared)
-{
-    set<string> deps, visiting;
-    Dependencies(index, p, deps, visiting);
-    set<string> direct(p.dependencies.begin(), p.dependencies.end());
-    auto refs = !shared && p.kind == Kind::Program ? deps : direct;
-    auto packages = p.packages;
-    if (!shared && p.kind == Kind::Program)
-        for (auto& ref : refs)
-            for (auto& package : index.at(ref)->packages)
-                if (ranges::find(packages, package) == packages.end()) packages.push_back(package);
-
-    return {refs, packages};
 }
 
 bool IsPublic(const fs::path& file)
@@ -154,7 +97,6 @@ void Collect(Project& p)
 {
     map<string, fs::path> names;
     p.directories.insert(p.root);
-    auto legacy = p.root / "Public" / p.name;
     for (fs::recursive_directory_iterator it(p.root), end; it != end; ++it)
     {
         auto path = it->path();
@@ -169,17 +111,11 @@ void Collect(Project& p)
         auto [prev, inserted] = names.emplace(Upper(Utf8(path.filename())), path);
         if (!inserted) throw runtime_error("Duplicate filename: " + prev->second.string() + " and " + path.string());
 
-        if (p.kind == Kind::Library && path.filename() == p.name + "Config.h")
-        {
-            if (path.parent_path() != legacy) throw runtime_error("Generated Config conflict: " + path.string());
-            p.legacyConfig = path;
-            continue;
-        }
         p.files.insert(path);
         for (auto dir = path.parent_path(); dir != p.root; dir = dir.parent_path())
             p.directories.insert(dir);
         // Temporary compatibility for the pre-@public layout.
-        if (ext != ".CPP" && (path.parent_path() == legacy || IsPublic(path)))
+        if (ext != ".CPP" && IsPublic(path))
             p.publicHeaders.insert(path);
     }
 }
@@ -196,6 +132,12 @@ void Scan(Solution& solution)
             parents.insert(dir);
         Collect(p);
     }
+    Index index;
+    for (auto& p : solution.projects) index.emplace(p.name, &p);
+    set<string> checked, visiting;
+    for (auto& p : solution.projects)
+        CheckDependencies(index, p, checked, visiting);
+
     for (auto& dir : parents)
         for (auto& item : fs::directory_iterator(dir))
         {
@@ -233,7 +175,11 @@ void Save(const fs::path& root, Outputs& outputs)
             auto ext = Upper(Utf8(path.extension()));
             bool project = !path.has_parent_path() &&
                 (ext == ".VCXPROJ" || ext == ".SLNX" || line.ends_with(".vcxproj.filters"));
-            bool header = (line.starts_with("include/") || line.starts_with("generated/")) &&
+            // Old IDE manifests also own the former per-IDE headers.
+            bool headerPath = root == ForwardingRoot
+                ? line.starts_with("_")
+                : line.starts_with("include/") || line.starts_with("generated/");
+            bool header = headerPath &&
                 (ext == ".H" || ext == ".HPP");
             auto parent = path.parent_path();
             bool xcode = (parent.extension() == ".xcworkspace" && path.filename() == "contents.xcworkspacedata") ||
@@ -266,19 +212,20 @@ int main(int argc, char** argv)
 try
 {
     using namespace pg;
-    bool shared = true, llvm = false;
+    bool llvm = false;
     for (int i = 1; i < argc; ++i)
     {
         std::string_view arg(argv[i]);
-        if (arg == "--static") shared = false;
-        else if (arg == "--llvm") llvm = true;
-        else throw std::runtime_error("Usage: ProjectGenerator [--static] [--llvm]");
+        if (arg == "--llvm") llvm = true;
+        else throw std::runtime_error("Usage: ProjectGenerator [--llvm]");
     }
     if (!fs::exists("src") && fs::exists("../pg/ProjectGenerator.vcxproj")) fs::current_path("..");
     auto solutions = Projects();
     for (auto& solution : solutions) Scan(solution);
-    auto outputs = GenerateVS(solutions, shared, llvm);
-    auto xcode = GenerateXcode(solutions, shared, llvm);
+    auto headers = GenerateForwardingHeaders(solutions);
+    auto outputs = GenerateVS(solutions, llvm);
+    auto xcode = GenerateXcode(solutions, llvm);
+    Save(ForwardingRoot, headers);
     Save("proj/vs", outputs);
     Save("proj/xcode", xcode);
 }

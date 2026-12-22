@@ -26,12 +26,10 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_INFRA_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\Infra;$(ProjectDir)..\..\src\Infra;$(ProjectDir)..\..\src\Infra\Public;$(ProjectDir)..\..\src\Infra\Public\Infra;$(ProjectDir)include\_Infra;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\Infra;$(ProjectDir)..\..\src\Infra\Public;$(ProjectDir)..\..\src\Infra\Public\Infra;$(ProjectDir)..\forwarding-headers\_Infra;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Infra\InfraConfig.h" />
     <ClCompile Include="..\..\src\Infra\Json.cpp" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrSizedRange.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\AnyPtrView.h" />
@@ -44,6 +42,7 @@
     <ClInclude Include="..\..\src\Infra\Public\Infra\Hash.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\IWriter.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\Indirect.h" />
+    <ClInclude Include="..\..\src\Infra\Public\Infra\InfraConfig.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\Json.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\Ptr.h" />
     <ClInclude Include="..\..\src\Infra\Public\Infra\Ref.h" />

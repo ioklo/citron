@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\SmTranslator" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\SmTranslator\SmTranslatorConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\SmTranslator\BinOpQueryService.cpp" />
     <ClInclude Include="..\..\src\SmTranslator\BinOpQueryService.h" />
     <ClCompile Include="..\..\src\SmTranslator\CommonTranslation.cpp" />
@@ -43,6 +41,7 @@
     <ClCompile Include="..\..\src\SmTranslator\ModuleDecls.cpp" />
     <ClInclude Include="..\..\src\SmTranslator\ModuleDecls.h" />
     <ClInclude Include="..\..\src\SmTranslator\Public\SmTranslator\SmTranslator.h"><Filter>Public\SmTranslator</Filter></ClInclude>
+    <ClInclude Include="..\..\src\SmTranslator\Public\SmTranslator\SmTranslatorConfig.h"><Filter>Public\SmTranslator</Filter></ClInclude>
     <ClCompile Include="..\..\src\SmTranslator\RFuncAndRArgsToMExpTranslation.cpp" />
     <ClInclude Include="..\..\src\SmTranslator\RFuncAndRArgsToMExpTranslation.h" />
     <ClCompile Include="..\..\src\SmTranslator\ReExp.cpp" />

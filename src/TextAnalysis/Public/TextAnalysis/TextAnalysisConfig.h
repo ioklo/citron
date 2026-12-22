@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(TEXTANALYSIS_EXPORTS)
+#if defined(CITRON_TEXTANALYSIS_EXPORTS) || defined(TEXTANALYSIS_EXPORTS)
+    #if defined(_WIN32)
         #define TEXTANALYSIS_API __declspec(dllexport)
     #else
-        #define TEXTANALYSIS_API __declspec(dllimport)
+        #define TEXTANALYSIS_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(TEXTANALYSIS_EXPORTS)
-        #define TEXTANALYSIS_API __attribute__((visibility ("default")))
-    #else
-        #define TEXTANALYSIS_API
-    #endif
+#elif defined(_WIN32)
+    #define TEXTANALYSIS_API __declspec(dllimport)
+#else
+    #define TEXTANALYSIS_API
 #endif

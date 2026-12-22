@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(BUILDER_EXPORT)
+#if defined(CITRON_BUILDER_EXPORTS) || defined(BUILDER_EXPORTS) || defined(BUILDER_EXPORT)
+    #if defined(_WIN32)
         #define BUILDER_API __declspec(dllexport)
     #else
-        #define BUILDER_API __declspec(dllimport)
+        #define BUILDER_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(BUILDER_EXPORT)
-        #define BUILDER_API __attribute__((visibility ("default")))
-    #else
-        #define BUILDER_API
-    #endif
+#elif defined(_WIN32)
+    #define BUILDER_API __declspec(dllimport)
+#else
+    #define BUILDER_API
 #endif

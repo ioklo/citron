@@ -1,16 +1,14 @@
 // @public
 #pragma once
 
-#if defined(_MSC_VER)
-    #if defined(QIR_EXPORTS)
+#if defined(CITRON_QIR_EXPORTS) || defined(QIR_EXPORTS)
+    #if defined(_WIN32)
         #define QIR_API __declspec(dllexport)
     #else
-        #define QIR_API __declspec(dllimport)
+        #define QIR_API __attribute__((visibility("default")))
     #endif
-#elif defined(__GNUC__) || defined(__clang__)
-    #if defined(QIR_EXPORTS)
-        #define QIR_API __attribute__((visibility ("default")))
-    #else
-        #define QIR_API
-    #endif
+#elif defined(_WIN32)
+    #define QIR_API __declspec(dllimport)
+#else
+    #define QIR_API
 #endif

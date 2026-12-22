@@ -42,7 +42,6 @@ string Scheme(string entries, string runnable = {}, bool passRoot = false)
 struct Writer
 {
     string solution;
-    bool shared;
     Index index;
     map<string, string> keys;
     ostringstream objects;
@@ -76,7 +75,7 @@ struct Writer
             "buildConfigurations = (" + configs + "); defaultConfigurationName = Debug;");
     }
 
-    string Sources(Project& p)
+    string Sources(const Project& p)
     {
         string sources;
         auto group = [&](const fs::path& dir) {
@@ -90,13 +89,10 @@ struct Writer
             auto filename = Utf8(file.filename());
             auto key = p.name + "/" + filename;
             bool cpp = Upper(Utf8(file.extension())) == ".CPP";
-            bool generated = file == Config(root, p.name);
-            auto location = generated
-                ? "name = " + Quote(filename) + "; path = " + Quote(Utf8(file.lexically_relative(root))) + "; sourceTree = SOURCE_ROOT;"
-                : "path = " + Quote(filename) + "; sourceTree = \"<group>\";";
+            auto location = "path = " + Quote(filename) + "; sourceTree = \"<group>\";";
             auto ref = Add("PBXFileReference", key, format(
                 "lastKnownFileType = sourcecode.cpp.{}; {}", cpp ? "cpp" : "h", location));
-            auto parent = generated ? p.name : group(file.parent_path());
+            auto parent = group(file.parent_path());
             children[parent] += ref + ",";
             if (cpp)
                 sources += Add("PBXBuildFile", "Sources/" + key, "fileRef = " + ref + ";") + ",";
@@ -104,48 +100,37 @@ struct Writer
         return Add("PBXSourcesBuildPhase", p.name, "files = (" + sources + ");");
     }
 
-    string Settings(Project& p, const Links& links)
+    string Settings(const Project& p)
     {
         string paths, flags = "$(inherited)", linker = "$(inherited)";
-        if (p.kind == Kind::Library) paths += Quote("$(SRCROOT)/generated/" + p.name) + ",";
         for (auto& dir : p.directories)
             paths += Quote("$(SRCROOT)/" + Utf8(dir.lexically_relative(root))) + ",";
         auto direct = p.dependencies;
         direct.push_back(p.name);
         for (auto& name : direct)
-        {
-            paths += Quote("$(SRCROOT)/include/_" + name) + ",";
-            if (!index.at(name)->legacyConfig.empty())
-                flags += " -include \"$(SRCROOT)/generated/" + name + "/LegacyConfig.h\"";
-        }
+            paths += Quote("$(SRCROOT)/" + Utf8(ForwardingRoot.lexically_relative(root)) + "/_" + name) + ",";
         for (auto& package : p.packages)
         {
             paths += Quote("$(" + package + "_HEADERS)") + ",";
             flags += " $(" + package + "_FLAGS)";
         }
-        // Xcode turns libFoo.a in Frameworks into -lFoo, which can pick up
-        // a previous shared build in the same products directory.
-        if (!shared && p.kind == Kind::Program)
-            for (auto& name : links.projects)
-                linker += " \"$(BUILT_PRODUCTS_DIR)/lib" + name + ".a\"";
-        for (auto& package : links.packages)
+        for (auto& package : p.packages)
             linker += " $(" + package + "_LINK)";
         string settings = "HEADER_SEARCH_PATHS = (" + paths + "); OTHER_CPLUSPLUSFLAGS = " +
             Quote(flags) + "; OTHER_LDFLAGS = " + Quote(linker) + ";";
         if (p.kind != Kind::Program) settings += " EXECUTABLE_PREFIX = lib;";
-        if (shared && p.kind == Kind::Library)
+        if (p.kind == Kind::Library)
             settings += " GCC_PREPROCESSOR_DEFINITIONS = (\"$(inherited)\", CITRON_" + Upper(p.name) + "_EXPORTS,);";
         return settings;
     }
 
-    void Target(Outputs& out, Project& p, bool llvm)
+    void Target(Outputs& out, const Project& p, bool llvm)
     {
         if (!p.folder.empty() && !children.contains(p.folder))
             children[""] += Id("PBXGroup/" + p.folder) + ",";
         children[p.folder] += Id("PBXGroup/" + p.name) + ",";
-        auto links = LinkInputs(index, p, shared);
         bool program = p.kind == Kind::Program;
-        bool dylib = shared && p.kind == Kind::Library;
+        bool dylib = p.kind == Kind::Library;
         auto product = program ? p.name : "lib" + p.name + (dylib ? ".dylib" : ".a");
         auto type = program ? "tool" : dylib ? "library.dynamic" : "library.static";
         auto fileType = program ? "compiled.mach-o.executable" : dylib ? "compiled.mach-o.dylib" : "archive.ar";
@@ -157,13 +142,13 @@ struct Writer
         for (auto& name : p.dependencies)
             deps += Add("PBXTargetDependency", p.name + "/" + name,
                 "target = " + Id("PBXNativeTarget/" + name) + ";") + ",";
-        if (shared && (program || dylib))
-            for (auto& name : links.projects)
+        if (program || dylib)
+            for (auto& name : p.dependencies)
                 libraries += Add("PBXBuildFile", "Frameworks/" + p.name + "/" + name,
                     "fileRef = " + Id("PBXFileReference/product/" + name) + ";") + ",";
         auto sources = Sources(p);
         auto frameworks = Add("PBXFrameworksBuildPhase", p.name, "files = (" + libraries + ");");
-        auto configs = Configurations(p.name, Settings(p, links));
+        auto configs = Configurations(p.name, Settings(p));
         auto target = Add("PBXNativeTarget", p.name, format(
             "name = {0}; productName = {0}; productReference = {1}; productType = \"com.apple.product-type.{2}\"; "
             "buildConfigurationList = {3}; buildPhases = ({4},{5},); dependencies = ({6});",
@@ -213,18 +198,14 @@ struct Writer
 };
 }
 
-Outputs GenerateXcode(vector<Solution> solutions, bool shared, bool llvm)
+Outputs GenerateXcode(span<const Solution> solutions, bool llvm)
 {
     Outputs out;
     string workspace = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Workspace version=\"1.0\">\n";
     for (auto& solution : solutions)
     {
-        Writer writer{solution.name, shared};
-        for (auto& p : solution.projects)
-        {
-            writer.index.emplace(p.name, &p);
-            Headers(root, out, p, shared);
-        }
+        Writer writer{solution.name};
+        for (auto& p : solution.projects) writer.index.emplace(p.name, &p);
         for (auto& p : solution.projects) writer.Target(out, p, llvm);
         writer.Finish(out);
         workspace += "  <FileRef location=\"group:" + solution.name + ".xcodeproj\"/>\n";

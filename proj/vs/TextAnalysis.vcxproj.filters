@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\TextAnalysis" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\TextAnalysis\TextAnalysisConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClCompile Include="..\..\src\TextAnalysis\Buffer.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\ExpParser.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\Lexer.cpp" />
@@ -16,6 +14,7 @@
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ParserMisc.h"><Filter>Public\TextAnalysis</Filter></ClInclude>
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\ScriptParser.h"><Filter>Public\TextAnalysis</Filter></ClInclude>
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\StmtParser.h"><Filter>Public\TextAnalysis</Filter></ClInclude>
+    <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\TextAnalysisConfig.h"><Filter>Public\TextAnalysis</Filter></ClInclude>
     <ClInclude Include="..\..\src\TextAnalysis\Public\TextAnalysis\TypeExpParser.h"><Filter>Public\TextAnalysis</Filter></ClInclude>
     <ClCompile Include="..\..\src\TextAnalysis\ScriptParser.cpp" />
     <ClCompile Include="..\..\src\TextAnalysis\StmtParser.cpp" />

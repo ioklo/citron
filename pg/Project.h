@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <map>
 #include <set>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -23,7 +24,6 @@ struct Project
     std::set<fs::path> directories;
     std::set<fs::path> files;
     std::set<fs::path> publicHeaders;
-    fs::path legacyConfig;
 };
 
 struct Solution
@@ -41,18 +41,12 @@ inline std::string Utf8(const fs::path& path)
     return {bytes.begin(), bytes.end()};
 }
 
-std::string Upper(std::string s);
-using Index = std::map<std::string, Project*>;
-struct Links
-{
-    std::set<std::string> projects;
-    std::vector<std::string> packages;
-};
+using Index = std::map<std::string, const Project*>;
+inline const fs::path ForwardingRoot = "proj/forwarding-headers";
 
+std::string Upper(std::string s);
 std::string HashId(std::string key);
-fs::path Config(const fs::path& root, std::string name);
-void Headers(const fs::path& root, Outputs& out, Project& p, bool shared);
-Links LinkInputs(const Index& index, Project& p, bool shared);
-Outputs GenerateVS(std::vector<Solution> solutions, bool shared, bool llvm);
-Outputs GenerateXcode(std::vector<Solution> solutions, bool shared, bool llvm);
+Outputs GenerateForwardingHeaders(std::span<const Solution> solutions);
+Outputs GenerateVS(std::span<const Solution> solutions, bool llvm);
+Outputs GenerateXcode(std::span<const Solution> solutions, bool llvm);
 }

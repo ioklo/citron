@@ -26,14 +26,13 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_SYNTAX_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\Syntax;$(ProjectDir)..\..\src\Syntax;$(ProjectDir)..\..\src\Syntax\Public;$(ProjectDir)..\..\src\Syntax\Public\Syntax;$(ProjectDir)include\_Infra;$(ProjectDir)include\_Syntax;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Infra\LegacyConfig.h;$(ProjectDir)generated\Syntax\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\Syntax;$(ProjectDir)..\..\src\Syntax\Public;$(ProjectDir)..\..\src\Syntax\Public\Syntax;$(ProjectDir)..\forwarding-headers\_Infra;$(ProjectDir)..\forwarding-headers\_Syntax;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Syntax\SyntaxConfig.h" />
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\SFactory.h" />
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Syntax.h" />
+    <ClInclude Include="..\..\src\Syntax\Public\Syntax\SyntaxConfig.h" />
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Syntaxes.g.h" />
     <ClInclude Include="..\..\src\Syntax\Public\Syntax\Tokens.h" />
     <ClCompile Include="..\..\src\Syntax\SFactory.cpp" />

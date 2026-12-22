@@ -26,16 +26,15 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_LOGGING_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\Logging;$(ProjectDir)..\..\src\Logging;$(ProjectDir)..\..\src\Logging\Public;$(ProjectDir)..\..\src\Logging\Public\Logging;$(ProjectDir)include\_Logging;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Logging\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\Logging;$(ProjectDir)..\..\src\Logging\Public;$(ProjectDir)..\..\src\Logging\Public\Logging;$(ProjectDir)..\forwarding-headers\_Logging;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Logging\LoggingConfig.h" />
     <ClCompile Include="..\..\src\Logging\Diag.cpp" />
     <ClCompile Include="..\..\src\Logging\Logger.cpp" />
     <ClInclude Include="..\..\src\Logging\Public\Logging\Diag.h" />
     <ClInclude Include="..\..\src\Logging\Public\Logging\Logger.h" />
+    <ClInclude Include="..\..\src\Logging\Public\Logging\LoggingConfig.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

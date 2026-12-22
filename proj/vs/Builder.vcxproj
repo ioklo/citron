@@ -26,14 +26,13 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>CITRON_BUILDER_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)generated\Builder;$(ProjectDir)..\..\src\Builder;$(ProjectDir)..\..\src\Builder\Public;$(ProjectDir)..\..\src\Builder\Public\Builder;$(ProjectDir)include\_Builder;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ForcedIncludeFiles>$(ProjectDir)generated\Builder\LegacyConfig.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\src\Builder;$(ProjectDir)..\..\src\Builder\Public;$(ProjectDir)..\..\src\Builder\Public\Builder;$(ProjectDir)..\forwarding-headers\_Builder;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="generated\Builder\BuilderConfig.h" />
     <ClCompile Include="..\..\src\Builder\Builder.cpp" />
     <ClInclude Include="..\..\src\Builder\Public\Builder\Builder.h" />
+    <ClInclude Include="..\..\src\Builder\Public\Builder\BuilderConfig.h" />
     <ClInclude Include="..\..\src\Builder\Public\Builder\IFileSystem.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -2,10 +2,8 @@
   <ItemGroup>
     <Filter Include="Public" />
     <Filter Include="Public\RSymbol" />
-    <Filter Include="Generated" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generated\RSymbol\RSymbolConfig.h"><Filter>Generated</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\ImplRFuncDeclUsingCommonComponents.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAccessor.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RAppliedDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
@@ -51,6 +49,7 @@
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructDtorDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructFuncDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RStructVarDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
+    <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RSymbolConfig.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RThisKind.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
     <ClInclude Include="..\..\src\RSymbol\Public\RSymbol\RTraitFuncDecl.h"><Filter>Public\RSymbol</Filter></ClInclude>
