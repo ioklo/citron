@@ -1,15 +1,15 @@
 # Current Agenda
 
 ## Topic
-Citron의 macOS/Xcode 및 Windows/Visual Studio 프로젝트 생성
+Visual Studio 프로젝트를 기준으로 Mac용 Xcode 프로젝트 생성 (2026-12-22)
 
 ## Current Direction
-- 2026-12-21 · VS 생성기 1차 구현과 공개 헤더 181개 이행 완료. 기존·신규 VS 경로에서 기존에 빌드되던 Citron 16개 프로젝트와 TextAnalysis.Tests 130개를 확인했다.
-- 2026-12-21 · Mac Xcode 생성기 1차 구현 완료. 기존 소스 배치와 VS·CMake를 유지했다. Apple Silicon에서 동일한 16개 타깃과 CitronPP 3개를 빌드하고 TextAnalysis.Tests를 Debug Shared·Static, Release Shared로 각각 130개 통과했다. [Mac 결과와 남은 검증](notes/2026-12-21-project-generator-xcode.md)
-- **다음 작업은 Windows에서 두 IDE 재생성 결과 비교와 x64 Debug 검증이다.** [Windows 인수인계 및 실행 명령](notes/2026-12-21-project-generator-windows-handoff.md) 참고.
+- [XcodeProjGenerator 설계와 이행 순서 1~12](wiki/process/project-generator.md) 확정. 구현 전이다. 기존 VS 파일과 필터를 직접 관리한다. Mac에서는 PowerShell 7의 `task/generate-xcode.ps1` 또는 직접 관리하는 생성기 프로젝트로 두 Xcode 프로젝트를 갱신한다.
+- **다음 작업은 루트 vcpkg baseline 갱신과 pugixml 추가다.** 이후 VS 설정 이식 → 공개 헤더 복원 → 생성기 구현 → 양쪽 플랫폼 검증 → 구 경로 제거 → 문서와 Git 제외 규칙 정리 순으로 진행한다.
+- [직전 구현과 검증 기록](notes/2026-12-22-project-generator-before-xcode-only.md) 참고. 현재 `pg/`, `proj/`와 CMake는 이행 중 유지한다. 기존 VS 프로젝트 삭제와 필터 기반 물리적 파일 재배치는 진행하지 않는다.
 
 ## Open Questions
-- Windows에서 새 생성기로 두 IDE 출력 일치와 MSBuild를 재확인한다. 양쪽 IDE 정의로 이동, 실제 LLVM 선택 빌드, Intel 빌드는 미검증이다. 기존 필터 기반 파일 재배치와 호환 코드 제거 시점은 검증 후 결정한다. 설치 절차와 XCTest 어댑터는 후속 작업이다.
+- baseline 변경에 따른 패키지 버전과 빌드 영향, 조합용 xcconfig의 세부 출력 위치, 실제 Mac 최초 생성과 재실행을 검증해야 한다.
 
 ## Previous Topic
 SmTranslator Phase Task 배치 기준과 선언 완성 경계 (2026-12-02)
