@@ -1,8 +1,7 @@
-// @public
 #pragma once
-#include "Infra/InfraConfig.h"
+#include "InfraConfig.h"
 #include <sstream>
-#include "Infra/IWriter.h"
+#include "IWriter.h"
 
 namespace Citron {
 

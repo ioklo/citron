@@ -1,10 +1,9 @@
-// @public
 #pragma once
-#include "ESymbol/ESymbolConfig.h"
+#include "ESymbolConfig.h"
 
 #include <string>
 
-#include "ESymbol/EIdentifier.h"
+#include "EIdentifier.h"
 
 namespace Citron {
 

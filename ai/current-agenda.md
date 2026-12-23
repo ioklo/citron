@@ -4,12 +4,13 @@
 Visual Studio 프로젝트를 기준으로 Mac용 Xcode 프로젝트 생성 (2026-12-22)
 
 ## Current Direction
-- [XcodeProjGenerator 설계와 이행 순서 1~12](wiki/process/project-generator.md) 확정. 구현 전이다. 기존 VS 파일과 필터를 직접 관리한다. Mac에서는 PowerShell 7의 `task/generate-xcode.ps1` 또는 직접 관리하는 생성기 프로젝트로 두 Xcode 프로젝트를 갱신한다.
-- **다음 작업은 루트 vcpkg baseline 갱신과 pugixml 추가다.** 이후 VS 설정 이식 → 공개 헤더 복원 → 생성기 구현 → 양쪽 플랫폼 검증 → 구 경로 제거 → 문서와 Git 제외 규칙 정리 순으로 진행한다.
-- [직전 구현과 검증 기록](notes/2026-12-22-project-generator-before-xcode-only.md) 참고. 현재 `pg/`, `proj/`와 CMake는 이행 중 유지한다. 기존 VS 프로젝트 삭제와 필터 기반 물리적 파일 재배치는 진행하지 않는다.
+- [XcodeProjGenerator 설계와 이행 순서](wiki/process/project-generator.md)의 1~4단계를 구현했다. Windows에서는 기존 VS 파일과 필터를 직접 관리한다. VS는 루트 vcpkg를 자동 설치하고 프로젝트 생성 없이 빌드한다. Xcode는 Mac에 설치한 vcpkg의 .a 목록을 생성 시 수집한다.
+- **다음은 5단계 Mac 검증이다.** [Windows 결과와 Mac 검증 절차](notes/2026-12-22-xcode-proj-generator-handoff.md)를 따른다. PowerShell 7 스크립트와 전용 Xcode 프로젝트에서 각각 생성하고 양쪽 솔루션의 기존 성공 대상을 확인한다.
+- Mac 검증 후 6~7단계에서 구 `pg/`, `proj/`, CMake 및 중복 설정을 제거하고 문서를 마무리한다. 기존 VS 프로젝트와 필터, 소스 배치를 유지한다.
 
 ## Open Questions
-- baseline 변경에 따른 패키지 버전과 빌드 영향, 조합용 xcconfig의 세부 출력 위치, 실제 Mac 최초 생성과 재실행을 검증해야 한다.
+- Mac 최초 빌드, 생성 후 재실행, Cmd+R 실행, 패키지 링크와 실행 경로는 아직 실기 검증이 필요하다.
+- Mac 환경에서 pkg-config를 이용한 정적 라이브러리 링크 설정을 검토한다. 현재 구현은 .a 자동 수집 방식이다.
 
 ## Previous Topic
 SmTranslator Phase Task 배치 기준과 선언 완성 경계 (2026-12-02)

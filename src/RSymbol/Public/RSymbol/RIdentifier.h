@@ -1,9 +1,8 @@
-// @public
 #pragma once
 #include <vector>
 #include <string>
 #include "Infra/Hash.h"
-#include "RSymbol/RNames.h"
+#include "RNames.h"
 
 namespace Citron {
 

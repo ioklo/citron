@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 namespace Citron

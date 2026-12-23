@@ -1,11 +1,10 @@
-// @public
 #pragma once
-#include "RSymbol/RSymbolConfig.h"
+#include "RSymbolConfig.h"
 
 #include <span>
 
-#include "RSymbol/RFuncParameter.h"
-#include "RSymbol/RThisKind.h"
+#include "RFuncParameter.h"
+#include "RThisKind.h"
 
 namespace Citron {
 
@@ -46,4 +45,4 @@ public:
 
 } // namespace Citron
 
-#include "RSymbol/RFuncDeclVisitor.g.h"
+#include "RFuncDeclVisitor.g.h"

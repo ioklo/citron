@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_SMTRANSLATOR_EXPORTS) || defined(SMTRANSLATOR_EXPORTS)

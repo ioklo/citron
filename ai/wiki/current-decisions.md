@@ -111,8 +111,8 @@ Status: current snapshot
 - `.g.cpp`, `.g.h`는 직접 수정하지 않고 generator를 통해 갱신한다.
 
 ## Project Generator
-- 2026-12-22 [XcodeProjGenerator 설계와 이행 순서](process/project-generator.md)를 확정했다. 구현 전이다. [이전 양방향 IDE 출력 설계](../notes/2026-12-22-project-generator-before-xcode-only.md)는 이행 참고용이다.
-- `src/`, `pp/`의 기존 VS 솔루션·프로젝트·필터를 직접 관리한다. 물리적으로 소스를 재배치하지 않는다. 솔루션별 `Props/`의 설정과 루트 vcpkg를 사용한다.
-- 공개 여부는 `Public/<프로젝트명>/`으로 정한다. 같은 프로젝트의 헤더는 파일명만 쓰고 다른 프로젝트의 공개 헤더는 프로젝트명을 붙인다. 공개 헤더에서 비공개 헤더를 참조하지 않는다. 이행 시 `// @public`과 전달 헤더를 제거한다.
+- 2026-12-22 [XcodeProjGenerator 설계와 이행 순서](process/project-generator.md)를 확정했다. [이전 양방향 IDE 출력 설계](../notes/2026-12-22-project-generator-before-xcode-only.md)는 이행 참고용이다.
+- `src/`, `pp/`의 기존 VS 솔루션·프로젝트·필터를 직접 관리한다. 물리적으로 소스를 재배치하지 않는다. 솔루션별 `Props/`의 설정과 루트 vcpkg를 사용한다. VS는 MSBuild integration, Xcode는 생성 시 구성별 .a 자동 수집을 사용한다.
+- 공개 여부는 `Public/<프로젝트명>/`으로 정한다. 같은 프로젝트의 헤더는 파일명만 쓰고 다른 프로젝트의 공개 헤더는 프로젝트명을 붙인다. 공개 헤더에서 비공개 헤더를 참조하지 않는다. 새 빌드에서는 `// @public`과 전달 헤더를 사용하지 않는다.
 - `pp/XcodeProjGenerator/`의 자체 프로젝트는 직접 관리한다. pugixml로 VS 구성을 읽어 모든 필터를 Xcode Group으로 보존한다. Mac에서 `task/generate-xcode.ps1` 또는 전용 Xcode 프로젝트로 실행한다.
 - 생성된 `src/Citron.xcodeproj`, `pp/CitronPP.xcodeproj`와 조합용 xcconfig는 Git에서 제외한다. 별도 워크스페이스는 만들지 않는다. Windows와 Mac 검증 후 구 생성기와 CMake를 제거한다.

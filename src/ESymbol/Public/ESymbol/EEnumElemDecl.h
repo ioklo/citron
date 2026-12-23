@@ -1,13 +1,12 @@
-// @public
 #pragma once
 
-#include "ESymbol/ESymbolConfig.h"
+#include "ESymbolConfig.h"
 #include <optional>
 #include <vector>
 #include <string>
 
-#include "ESymbol/EDecl.h"
-#include "ESymbol/ETypeDecl.h"
+#include "EDecl.h"
+#include "ETypeDecl.h"
 
 namespace Citron
 {

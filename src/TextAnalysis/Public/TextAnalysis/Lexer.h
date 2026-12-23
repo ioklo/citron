@@ -1,9 +1,8 @@
-// @public
 #pragma once
-#include "TextAnalysis/TextAnalysisConfig.h"
+#include "TextAnalysisConfig.h"
 
 #include "Syntax/Tokens.h"
-#include "TextAnalysis/Buffer.h"
+#include "Buffer.h"
 
 namespace Citron {
 

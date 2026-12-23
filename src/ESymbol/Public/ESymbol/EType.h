@@ -1,11 +1,10 @@
-// @public
 #pragma once
 
 #include <vector>
 #include <string>
 
-#include "ESymbol/EFuncReturn.h"
-#include "ESymbol/EFuncParameter.h"
+#include "EFuncReturn.h"
+#include "EFuncParameter.h"
 
 namespace Citron
 {

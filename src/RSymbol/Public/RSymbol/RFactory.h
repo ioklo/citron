@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "RSymbol/RSymbolConfig.h"
+#include "RSymbolConfig.h"
 #include <unordered_map>
 #include <span>
 #include <memory>
@@ -8,10 +7,10 @@
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
 #include "Infra/Hash.h"
-#include "RSymbol/RTypes.h" // for RFuncType::Parameter
-#include "RSymbol/RModule.h"
-#include "RSymbol/ROuterAppliedDecl.h"
-#include "RSymbol/RAppliedDecl.h"
+#include "RTypes.h" // for RFuncType::Parameter
+#include "RModule.h"
+#include "ROuterAppliedDecl.h"
+#include "RAppliedDecl.h"
 
 namespace Citron {
 

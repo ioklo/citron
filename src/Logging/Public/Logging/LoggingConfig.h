@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_LOGGING_EXPORTS) || defined(LOGGING_EXPORTS)

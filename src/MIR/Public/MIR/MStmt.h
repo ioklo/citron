@@ -1,7 +1,6 @@
-// @public
 #pragma once
 
-#include "MIR/MIRConfig.h"
+#include "MIRConfig.h"
 
 #include <variant>
 #include <vector>
@@ -9,11 +8,11 @@
 #include <optional>
 
 #include "RSymbol/RNames.h"
-#include "MIR/MArgument.h"
-#include "MIR/MCallable.h"
-#include "MIR/MCatch.h"
-#include "MIR/MRead.h"
-#include "MIR/MScopeKind.h"
+#include "MArgument.h"
+#include "MCallable.h"
+#include "MCatch.h"
+#include "MRead.h"
+#include "MScopeKind.h"
 
 namespace Citron {
 
@@ -332,4 +331,4 @@ struct MStmt_Do : MStmt
 
 }
 
-#include "MIR/MStmtVisitor.g.h"
+#include "MStmtVisitor.g.h"

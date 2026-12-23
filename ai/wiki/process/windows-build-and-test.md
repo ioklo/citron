@@ -43,14 +43,26 @@ Enter-VsDevShell -VsInstallPath $vsInstallPath -SkipAutomaticLocation `
     -Arch $DevShellArch -HostArch $DevShellArch
 ```
 
-프로젝트는 vcpkg MSBuild integration을 사용한다. 이 초기화 뒤에도 `vcpkg.user.props`를 읽지 못하면 해당 사용자 환경의 vcpkg integration과 권한을 먼저 확인한다.
+## Install Dependencies
+
+VS 빌드는 루트 manifest로 패키지를 자동 설치한다. 사용할 vcpkg를 최초 한 번 `vcpkg integrate install`로 등록한다. `vcpkg`가 PATH에 없으면 설치한 vcpkg.exe의 전체 경로를 사용한다.
+
+```powershell
+$RepoRoot = (git rev-parse --show-toplevel)
+$Triplet = "$($Platform.ToLowerInvariant())-windows"
+$Bin = Join-Path $RepoRoot "build/$Triplet-debug/bin"
+Set-Location $RepoRoot
+# 수동으로 미리 설치할 때만 실행한다.
+# vcpkg install --triplet $Triplet
+```
+
+Windows에서 CMake 3.31.6이 pugixml 1.16을 풀 때 `Invalid empty pathname`이 발생한 경우 같은 세션에서 `$env:VCPKG_FORCE_DOWNLOADED_BINARIES = '1'`을 설정하고 다시 설치한다. 이 환경에서는 vcpkg 제공 CMake 3.30.1로 압축을 풀 수 있었다. 도구 버전이 바뀌면 ICU 등 다른 패키지도 다시 빌드할 수 있다.
 
 ## Build A Test Project
 
-먼저 root 변수를 정한다. 프로젝트의 저장소 상대 include path는 `$(ProjectDir)` 기준으로 표현한다. 모든 `src`/`pp` project는 각 영역의 `Common.props`가 `$(MSBuildThisFileDirectory)` 기준으로 정의하는 공통 artifact directory를 사용하므로, 단독 `.vcxproj` 빌드에 `SolutionDir`를 전달하지 않는다.
+먼저 root 변수를 정한다. 프로젝트의 저장소 상대 include path는 `$(ProjectDir)` 기준으로 표현한다. 모든 `src`/`pp` project는 각 영역의 `Props/Common.props`가 `$(MSBuildThisFileDirectory)` 기준으로 정의하는 공통 artifact directory를 사용하므로, 단독 `.vcxproj` 빌드에 `SolutionDir`를 전달하지 않는다.
 
 ```powershell
-$RepoRoot = 'Z:\proj\citron'
 $SourceRoot = Join-Path $RepoRoot 'src'
 $TestProjectDir = Join-Path $SourceRoot 'EvalTests'
 Set-Location $TestProjectDir
@@ -71,24 +83,24 @@ msbuild .\TextAnalysis.Tests.vcxproj /t:Build `
     /p:Configuration=Debug /p:Platform=$Platform
 ```
 
-출력 실행 파일은 repo root 아래 `bin\<Platform>-<Configuration>\<Project>.exe`에 생성된다. 예를 들어 ARM64 Debug EvalTests는 `bin\ARM64-Debug\EvalTests.exe`다. 중간 산출물은 `obj\<Platform>-<Configuration>\<Project>` 아래에 생성된다.
+실행 파일은 `build/<triplet>-<구성명 소문자>/bin/`에 생성된다. 예를 들어 ARM64 Debug EvalTests는 `build/arm64-windows-debug/bin/EvalTests.exe`다. 중간 산출물은 같은 구성의 `obj/<프로젝트명>/`에 둔다.
 
 ## Discover And Run GoogleTest Cases
 
 테스트 목록은 항상 빌드 결과의 실행 파일에서 얻는다.
 
 ```powershell
-& "$RepoRoot\bin\${Platform}-Debug\EvalTests.exe" --gtest_list_tests
+& "$Bin\EvalTests.exe" --gtest_list_tests
 ```
 
 하나의 suite 또는 case만 실행할 때는 GoogleTest filter를 사용한다.
 
 ```powershell
 # Trait suite 전체
-& "$RepoRoot\bin\${Platform}-Debug\EvalTests.exe" --gtest_filter=Trait.*
+& "$Bin\EvalTests.exe" --gtest_filter=Trait.*
 
 # 정확히 Trait.Basic 하나
-& "$RepoRoot\bin\${Platform}-Debug\EvalTests.exe" --gtest_filter=Trait.Basic
+& "$Bin\EvalTests.exe" --gtest_filter=Trait.Basic
 ```
 
 실행 파일을 인용해 호출해야 `$Platform` 변수와 경로의 특수문자를 안전하게 처리할 수 있다.
@@ -109,14 +121,14 @@ msbuild .\TextAnalysis.Tests.vcxproj /t:Build `
 
 EvalTests `.ct` 파일은 `Category_Name.ct` 이름을 사용하며 첫 줄에 기대 결과를 `//@ <text>` 형식으로 둔다. `//@ $Error...` 형식은 generator가 현재 EvalTests source를 생성하지 않는다.
 
-테스트 데이터를 추가/수정한 뒤에는 TestGenerator를 같은 platform으로 빌드한다. TestGenerator의 첫 번째 인자는 Git root이므로, 공통 output directory에서 실행할 때는 `..\..`를 전달한다.
+테스트 데이터를 추가/수정한 뒤에는 TestGenerator를 같은 platform으로 빌드한다. TestGenerator의 첫 번째 인자는 Git root이므로, `$RepoRoot`를 전달한다.
 
 ```powershell
 Set-Location "$RepoRoot\pp\TestGenerator"
 msbuild .\TestGenerator.vcxproj /t:Build /p:Configuration=Debug /p:Platform=$Platform
 
-Set-Location "$RepoRoot\bin\${Platform}-Debug"
-& .\TestGenerator.exe ..\..
+Set-Location "$Bin"
+& .\TestGenerator.exe "$RepoRoot"
 ```
 
 생성된 `.g.cpp`는 직접 수정하지 않는다. generator 실행 결과를 검토하고 data 파일 변경과 함께 커밋한다.
@@ -129,14 +141,14 @@ Set-Location "$RepoRoot\bin\${Platform}-Debug"
 - `src/Syntax/Syntaxes.g.cpp`
 - `src/RSymbol/Public/RSymbol/RTypeDeclVisitor.g.h`
 
-CodeGenerator의 첫 번째 인자도 Git root다. 공통 output directory에서 실행할 때는 `..\..`를 전달한다.
+CodeGenerator의 첫 번째 인자도 Git root다. `$RepoRoot`를 전달한다.
 
 ```powershell
 Set-Location "$RepoRoot\pp\CodeGenerator"
 msbuild .\CodeGenerator.vcxproj /t:Build /p:Configuration=Debug /p:Platform=$Platform
 
-Set-Location "$RepoRoot\bin\${Platform}-Debug"
-& .\CodeGenerator.exe ..\..
+Set-Location "$Bin"
+& .\CodeGenerator.exe "$RepoRoot"
 ```
 
 CodeGenerator는 생성 결과가 기존 파일과 같으면 파일을 다시 쓰지 않아 수정 시간을 보존한다. `.g.cpp`와 `.g.h`는 직접 수정하지 않고, generator 입력 또는 구현을 수정한 뒤 이 명령으로 갱신한다.
@@ -147,7 +159,7 @@ CodeGenerator는 생성 결과가 기존 파일과 같으면 파일을 다시 �
 
 ```powershell
 Set-Location $SourceRoot
-msbuild Citron.sln /t:Build /p:Configuration=Debug /p:Platform=$Platform
+msbuild Citron.slnx /t:Build /p:Configuration=Debug /p:Platform=$Platform
 ```
 
 ## Related Documents

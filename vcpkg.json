@@ -2,6 +2,7 @@
   "dependencies": [
     "icu",
     "boost-algorithm",
-    "gtest"
+    "gtest",
+    "pugixml"
   ]
 }

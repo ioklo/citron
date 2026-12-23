@@ -11,7 +11,6 @@ namespace Citron {
 struct VisitorInfo
 {
     path relPath; // MIR/Public/MExp/MExp.g.h
-    bool isPublic = false;
     string name; // MExp
     string memberName; // mExp
     vector<string> members; // MExp_IntLiteral, ...
@@ -123,7 +122,6 @@ typename std::remove_cvref_t<TVisitor>::ResultType Accept(TVisitor&& v, {}* {}, 
     string text4 = R"---(} // namespace Citron)---";
 
     oss.str("");
-    if (info.isPublic) oss << "// @public\n";
     oss << text_1
         << generalVisitorsText
         << text0
@@ -143,7 +141,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
     vector<VisitorInfo> visitorInfos = {
         VisitorInfo {
             .relPath = path("src") / "MIR" / "Public" / "MIR" / "MExpVisitor.g.h",
-            .isPublic = true,
             .name = "MExp",
             .memberName = "mExp",
             .members {
@@ -168,7 +165,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo {
             .relPath = path("src") / "MIR" / "Public" / "MIR" / "MInitExpVisitor.g.h",
-            .isPublic = true,
             .name = "MInitExp",
             .memberName = "mInitExp",
             .members {
@@ -194,7 +190,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo {
             .relPath = path("src") / "MIR" / "Public" / "MIR" / "MLocVisitor.g.h",
-            .isPublic = true,
             .name = "MLoc",
             .memberName = "mLoc",
             .members {
@@ -215,7 +210,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo {
             .relPath = path("src") / "MIR" / "Public" / "MIR" / "MStmtVisitor.g.h",
-            .isPublic = true,
             .name = "MStmt",
             .memberName = "mStmt",
             .members {
@@ -246,7 +240,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo{
             .relPath = path("src") / "MIR" / "Public" / "MIR" / "MSharedExpVisitor.g.h",
-            .isPublic = true,
             .name = "MSharedExp",
             .memberName = "sharedExp",
             .members {
@@ -258,7 +251,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo{
             .relPath = path("src") / "RSymbol" / "Public" / "RSymbol" / "RTypeDeclVisitor.g.h",
-            .isPublic = true,
             .name = "RTypeDecl",
             .memberName = "rTypeDecl",
             .members = {
@@ -274,7 +266,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo{
             .relPath = path("src") / "RSymbol" / "Public" / "RSymbol" / "RFuncDeclVisitor.g.h",
-            .isPublic = true,
             .name = "RFuncDecl",
             .memberName = "rFuncDecl",
             .members = {
@@ -292,7 +283,6 @@ void GenerateVisitors(std::filesystem::path rootPath)
 
         VisitorInfo{
             .relPath = path("src") / "RSymbol" / "Public" / "RSymbol" / "RTypeVisitor.g.h",
-            .isPublic = true,
             .name = "RType",
             .memberName = "rType",
             .members = {

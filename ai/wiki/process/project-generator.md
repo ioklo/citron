@@ -1,12 +1,12 @@
 # Visual Studio 프로젝트 관리와 XcodeProjGenerator 설계
 
-2026-12-22 합의 · 이행 전
+2026-12-22 합의 · 5단계 검증 중
 
 **Windows에서 직접 관리하는 Visual Studio 프로젝트를 구성의 기준으로 삼는다.** VS에서 파일을 추가하고 저장하면 별도 프로젝트 생성 없이 컴파일할 수 있어야 한다. Mac에서는 필요할 때 VS 파일을 읽어 Xcode 프로젝트를 생성한다.
 
 ## 현재 구현과 변경 이유
 
-현재 작업 트리에는 기존 `src/`, `pp/`의 VS 프로젝트와 디스크를 스캔해 두 IDE 프로젝트를 생성하는 `pg/`가 공존한다. 후자는 `proj/forwarding-headers/`와 `// @public`을 사용한다. 아래 합의는 새 구현의 목표이며 아직 적용하지 않았다. [이전 설계와 검증 기록](../../notes/2026-12-22-project-generator-before-xcode-only.md)
+VS 설정 이식, 공개 헤더 복원과 XcodeProjGenerator 구현을 마쳤다. [Windows 검증과 Mac 후속 작업](../../notes/2026-12-22-xcode-proj-generator-handoff.md)을 참고한다. `pg/`와 `proj/`는 이전 구현을 참고하기 위해 Mac 검증까지 남겨 둔다. 새 경로에서는 사용하지 않는다. [이전 설계와 검증 기록](../../notes/2026-12-22-project-generator-before-xcode-only.md)
 
 주로 VS 필터로 파일을 찾고 탐색기에서 물리적 디렉터리를 직접 열 일은 드물다. 필터에 맞춰 파일을 옮기면 전달 헤더 갱신과 VS 프로젝트 재로드가 일상적인 개발에 추가된다. 기존 물리적 배치와 필터를 유지한다. 파일 수가 많으면 컴포넌트의 책임과 의존성 경계를 검토하되, 파일 수만으로 프로젝트를 나누지 않는다.
 
@@ -16,7 +16,7 @@
 src/
   Citron.slnx
   Citron.xcodeproj/                  생성, Git 제외
-  Props/                            Common, ICU, UtfCpp, GoogleTest, LLVM
+  Props/                            Common, UtfCpp, GoogleTest, LLVM
   Infra/
     Infra.vcxproj
     Infra.vcxproj.filters
@@ -28,7 +28,7 @@ src/
 pp/
   CitronPP.slnx
   CitronPP.xcodeproj/                생성, Git 제외
-  Props/                            Common, BoostAlgorithm, PugiXml
+  Props/                            Common
   CodeGenerator/
   TestGenerator/
   DocUpdater/
@@ -49,7 +49,7 @@ vcpkg-configuration.json
 ## 5. VS 빌드 설정 이식
 
 - 기존 vcxproj에 `proj/vs/`의 공통 설정과 외부 라이브러리별 속성 시트를 이식한다. 기존 프로젝트별 소스, 필터, 참조와 GUID를 유지한다.
-- 저장소 루트 manifest를 공유하고 패키지는 수동 설치한다. MSBuild와 생성기는 설치하지 않는다. 대상에 맞게 `vcpkg_installed/<triplet>/`을 사용한다. Windows는 x64·ARM64, Mac은 arm64·x86_64를 구분한다.
+- 저장소 루트 manifest를 공유한다. VS는 vcpkg MSBuild integration으로 자동 설치·링크·DLL 복사를 처리한다. Mac은 생성 전 패키지를 수동 설치한다. 대상에 맞게 `vcpkg_installed/<triplet>/`을 사용한다. Windows는 x64·ARM64, Mac은 arm64·x86_64를 구분한다.
 - 최종 산출물은 `build/<triplet>-<소문자 구성명>/bin/`, 중간 산출물은 같은 구성의 `obj/<프로젝트명>/`에 둔다. 설정 파일 위치가 바뀌므로 저장소 루트 계산도 점검한다.
 - 컴파일러 라이브러리는 Shared만 지원한다. 생산자에만 `CITRON_<프로젝트명 대문자>_EXPORTS`를 설정한다. 소스의 Config 헤더를 직접 관리한다. RuntimeLibrary는 정적 라이브러리로 유지한다. 향후 컴파일러 Static 지원을 재개하면 생산자와 소비자 모두 `CITRON_STATIC`을 정의한다.
 
@@ -69,7 +69,11 @@ vcpkg-configuration.json
 
 각 솔루션의 `Props/`에 `Common`을 포함한 동명 `.props`와 `.xcconfig`를 둔다. vcxproj에서 해당 디렉터리의 속성 시트를 직접 Import한 순서대로 대응하는 `.xcconfig`를 조합한다. 시트 내부의 중첩 Import는 생성기가 해석하지 않는다.
 
-예를 들어 TextAnalysis가 `Common.props`, `ICU.props`, `UtfCpp.props`를 가져오면 XcodeProjGenerator가 세 설정을 순서대로 포함한 TextAnalysis 전용 `.xcconfig`를 만들어 해당 Target에 연결한다. 조합 파일은 재생성 가능해야 하며 직접 관리하는 `Props/` 파일은 덮어쓰지 않는다.
+TextAnalysis는 Common과 UtfCpp를 가져온다. ICU, BoostAlgorithm, PugiXml 전용 시트는 필요 없다. 조합 파일은 `<솔루션>.xcodeproj/Configs/<프로젝트>.xcconfig`에 생성하며 직접 관리하는 `Props/` 파일은 덮어쓰지 않는다.
+
+- Windows에서는 `Common.props`가 저장소 루트 manifest, 공통 설치 위치와 Debug/Release 구성을 지정한다. GoogleTest는 gmock보다 먼저 gtest를 선택하도록 `gtest.lib`와 `gtest_main.lib`를 명시한다.
+- XcodeProjGenerator는 각 솔루션의 `Configs/VcpkgArchives.xcconfig`에 arm64-osx와 x64-osx의 Debug·Release별 정적 라이브러리 목록을 기록한다. `debug/lib/` 또는 `lib/` 바로 아래의 `.a`만 정렬해 실행 파일과 동적 라이브러리에 전달한다. `manual-link/`와 테스트 실행 진입점은 제외한다. GoogleTest 전용 설정이 테스트 진입점을 연결한다.
+- 설치된 패키지나 대상 아키텍처가 바뀌면 Mac에서 생성기를 다시 실행한다. 전용 Xcode 프로젝트는 생성 전에 빌드해야 하므로 Common을 사용하고 pugixml을 직접 링크한다.
 
 | 의존성 | 사용처 | 공급 방식 |
 |---|---|---|
@@ -101,7 +105,7 @@ Solution Folder와 Filter는 이름과 중첩 구조를 그대로 가상 Group�
 
 ## 11. Mac 작업 흐름
 
-Windows에서는 VS에서 파일을 추가·삭제하고 솔루션, 프로젝트, 필터 변경을 소스와 함께 커밋한다. Mac에서 프로젝트 구성이 바뀌었을 때는 다음 절차를 따른다. 아래 명령은 구현 후 사용할 예정이다.
+Windows에서는 VS에서 파일을 추가·삭제하고 솔루션, 프로젝트, 필터 변경을 소스와 함께 커밋한다. Mac에서 프로젝트 구성이 바뀌었을 때는 다음 절차를 따른다.
 
 ```powershell
 pwsh -NoProfile -File ./task/generate-xcode.ps1

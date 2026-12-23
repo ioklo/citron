@@ -1,9 +1,8 @@
-// @public
 #pragma once
-#include "MIR/MIRConfig.h"
+#include "MIRConfig.h"
 #include <vector>
 #include <variant>
-#include "MIR/MMoveSource.h"
+#include "MMoveSource.h"
 
 namespace Citron {
 

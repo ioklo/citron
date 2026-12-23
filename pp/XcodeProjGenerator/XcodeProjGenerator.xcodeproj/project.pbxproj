@@ -1,0 +1,28 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    objectVersion = 56;
+    objects = {
+        ROOT = {isa = PBXProject; buildConfigurationList = PROJECT_CONFIG; compatibilityVersion = "Xcode 14.0"; mainGroup = MAIN; productRefGroup = PRODUCTS; targets = (111111111111111111111111,); };
+        MAIN = {isa = PBXGroup; children = (HEADER, GENERATOR, READER, BASE, XCODE, PRODUCTS,); sourceTree = "<group>"; };
+        PRODUCTS = {isa = PBXGroup; name = Products; children = (TOOL,); sourceTree = "<group>"; };
+        TOOL = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = XcodeProjGenerator; sourceTree = BUILT_PRODUCTS_DIR; };
+        HEADER = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Project.h; sourceTree = "<group>"; };
+        GENERATOR = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = XcodeProjGenerator.cpp; sourceTree = "<group>"; };
+        BASE = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "../Props/Common.xcconfig"; sourceTree = SOURCE_ROOT; };
+        READER = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ReadSolution.cpp; sourceTree = "<group>"; };
+        BUILD_READER = {isa = PBXBuildFile; fileRef = READER; };
+        XCODE = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Xcode.cpp; sourceTree = "<group>"; };
+        BUILD_GENERATOR = {isa = PBXBuildFile; fileRef = GENERATOR; };
+        BUILD_XCODE = {isa = PBXBuildFile; fileRef = XCODE; };
+        SOURCES = {isa = PBXSourcesBuildPhase; files = (BUILD_GENERATOR, BUILD_READER, BUILD_XCODE,); };
+        111111111111111111111111 = {isa = PBXNativeTarget; name = XcodeProjGenerator; productName = XcodeProjGenerator; productReference = TOOL; productType = "com.apple.product-type.tool"; buildConfigurationList = TARGET_CONFIG; buildPhases = (SOURCES,); dependencies = (); };
+        PROJECT_CONFIG = {isa = XCConfigurationList; buildConfigurations = (DEBUG, RELEASE,); defaultConfigurationName = Debug; };
+        DEBUG = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = macosx; CLANG_CXX_LANGUAGE_STANDARD = "c++20"; GCC_OPTIMIZATION_LEVEL = 0; }; };
+        RELEASE = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = macosx; CLANG_CXX_LANGUAGE_STANDARD = "c++20"; GCC_OPTIMIZATION_LEVEL = 3; }; };
+        TARGET_CONFIG = {isa = XCConfigurationList; buildConfigurations = (TARGET_DEBUG, TARGET_RELEASE,); defaultConfigurationName = Debug; };
+        TARGET_DEBUG = {isa = XCBuildConfiguration; name = Debug; baseConfigurationReference = BASE; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; ALWAYS_SEARCH_USER_PATHS = NO; CONFIGURATION_BUILD_DIR = "$(SRCROOT)/bin/$(CONFIGURATION)"; REPO = "$(SRCROOT)/../.."; LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(VCPKG_LIB)",); OTHER_LDFLAGS = ("$(inherited)", "-lpugixml",); }; };
+        TARGET_RELEASE = {isa = XCBuildConfiguration; name = Release; baseConfigurationReference = BASE; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; ALWAYS_SEARCH_USER_PATHS = NO; CONFIGURATION_BUILD_DIR = "$(SRCROOT)/bin/$(CONFIGURATION)"; REPO = "$(SRCROOT)/../.."; LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(VCPKG_LIB)",); OTHER_LDFLAGS = ("$(inherited)", "-lpugixml",); }; };
+    };
+    rootObject = ROOT;
+}

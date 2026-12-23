@@ -1,10 +1,9 @@
-// @public
 #pragma once
 
 #include <vector>
 #include "Infra/Hash.h"
 
-#include "ESymbol/ENames.h"
+#include "ENames.h"
 
 namespace Citron {
 

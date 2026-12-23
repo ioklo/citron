@@ -1,11 +1,10 @@
-// @public
 #pragma once
 
 #include <optional>
 #include <variant>
 
 #include "Syntax/Tokens.h"
-#include "TextAnalysis/Lexer.h"
+#include "Lexer.h"
 
 namespace Citron {
 

@@ -34,7 +34,9 @@
     <Project Path="MqTranslator/MqTranslator.vcxproj" Id="2c184d83-f1a3-45b7-a470-906d11b7de69" />
   </Folder>
   <Folder Name="/08_QlTranslator/">
-    <Project Path="QlTranslator/QlTranslator.vcxproj" Id="8f0bfed0-0b7d-4bb8-90e7-84df06b50bd4" />
+    <Project Path="QlTranslator/QlTranslator.vcxproj" Id="8f0bfed0-0b7d-4bb8-90e7-84df06b50bd4">
+      <Build Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/09_RuntimeLibrary/">
     <Project Path="RuntimeLibrary/RuntimeLibrary.vcxproj" Id="c0c5e756-bb76-4223-a4ce-5fb8672c0f50" />
@@ -57,11 +59,11 @@
     <File Path="../AGENTS.md" />
     <File Path="../docs/Citron_Concepts.md" />
     <File Path="../docs/Citron_Core_Semantics_for_Codex.md" />
-    <File Path="Common.props" />
+    <File Path="Props/Common.props" />
     <File Path="RULES.md" />
     <File Path="TODO.md" />
-    <File Path="vcpkg-configuration.json" />
-    <File Path="vcpkg.json" />
+    <File Path="../vcpkg-configuration.json" />
+    <File Path="../vcpkg.json" />
   </Folder>
   <Project Path="TestConsole/TestConsole.vcxproj" Id="a2a34fd8-f8c6-4b7d-a690-a53b170fed70" />
 </Solution>

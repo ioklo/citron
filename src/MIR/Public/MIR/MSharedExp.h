@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "MIR/MIRConfig.h"
+#include "MIRConfig.h"
 
 #include <memory>
 #include <vector>
@@ -68,4 +67,4 @@ MIR_API RType* GetType(MSharedExp* sharedExp, RFactory* rFactory);
 
 } // namespace Citron
 
-#include "MIR/MSharedExpVisitor.g.h"
+#include "MSharedExpVisitor.g.h"

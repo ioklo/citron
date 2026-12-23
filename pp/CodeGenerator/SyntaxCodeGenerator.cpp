@@ -22,9 +22,8 @@ void GenerateSyntax(path rootPath)
     ostringstream hStream, cppStream;
 
     //  
-    hStream << R"---(// @public
-#pragma once
-#include "Syntax/SyntaxConfig.h"
+    hStream << R"---(#pragma once
+#include "SyntaxConfig.h"
 
 #include <string>
 #include <vector>

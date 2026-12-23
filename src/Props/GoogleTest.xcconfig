@@ -1,0 +1,1 @@
+GoogleTest_LINK = -L"$(VCPKG_LIB)/manual-link" -L"$(VCPKG_LIB)" -lgtest_main

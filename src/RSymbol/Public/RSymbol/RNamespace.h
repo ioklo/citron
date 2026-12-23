@@ -1,4 +1,3 @@
-// @public
 #pragma once
 #include <concepts>
 #include <variant>
@@ -7,14 +6,14 @@
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
 
-#include "RSymbol/RNamespaceDeclContainerComponent.h"
-#include "RSymbol/RTypeDeclContainerComponent.h"
-#include "RSymbol/RFuncDeclContainerComponent.h"
-#include "RSymbol/RImplTraitDeclContainerComponent.h"
-#include "RSymbol/RNames.h"
-#include "RSymbol/RDecl.h"
-#include "RSymbol/RDeclKey.h"
-#include "RSymbol/RGlobalFuncDecl.h"
+#include "RNamespaceDeclContainerComponent.h"
+#include "RTypeDeclContainerComponent.h"
+#include "RFuncDeclContainerComponent.h"
+#include "RImplTraitDeclContainerComponent.h"
+#include "RNames.h"
+#include "RDecl.h"
+#include "RDeclKey.h"
+#include "RGlobalFuncDecl.h"
 
 namespace Citron {
 

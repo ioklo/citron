@@ -1,23 +1,22 @@
-// @public
 #pragma once
-#include "ESymbol/ESymbolConfig.h"
+#include "ESymbolConfig.h"
 
 #include <vector>
 #include <optional>
 #include <string>
 
-#include "ESymbol/EStructCtorDecl.h"
-#include "ESymbol/EStructFuncDecl.h"
-#include "ESymbol/EStructVarDecl.h"
+#include "EStructCtorDecl.h"
+#include "EStructFuncDecl.h"
+#include "EStructVarDecl.h"
 
-#include "ESymbol/ETypeDecl.h"
-#include "ESymbol/ETypeDeclOuter.h"
-#include "ESymbol/ETypeDeclContainerComponent.h"
-#include "ESymbol/EFuncDeclContainerComponent.h"
-#include "ESymbol/ETypeDeclOuter.h"
+#include "ETypeDecl.h"
+#include "ETypeDeclOuter.h"
+#include "ETypeDeclContainerComponent.h"
+#include "EFuncDeclContainerComponent.h"
+#include "ETypeDeclOuter.h"
 
-#include "ESymbol/EAccessor.h"
-#include "ESymbol/ENames.h"
+#include "EAccessor.h"
+#include "ENames.h"
 
 namespace Citron
 {

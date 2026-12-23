@@ -1,7 +1,6 @@
-// @public
 #pragma once
 
-#include "ESymbol/ETypeArguments.h"
+#include "ETypeArguments.h"
 
 namespace Citron {
 

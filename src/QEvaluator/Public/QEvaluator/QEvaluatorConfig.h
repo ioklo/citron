@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_QEVALUATOR_EXPORTS) || defined(QEVALUATOR_EXPORTS)

@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "MIR/MIRConfig.h"
+#include "MIRConfig.h"
 
 #include <variant>
 #include "RSymbol/RFuncDecl.h"

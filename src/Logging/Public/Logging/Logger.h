@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "Logging/LoggingConfig.h"
+#include "LoggingConfig.h"
 
 #include <memory>
 

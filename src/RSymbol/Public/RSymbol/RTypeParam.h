@@ -1,12 +1,11 @@
-// @public
 #pragma once
-#include "RSymbol/RSymbolConfig.h"
+#include "RSymbolConfig.h"
 #include <memory>
 #include "Infra/Ref.h"
 #include "Infra/RefPtr.h"
-#include "RSymbol/RDecl.h"
-#include "RSymbol/RTypeDecl.h"
-#include "RSymbol/RNames.h"
+#include "RDecl.h"
+#include "RTypeDecl.h"
+#include "RNames.h"
 
 namespace Citron {
 

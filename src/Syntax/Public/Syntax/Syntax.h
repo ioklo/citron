@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "Syntax/SyntaxConfig.h"
+#include "SyntaxConfig.h"
 
-#include "Syntax/Syntaxes.g.h"
-#include "Syntax/SFactory.h"
+#include "Syntaxes.g.h"
+#include "SFactory.h"

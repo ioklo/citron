@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_SYNTAX_EXPORTS) || defined(SYNTAX_EXPORTS)

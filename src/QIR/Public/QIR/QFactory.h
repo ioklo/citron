@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "QIR/QIRConfig.h"
+#include "QIRConfig.h"
 
 #include <vector>
 #include <memory>

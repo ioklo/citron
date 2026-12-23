@@ -1,23 +1,13 @@
 - 헤더 상단은 다음 순서로 작성한다. 해당하지 않는 항목은 생략한다.
-  1. 공개 헤더인 경우 첫 줄에 `// @public`
-  2. `#pragma once`
-  3. 자기 프로젝트의 Config 헤더는 해당 헤더에서 API 매크로를 사용할 때만 포함한다. 예를 들어 `RSYMBOL_API`를 사용할 때는 `"RSymbol/RSymbolConfig.h"`를 다른 헤더보다 먼저 포함한다.
-  4. 시스템 헤더 (예: `<concepts>`, `<variant>`)
-  5. 다른 프로젝트의 헤더 (`Infra` → `Logging` → `Syntax` → `ESymbol` → `NSymbol` → `RSymbol` → `MIR` → `QIR` 등 프로젝트 순서)
-  6. 자기 프로젝트의 나머지 헤더
+  1. `#pragma once`
+  2. 자기 프로젝트의 Config 헤더는 해당 헤더에서 API 매크로를 사용할 때만 포함한다. 예를 들어 `RSYMBOL_API`를 사용할 때는 `"RSymbolConfig.h"`를 다른 헤더보다 먼저 포함한다.
+  3. 시스템 헤더 (예: `<concepts>`, `<variant>`)
+  4. 다른 프로젝트의 헤더 (`Infra` → `Logging` → `Syntax` → `ESymbol` → `NSymbol` → `RSymbol` → `MIR` → `QIR` 등 프로젝트 순서)
+  5. 자기 프로젝트의 나머지 헤더
 
-- 공개 헤더와 비공개 헤더는 다음 규칙에 따라 참조한다.
-  - ProjectGenerator는 이 표시를 보고 다른 프로젝트에서 `"프로젝트명/헤더이름.h"`로 참조할 수 있도록 전달 헤더를 만든다.
-  - 공개 헤더에서 다른 공개 헤더를 include할 때는 **같은 프로젝트, 같은 디렉터리에 있어도 프로젝트명을 붙인다.** 다른 프로젝트에서 이 헤더를 읽을 때도 내부 include를 찾을 수 있어야 한다.
-  - 공개 헤더에서는 비공개 헤더를 include하지 않는다. `.cpp`와 비공개 헤더에서는 같은 프로젝트의 헤더를 파일명만으로 참조한다.
-  - 예를 들어 Infra의 공개 헤더 `StringWriter.h`에서는 다음과 같이 쓴다.
-
-  ```cpp
-  // @public
-  #pragma once
-  #include "Infra/InfraConfig.h"
-  #include "Infra/IWriter.h"
-  ```
+- 프로젝트의 공개 헤더는 `Public/<프로젝트명>/` 아래에 둔다. VS 필터는 공개 여부에 영향을 주지 않는다.
+- 같은 프로젝트의 헤더는 `"IWriter.h"`처럼 파일명만 쓴다. 공개 헤더에서 비공개 헤더를 참조하지 않는다.
+- 직접 의존하는 다른 프로젝트의 공개 헤더는 `"Infra/IWriter.h"`처럼 프로젝트명을 붙인다.
 
 - ```std::expected```는 접두사 ```e_```를, ```std::optional```은 접두사 ```o_```를 붙인다
 사용할때 ```*```로 참조해야할거라는걸 알게된다

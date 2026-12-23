@@ -1,10 +1,9 @@
-// @public
 #pragma once
-#include "RSymbol/RSymbolConfig.h"
-#include "RSymbol/RDecl.h"
-#include "RSymbol/ImplRFuncDeclUsingCommonComponents.h"
-#include "RSymbol/RCommonFuncDeclComponent.h"
-#include "RSymbol/RDeclKey.h"
+#include "RSymbolConfig.h"
+#include "RDecl.h"
+#include "ImplRFuncDeclUsingCommonComponents.h"
+#include "RCommonFuncDeclComponent.h"
+#include "RDeclKey.h"
 
 namespace Citron {
 

@@ -1,10 +1,9 @@
-// @public
 #pragma once
-#include "MIR/MIRConfig.h"
+#include "MIRConfig.h"
 
 #include <vector>
 #include <span>
-#include "MIR/MFuncBody.h"
+#include "MFuncBody.h"
 
 namespace Citron {
 

@@ -1,6 +1,5 @@
-// @public
 #pragma once
-#include "QIR/QIRConfig.h"
+#include "QIRConfig.h"
 
 namespace Citron {
 

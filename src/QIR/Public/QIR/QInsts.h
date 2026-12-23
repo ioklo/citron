@@ -1,11 +1,10 @@
-// @public
 #pragma once
 #include <string>
 #include <variant>
 #include <optional>
 
 #include "RSymbol/RFuncDecl.h"
-#include "QIR/QArgs.h"
+#include "QArgs.h"
 
 namespace Citron {
 

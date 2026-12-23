@@ -402,5 +402,11 @@ vcpkg_installed/
 src/CMakeUserPresets.json
 
 /build/
+
+# Generated Xcode projects and local settings
+/src/Citron.xcodeproj/
+/pp/CitronPP.xcodeproj/
+/pp/XcodeProjGenerator/build/
 xcuserdata/
-/proj/xcode/LLVM.local.xcconfig
+LLVM.local.props
+LLVM.local.xcconfig

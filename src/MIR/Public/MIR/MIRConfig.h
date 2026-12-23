@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_MIR_EXPORTS) || defined(MIR_EXPORTS)

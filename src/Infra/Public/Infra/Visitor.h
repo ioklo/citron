@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #define BEGIN_CITRON_VISITOR(Name) \

@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_TEXTANALYSIS_EXPORTS) || defined(TEXTANALYSIS_EXPORTS)

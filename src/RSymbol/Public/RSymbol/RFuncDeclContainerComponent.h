@@ -1,13 +1,12 @@
-// @public
 #pragma once
 #include <vector>
 #include <optional>
 #include <unordered_map>
 #include <optional>
 #include "Infra/Ref.h"
-#include "RSymbol/RMember.h"
-#include "RSymbol/RDeclKey.h"
-#include "RSymbol/RNames.h"
+#include "RMember.h"
+#include "RDeclKey.h"
+#include "RNames.h"
 
 namespace Citron {
 

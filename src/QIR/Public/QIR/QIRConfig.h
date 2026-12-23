@@ -1,4 +1,3 @@
-// @public
 #pragma once
 
 #if defined(CITRON_QIR_EXPORTS) || defined(QIR_EXPORTS)
